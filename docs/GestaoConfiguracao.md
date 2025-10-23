@@ -172,11 +172,14 @@ Essa padronização contribui para a manutenção do código, facilita a revisã
 
 **Políticas de Push**:
 - Não é permitido fazer push diretamente para a main ou dev.
-- Todas as contribuições devem ser feitas via branches e submetidas por meio de pull requests.
+•⁠  ⁠Todas as alterações no projeto devem ser feitas por meio de branches individuais, seguindo a convenção estabelecida (ex: ⁠ feat/nome-da-feature ⁠, ⁠ fix/corrige-bug ⁠).
+•⁠  ⁠O push só é permitido em branches auxiliares (feat, fix, etc.), que deverão ser integradas por meio de Pull Requests.
 
 **Regras de Push**:
 - Todo código deve passar por revisão de código por pares antes de ser mergeado.
 - A revisão só deve ser aprovada se os testes automatizados forem bem-sucedidos e os critérios de qualidade (cobertura de testes, análise de código) forem atendidos.
+- O projeto possui um template de PR no GitHub que deve ser preenchido de forma a evidenciar as mudanças propostas naquele pull request.
+- ⁠A branch só poderá ser mergeada após aprovação por, no mínimo, um revisor que não seja o mesmo que fez.
 
 **Revisão por Pares - Critério de Aprovação**:
 - O pull request deve ser revisado por, no mínimo, uma pessoa.
