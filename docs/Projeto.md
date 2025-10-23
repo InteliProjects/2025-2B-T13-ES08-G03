@@ -224,7 +224,11 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 
 &nbsp;&nbsp;&nbsp;&nbsp;Essas observações demonstram que o ambiente atual apresenta um alto grau de fragmentação dos logs, o que impacta diretamente na confiabilidade das auditorias e na capacidade de reconstruir o histórico completo das ações realizadas.
 
-#### Consolidação dos Resultados da Simulação
+---
+
+## 3.3 Consolidação dos Resultados da Simulação
+
+### Requisito Não Funcional: Rastreabilidade
 
 &nbsp;&nbsp;&nbsp;&nbsp;A simulação do cenário atual (AS IS) evidenciou que o sistema apresenta rastreabilidade fragmentada e dependente de registros distribuídos entre diferentes ferramentas. Essa fragmentação resulta em baixa visibilidade sobre a origem e o encadeamento das ações, especialmente em processos que envolvem automações e aprovações simultâneas.
 
@@ -235,11 +239,6 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 &nbsp;&nbsp;&nbsp;&nbsp;Em síntese, os resultados da simulação indicam que, embora o sistema atual possua registros básicos de ações, ele não assegura a rastreabilidade completa necessária para auditorias formais e para a confiabilidade do ciclo de vida dos contratos.
 
 &nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas propostas representa um avanço essencial para atingir um nível de rastreabilidade adequado às exigências de transparência, responsabilidade e integridade da operação contratual.
-
----
-
-## 3.3 Consolidação dos Resultados da Simulação
-_(Apresente uma análise integrada dos resultados obtidos nas simulações, destacando os principais achados e implicações para a arquitetura do sistema.)_
 
 ---
 
