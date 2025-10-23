@@ -46,29 +46,89 @@ _conteúdo_
 Este documento estabelece diretrizes claras para a utilização de boas práticas no desenvolvimento de software, visando a organização e a qualidade do código. Todos os membros da equipe devem seguir as instruções definidas.
 
 # 2. Política de Branches
-_conteúdo_
 
 ## 2.1 Visão Geral do Gitflow
-Nota: Fornecer uma breve explicação sobre o Gitflow e sua importância para o gerenciamento eficiente do código fonte.
+O Gitflow é uma estratégia de versionamento pensada para um controle mais eficiente do versionamento de código em em desenvolvimento de projetos. O modelo propõe uma estruturação de branches com papéis bem definidos, ajudando na organização, previsibilidade eficiência no desenvolvimento de um produto.
+
+A principal ideia do Gitflow é separar as funcionalidades em desenvolvimento do código que está sendo produzido, por meio do uso de branches como ⁠ main ⁠, ⁠ develop ⁠, ⁠ feature ⁠, ⁠ docs ⁠ e ⁠ fix ⁠. Essa divisão simplifica a colaboração em equipe, a iteratividade do desenvolvimento e o controle de versões, especialmente em projetos que adotam sprints, deploys regulares e diversas entregas simultâneas.
+
+A adoção do Gitflow permite:
+
+•⁠  ⁠Rastreamento de mudanças.
+•⁠  ⁠Simplicidade na criação de versões estáveis.
+•⁠  ⁠Um fluxo de trabalho que se adapta ao desenvolvimento iterativo e colaborativo.
 
 ## 2.2 Estrutura de Branches
-Padrão de Nomenclatura das Branches:
 
-> **main**: Contém o código pronto para produção.
-> **dev**: Integração contínua das novas funcionalidades em desenvolvimento.
-> **feature/[nome-da-feature]**: Para desenvolvimento de novas funcionalidades. Exemplo: feature/integracao-api
-> **bugfix/[nome-do-bug]**: Para correção de bugs. Exemplo: bugfix/corrige-login
-> **release/[versao]**: Preparação para lançamento de uma nova versão. Exemplo: release/v1.0.0
-> **hotfix/[nome-do-hotfix]**: Correção urgente diretamente na produção. Exemplo: hotfix/corrige-bug-em-producao
+A organização do fluxo de desenvolvimento do projeto será baseada em uma estrutura de branches inspirada no modelo Gitflow. Essa estrutura permite separar claramente as diferentes etapas de desenvolvimento, testes e produção, garantindo controle e rastreabilidade do código.
+
+Abaixo estão os padrões de nomenclatura adotados:
+
+	⁠*main*: Contém o código final e estável, pronto para ser colocado em produção.
+
+	⁠*dev*: Branch de integração contínua onde novas funcionalidades são agrupadas antes de irem para a ⁠ main ⁠.
+
+	⁠*feat/[nome-da-feature]*: Utilizada para o desenvolvimento de novas funcionalidades a partir da branch ⁠ dev ⁠.  
+	⁠Exemplo: ⁠ feature/integracao-api ⁠
+
+	⁠*fix/[nome-do-bug]*: Utilizada para corrigir bugs encontrados durante o desenvolvimento, também originada da ⁠ dev ⁠.  
+	⁠Exemplo: ⁠ bugfix/corrige-login ⁠
+
+  *docs/[nome-da-documentacao]*: Utilizada para alterações, adições e melhorias na documentação do projeto. Originada da branch ⁠ dev ⁠.  
+  Exemplo: ⁠ docs/adiciona-guia-instalacao ⁠
+
+	⁠*hotfix/[nome-do-hotfix]*: Usada para corrigir erros críticos encontrados em produção. Originada da ⁠ main ⁠ e mergeada tanto na ⁠ main ⁠ quanto na ⁠ dev ⁠.  
+	⁠Exemplo: ⁠ hotfix/corrige-bug-em-producao ⁠
+
+Esta estrutura favorece a organização do trabalho em equipe, facilita a automação de deploys e permite o rastreamento de alterações com mais segurança ao longo das sprints.
 
 ## 2.3 Diretrizes de Uso das Branches
-- Cada nova funcionalidade deve ser desenvolvida em uma branch de feature criada a partir da branch develop.
-  - Nomeação das branches de features deve seguir o padrão feature/[nome-da-feature].
-- Todas as novas funcionalidades devem ser desenvolvidas em branches de features e integradas na branch develop através de pull requests.
-- Commits diretos na branch main são proibidos! 
-  - Configurem o Github para proteger de commits direto para a main.
-- Branches de hotfix devem ser criadas a partir da branch main para corrigir problemas críticos em produção.
-  - Nomeação das branches de hotfix deve seguir o padrão hotfix/[nome-do-hotfix].
+
+Este projeto adota uma estratégia de ramificação baseada no Gitflow, com diretrizes claras para garantir organização, rastreabilidade e integração eficiente entre as contribuições do time.
+
+### Criação de Funcionalidades
+
+•⁠  ⁠Toda nova funcionalidade deve ser desenvolvida em uma branch do tipo ⁠ feat ⁠, criada a partir da branch ⁠ develop ⁠.
+•⁠  ⁠O nome da branch deve seguir o padrão:
+
+
+feat/nome-da-feature
+
+
+Exemplo:
+
+
+feat/cadastro-usuario
+
+
+### Integração e Pull Requests
+
+•⁠  ⁠Após finalizada, a branch de feature deve ser integrada na ⁠ develop ⁠ via Pull Request (PR). Além disso, o pull request deve ser aprovado por um membro diferente do mesmo que abriu o PR.
+•⁠  ⁠O PR deve ser revisado por pelo menos um membro da equipe antes do merge.
+
+### Commits Diretos na Main
+
+•⁠  ⁠*Commits diretos na branch ⁠ main ⁠ são proibidos.*
+•⁠  ⁠A proteção da branch ⁠ main ⁠ está garantida no GitHub para evitar alterações não revisadas e imprevistos perigosos para o projeto.
+
+### Correções Críticas (Hotfixes)
+
+•⁠  ⁠Em caso de erros críticos em produção, uma branch do tipo ⁠ hotfix ⁠ é criada diretamente a partir da ⁠ main ⁠.
+•⁠  ⁠O nome da branch deve seguir o padrão:
+
+
+hotfix/descricao-do-hotfix
+
+
+Exemplo:
+
+
+hotfix/corrige-autenticacao
+
+
+•⁠  ⁠Após a correção, a branch deve ser mergeada tanto na ⁠ main ⁠ quanto na ⁠ develop ⁠.
+
+Seguindo essas diretrizes, garantimos maior controle sobre o fluxo de desenvolvimento e reduzimos riscos durante deploys e integrações.
 
 # 3. Políticas de Commit
 Integrar "Conventional Commits" nas políticas de commit ajuda a manter um histórico de commits claro e estruturado, facilitando a automação de processos como geração de changelogs e versionamento semântico.
