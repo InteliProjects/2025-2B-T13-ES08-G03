@@ -80,17 +80,137 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 ---
 
 ## 3.1 Estrutura Estática do Modelo
-_(Apresente os elementos e parâmetros da simulação, evidenciando como o modelo representa o comportamento do sistema atual.)_
 
-- **Elementos do sistema envolvidos nos RNFs selecionados:**  
-  _(Liste os componentes, módulos, serviços ou processos do sistema que serão considerados na simulação, e associe-os aos RNFs analisados.)_
+### Requisito Não Funcional: Rastreabilidade
 
-- **Estrutura e conexões entre os elementos:**  
-  _(Descreva as relações entre os componentes simulados e justifique a escolha dos parâmetros de simulação. Pode incluir diagramas, fluxos de dados, filas, threads e elementos paralelos de processamento.)_
+&nbsp;&nbsp;&nbsp;&nbsp;A rastreabilidade é um requisito não funcional que garante o registro completo das ações realizadas dentro do sistema, possibilitando a auditoria de acessos, consultas, modificações e decisões executadas por usuários ou processos automatizados. No contexto do projeto do Metrô-SP, ela é essencial para assegurar responsabilidade, conformidade e integridade nas operações realizadas sobre os dados de contratos, portfólios e projetos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Atualmente, a área de PMO utiliza um ecossistema Microsoft (SharePoint, Power BI, Power Automate e MIRO) para armazenar, automatizar e visualizar informações. No entanto, conforme mencionado pela equipe do Metrô durante a reunião de kick-off, o controle de acessos e o registro de atividades ainda são realizados manualmente, especialmente via SharePoint e Power Automate, o que dificulta a identificação de ações específicas, a verificação de autoria e a reconstrução de eventos passados.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esse RNF é particularmente crítico para o módulo de contratos, pois cada documento ou alteração precisa ser vinculado a um usuário, data, hora e contexto de modificação, de modo que se possa comprovar quem executou determinada ação, evitando disputas de responsabilidade e garantindo não repúdio.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nos processos contratuais do Metrô, os dados de contratos e aditivos são distribuídos em diferentes listas e documentos. A ausência de rastreabilidade integrada faz com que mudanças em versões, aprovações e históricos de assinatura precisem ser verificadas manualmente. Assim, a rastreabilidade assegura que cada contrato digital tenha uma trilha de auditoria completa, registrando desde o upload de arquivos até o aceite final pelo diretor responsável.
+
+#### Elementos do Sitema Envolvidos
+
+| **Elemento**                | **Função**                                 | **Relação com Rastreabilidade**                                  |
+|-----------------------------|--------------------------------------------|------------------------------------------------------------------|
+| **SharePoint (Listas e Sites)** | Armazena dados dos projetos e contratos     | Fonte principal de logs de ações e alterações.                   |
+| **Power Automate**          | Executa fluxos de aprovação e acesso       | Automatiza permissões, mas sem trilha completa de logs.           |
+| **Power BI**                | Consolida relatórios e indicadores         | Exibe dados processados, mas sem referência de origem de alterações. |
+| **MIRO**                    | Colaboração e mapa de benefícios           | Sem registro detalhado de ações de edição ou exclusão.            |
+| **Usuários (Líderes, PMO, TI)** | Executam inserções, aprovações e uploads    | Devem ser vinculados a cada ação registrada.                      |
+
+#### Estrutura e Conexão entre os Elementos
+
+&nbsp;&nbsp;&nbsp;&nbsp;Atualmente, os componentes se conectam por integrações manuais. O Power Automate lê alterações em listas do SharePoint e aciona notificações de aprovação ou modificação. No entanto, o log resultante não é consolidado, ou seja, cada fluxo armazena eventos em planilhas isoladas ou e-mails.
+
+**Modelo atual (AS IS)**
+
+1. O usuário insere ou edita um contrato no SharePoint.
+
+2. O Power Automate notifica responsáveis, mas não grava logs centralizados.
+
+3. O Power BI lê a lista consolidada para exibir relatórios mensais.
+
+4. Alterações são registradas de forma difusa, dificultando o rastreamento.
+
+**Modelo ideal (TO BE)**
+
+<div align="center">
+<sub>Figura X - Modelo de Táticas Arquiteturais: Rastreabilidade</sub><br>
+<img src="img/rastreabilidade_visao.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+1. Registrar eventos
+
+    O sistema deve capturar e registrar todas as ações realizadas por usuários e automações, criando um histórico detalhado de interações. Essa tática garante a visibilidade completa das operações e possibilita a reconstrução de eventos em auditorias. Possui os seguintes mecanismos associados:
+
+- Logs estruturados: armazenam tipo de ação, autor, timestamp e contexto.
+
+- Identificadores únicos: cada evento recebe um ID exclusivo.
+
+- Timestamps automáticos: marcam a ordem cronológica exata das ações.
+
+2. Correlacionar ações
+
+    As ações registradas devem ser associadas a entidades específicas (contratos, portfólios, projetos) e conectadas entre si quando fizerem parte de um mesmo fluxo de processo. Isso permite compreender não só o que foi feito, mas por quem, quando e em qual contexto. Possui os seguintes mecanismos associados:
+
+- IDs relacionais: conectam ações a entidades e usuários.
+
+- Associação contrato/usuário: cada ação é vinculada ao documento ou projeto correspondente.
+
+- Contexto de processo: identifica o fluxo (ex: aprovação, revisão, assinatura).
+
+3. Versionar dados
+
+    Cada modificação deve gerar uma nova versão do registro, sem sobrescrever a anterior. Essa tática garante histórico completo e previne perda de informação, permitindo reverter alterações indevidas. Possui os seguintes mecanismos associados:
+
+- Histórico de versões: mantém registros anteriores acessíveis.
+
+- Controle de edição: bloqueia edições simultâneas e rastreia autores.
+
+- Armazenamento incremental: salva apenas as diferenças entre versões para otimizar espaço.
+
+4. Centralizar logs
+
+    Os registros de ações devem ser consolidados em um repositório unificado, integrando dados de diferentes ferramentas (SharePoint, Power Automate, Power BI). Isso elimina redundâncias e facilita auditorias. Possui os seguintes mecanismos associados:
+
+- Base unificada de auditoria: concentra logs de todas as fontes.
+
+- Padronização de formato: estrutura uniforme de registro para todos os componentes do sistema.
+
+- Mecanismo de sincronização: fluxo que mantém os registros atualizados entre os módulos do sistema.
+
+5. Auditar e recuperar
+
+    Os logs e versões devem ser facilmente acessíveis e visualizados por meio de ferramentas que permitam auditorias, filtros de consulta e restauração de estados anteriores. Essa tática fecha o ciclo da rastreabilidade, permitindo análise e correção de falhas. Possui os seguintes mecanismos associados:
+
+- Painel de histórico: apresenta linha do tempo de ações por contrato.
+
+- Filtros de consulta: permitem buscas por usuário, data ou tipo de ação.
+
+- Restauração de versões: retorna o sistema a um estado anterior validado.
 
 ---
 
 ## 3.2 Modelagem Comportamental e Simulação dos RNFs
+
+### Requisito Não Funcional: Rastreabilidade
+#### Cenários de Simulação
+
+| **Cenário** | **Descrição da Situação** | **Comportamento Atual (AS IS)** | **Comportamento Desejado (TO BE)** | **Indicadores Observados / Esperados** |
+|--------------|----------------------------|----------------------------------|------------------------------------|----------------------------------------|
+| **1. Acesso simultâneo a contrato** | Dois usuários editam o mesmo contrato quase simultaneamente. | O sistema não registra conflitos nem ordem de ações; histórico inconsistente. | Registro automático de sessões simultâneas, logs cronológicos e bloqueio de edição concorrente. | % de conflitos registrados (↑), tempo de resolução de conflito (↓), confiabilidade do histórico (↑). |
+| **2. Alteração sem registro completo** | Um gerente atualiza o status de um projeto no SharePoint. | Power Automate executa a automação, mas o log não é centralizado; alteração não rastreável. | Cada atualização gera evento logado com ID, autor, timestamp e origem; log acessível no repositório central. | % de ações rastreáveis (↑), tempo de auditoria (↓), integridade de dados (↑). |
+| **3. Consulta excessiva ou suspeita** | Um usuário acessa repetidamente um contrato confidencial. | Sistema não registra volume nem frequência de acessos; ausência de alertas. | Implementação de registro de consultas e alertas de acesso anômalo com base em padrões. | nº de alertas gerados (↑), taxa de consultas suspeitas detectadas (↑), acessos indevidos não rastreados (↓). |
+| **4. Falha de recuperação de contrato** | Após erro em fluxo, um contrato é substituído indevidamente. | Não há cópia automática; restauração manual e incompleta. | Controle de versão ativo, restauração automatizada e vinculação ao ID do usuário. | % de versões recuperáveis (↑), tempo médio de restauração (↓), perda de dados (↓). |
+
+**Cenário 1: Acesso simultâneo a contrato**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Este cenário simula uma situação de edição concorrente, em que dois usuários interagem simultaneamente com o mesmo contrato. No modelo atual, o SharePoint apenas sobrescreve o último salvamento, sem registrar o conflito nem a ordem das modificações. Isso causa perda de rastreabilidade e incerteza sobre quem foi o autor da versão final.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na simulação TO BE, a tática “Versionar dados” permitiria registrar cada sessão de edição com identificadores únicos, timestamps automáticos e bloqueio temporário de edição concorrente, garantindo um histórico confiável e auditável.
+
+**Cenário 2: Alteração de dados sem registro completo**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Representa situações em que ações automatizadas (via Power Automate) atualizam status de projetos sem gerar logs centralizados. Hoje, o histórico de edição no SharePoint mostra apenas o último autor, sem detalhar quem disparou a automação nem qual campo foi modificado.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na arquitetura ideal, cada atualização seria registrada com ID relacional (usuário + contrato + processo), gravada na base central de auditoria, e exibida em tempo real nos relatórios. Isso reduziria o tempo de auditoria e aumentaria a transparência dos fluxos internos.
+
+**Cenário 3: Consulta excessiva ou suspeita**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Foca em acessos indevidos ou consultas recorrentes a documentos sensíveis. Atualmente, o sistema não monitora padrões de acesso — o que inviabiliza a detecção de comportamentos suspeitos, como alguém revisando o mesmo contrato dezenas de vezes.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação TO BE inclui a tática “Registrar eventos” e mecanismos de correlação de ações, permitindo identificar acessos anômalos por frequência ou horário. Essa visibilidade é essencial para segurança e compliance, sem depender de alertas manuais.
+
+**Cenário 4: Falha de recuperação de contrato**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Neste caso, uma falha no fluxo automatizado causa substituição acidental de um contrato. O modelo atual não possui backup automático nem controle de versão confiável, dificultando a recuperação de estados anteriores e a comprovação de autoria.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Com a aplicação das táticas “Versionar dados” e “Auditar e recuperar”, o sistema armazenaria versões incrementais, permitindo restaurar qualquer estado anterior com integridade garantida. Além disso, seria possível identificar com precisão quem executou a última ação antes da falha.
+
 _(Descreva os cenários de simulação definidos, os dados utilizados, as execuções realizadas e os resultados obtidos.)_
 
 - **Cenários de simulação:** _(Liste os cenários e parâmetros simulados.)_  
