@@ -211,10 +211,30 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 
 &nbsp;&nbsp;&nbsp;&nbsp;Com a aplicação das táticas “Versionar dados” e “Auditar e recuperar”, o sistema armazenaria versões incrementais, permitindo restaurar qualquer estado anterior com integridade garantida. Além disso, seria possível identificar com precisão quem executou a última ação antes da falha.
 
-_(Descreva os cenários de simulação definidos, os dados utilizados, as execuções realizadas e os resultados obtidos.)_
 
-- **Cenários de simulação:** _(Liste os cenários e parâmetros simulados.)_  
-- **Dados e evidências:** _(Apresente os registros de simulação e as métricas observadas.)_
+#### Dados e Evidências
+
+&nbsp;&nbsp;&nbsp;&nbsp;Durante a simulação do cenário atual (AS IS), foi observado que os registros do sistema são parciais e dispersos entre diferentes ferramentas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os logs exportados do SharePoint mostram apenas informações básicas, como a data e o autor da última edição, sem detalhar o tipo de modificação realizada ou sua origem.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O Power BI, por sua vez, não diferencia alterações feitas manualmente daquelas executadas por automações, o que dificulta a rastreabilidade de eventos e a identificação precisa de suas causas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nos fluxos de aprovação e edição, o processo de rastreamento da origem de inconsistências ainda depende de verificações manuais, exigindo consultas cruzadas entre planilhas, históricos e registros de diferentes sistemas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Essas observações demonstram que o ambiente atual apresenta um alto grau de fragmentação dos logs, o que impacta diretamente na confiabilidade das auditorias e na capacidade de reconstruir o histórico completo das ações realizadas.
+
+#### Consolidação dos Resultados da Simulação
+
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação do cenário atual (AS IS) evidenciou que o sistema apresenta rastreabilidade fragmentada e dependente de registros distribuídos entre diferentes ferramentas. Essa fragmentação resulta em baixa visibilidade sobre a origem e o encadeamento das ações, especialmente em processos que envolvem automações e aprovações simultâneas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A ausência de um log centralizado e padronizado compromete a capacidade de reconstruir o histórico completo de modificações, dificultando a comprovação de autoria e o rastreamento de decisões críticas. Além disso, a falta de distinção entre alterações manuais e automáticas introduz ambiguidades nos relatórios e reduz a confiabilidade das informações apresentadas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O esforço manual exigido para identificar a origem de erros ou inconsistências demonstra a necessidade de mecanismos que garantam correlação entre eventos, com estrutura uniforme de registro e sincronização entre os módulos do sistema.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Em síntese, os resultados da simulação indicam que, embora o sistema atual possua registros básicos de ações, ele não assegura a rastreabilidade completa necessária para auditorias formais e para a confiabilidade do ciclo de vida dos contratos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas propostas representa um avanço essencial para atingir um nível de rastreabilidade adequado às exigências de transparência, responsabilidade e integridade da operação contratual.
 
 ---
 
