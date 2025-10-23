@@ -46,8 +46,26 @@ _conteúdo_
 # 2. Avaliação das Sprints
 _conteúdo_
 
-## 2.1 Sprint 1
-_conteúdo_
+## 2.1 Sprint Atual
+
+## Pontos Fortes
+
+    A equipe demonstrou boa sinergia na **tomada de decisões relacionadas às tarefas**, garantindo que todos estivessem de acordo com o que seria desenvolvido. Esse alinhamento facilitou o planejamento inicial e evitou conflitos sobre prioridades e responsabilidades. A clareza nos objetivos gerais também contribuiu para um ambiente de trabalho cooperativo, reforçando o comprometimento do grupo com as metas da sprint.
+
+## Pontos Fracos
+
+&emsp;Durante o andamento da sprint, surgiram **dificuldades de comunicação e acompanhamento** das atividades dos demais membros. Parte desse problema ocorreu devido a **ferramentas que não estavam funcionando adequadamente**, comprometendo a visibilidade do progresso da equipe.
+&emsp;Além disso, a **divisão das tarefas em artefatos completos** dificultou o entendimento sobre o que cada integrante estava fazendo em tempo real, reduzindo a integração entre as partes e a possibilidade de apoio mútuo durante o desenvolvimento.
+
+## Sugestões de Melhorias
+
+&emsp;Para as próximas sprints, recomenda-se implementar as seguintes ações:
+
+* **Melhorar a comunicação e visibilidade das tarefas**: Garantir que as ferramentas de acompanhamento estejam funcionando corretamente e sejam utilizadas de forma padronizada por todos os membros.
+* **Dividir as tarefas em partes menores e interdependentes**: Isso permitirá um acompanhamento mais granular do progresso e incentivará maior colaboração entre os integrantes.
+* **Reforçar checkpoints de alinhamento**: Promover encontros curtos e regulares para atualizar o status das atividades e identificar obstáculos de forma precoce.
+
+&emsp;Com essas melhorias, a equipe poderá aprimorar a transparência no trabalho conjunto e fortalecer a cooperação, garantindo entregas mais integradas e eficientes.
 
 ## 2.2 Sprint 2
 _conteúdo_
