@@ -147,13 +147,26 @@ Os tipos devem ser:
 > **test**: Adição ou correção de testes.
 > **chore**: Atualizações de tarefas de build ou ferramentas auxiliares e bibliotecas, como a geração de documentação.
 
-Exemplo de commit: feat(auth): add login feature with JWT
+### Exemplo prático
 
-Proibido:
-- O uso de emojis nas mensagens de commit, e commits com mensagens vagas como "melhorias" ou "atualizações".
 
-IMPORTANTE!
-- Realizar commits frequentes (diários) para facilitar o rastreamento de mudanças e a colaboração.
+feat: adiciona component de login com JWT
+
+
+Esse commit representa a adição de uma nova funcionalidade (⁠ feat ⁠) relacionada à autenticação, com uma mensagem clara sobre o que foi feito.
+
+### Recomendações
+
+•⁠  ⁠Escreva a mensagem no imperativo (ex: "adiciona", "corrige", "cria").
+•⁠  ⁠Evite commits genéricos como "atualização", "ajustes", "coisas".
+•⁠  ⁠Commits devem ser pequenos e frequentes - de forma a ajudar o acompanhamento de desenvolvimento de features.
+•⁠  ⁠Commits com múltiplas alterações devem ser evitados — prefira dividir por propósito.
+
+Essa padronização contribui para a manutenção do código, facilita a revisão por pares e melhora a compreensão do histórico por toda a equipe.
+
+### Proibido:
+
+•⁠  ⁠O uso de emojis nas mensagens de commits é proibido.
 
 # 4. Política de Push e Pull Requests
 
