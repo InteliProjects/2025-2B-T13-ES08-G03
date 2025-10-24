@@ -46,29 +46,102 @@ _conteúdo_
 Este documento estabelece diretrizes claras para a utilização de boas práticas no desenvolvimento de software, visando a organização e a qualidade do código. Todos os membros da equipe devem seguir as instruções definidas.
 
 # 2. Política de Branches
-_conteúdo_
 
 ## 2.1 Visão Geral do Gitflow
-Nota: Fornecer uma breve explicação sobre o Gitflow e sua importância para o gerenciamento eficiente do código fonte.
+O Gitflow é uma estratégia de versionamento pensada para um controle mais eficiente do versionamento de código em em desenvolvimento de projetos. O modelo propõe uma estruturação de branches com papéis bem definidos, ajudando na organização, previsibilidade eficiência no desenvolvimento de um produto.
+
+A principal ideia do Gitflow é separar as funcionalidades em desenvolvimento do código que está sendo produzido, por meio do uso de branches como ⁠ main ⁠, ⁠ develop ⁠, ⁠ feature ⁠, ⁠ docs ⁠ e ⁠ fix ⁠. Essa divisão simplifica a colaboração em equipe, a iteratividade do desenvolvimento e o controle de versões, especialmente em projetos que adotam sprints, deploys regulares e diversas entregas simultâneas.
+
+A adoção do Gitflow permite:
+
+•⁠  ⁠Rastreamento de mudanças.
+•⁠  ⁠Simplicidade na criação de versões estáveis.
+•⁠  ⁠Um fluxo de trabalho que se adapta ao desenvolvimento iterativo e colaborativo.
 
 ## 2.2 Estrutura de Branches
-Padrão de Nomenclatura das Branches:
 
-> **main**: Contém o código pronto para produção.
-> **dev**: Integração contínua das novas funcionalidades em desenvolvimento.
-> **feature/[nome-da-feature]**: Para desenvolvimento de novas funcionalidades. Exemplo: feature/integracao-api
-> **bugfix/[nome-do-bug]**: Para correção de bugs. Exemplo: bugfix/corrige-login
-> **release/[versao]**: Preparação para lançamento de uma nova versão. Exemplo: release/v1.0.0
-> **hotfix/[nome-do-hotfix]**: Correção urgente diretamente na produção. Exemplo: hotfix/corrige-bug-em-producao
+A organização do fluxo de desenvolvimento do projeto será baseada em uma estrutura de branches inspirada no modelo Gitflow. Essa estrutura permite separar claramente as diferentes etapas de desenvolvimento, testes e produção, garantindo controle e rastreabilidade do código.
+
+Abaixo estão os padrões de nomenclatura adotados:
+
+	⁠*main*: Contém o código final e estável, pronto para ser colocado em produção.
+
+	⁠*dev*: Branch de integração contínua onde novas funcionalidades são agrupadas antes de irem para a ⁠ main ⁠.
+
+	⁠*feat/[nome-da-feature]*: Utilizada para o desenvolvimento de novas funcionalidades a partir da branch ⁠ dev ⁠.  
+	⁠Exemplo: ⁠ feature/integracao-api ⁠
+
+	⁠*fix/[nome-do-bug]*: Utilizada para corrigir bugs encontrados durante o desenvolvimento, também originada da ⁠ dev ⁠.  
+	⁠Exemplo: ⁠ bugfix/corrige-login ⁠
+
+  	*docs/[nome-da-documentacao]*: Utilizada para alterações, adições e melhorias na documentação do projeto. Originada da branch ⁠ dev ⁠.  
+  	Exemplo: ⁠ docs/adiciona-guia-instalacao ⁠
+
+	⁠*hotfix/[nome-do-hotfix]*: Usada para corrigir erros críticos encontrados em produção. Originada da ⁠ main ⁠ e mergeada tanto na ⁠ main ⁠ quanto na ⁠ dev ⁠.  
+	⁠Exemplo: ⁠ hotfix/corrige-bug-em-producao ⁠
+
+Esta estrutura favorece a organização do trabalho em equipe, facilita a automação de deploys e permite o rastreamento de alterações com mais segurança ao longo das sprints.
 
 ## 2.3 Diretrizes de Uso das Branches
-- Cada nova funcionalidade deve ser desenvolvida em uma branch de feature criada a partir da branch develop.
-  - Nomeação das branches de features deve seguir o padrão feature/[nome-da-feature].
-- Todas as novas funcionalidades devem ser desenvolvidas em branches de features e integradas na branch develop através de pull requests.
-- Commits diretos na branch main são proibidos! 
-  - Configurem o Github para proteger de commits direto para a main.
-- Branches de hotfix devem ser criadas a partir da branch main para corrigir problemas críticos em produção.
-  - Nomeação das branches de hotfix deve seguir o padrão hotfix/[nome-do-hotfix].
+
+Este projeto adota uma estratégia de ramificação baseada no Gitflow, com diretrizes claras para garantir organização, rastreabilidade e integração eficiente entre as contribuições do time.
+
+### Criação de Funcionalidades
+
+•⁠  ⁠Toda nova funcionalidade deve ser desenvolvida em uma branch do tipo ⁠ feat ⁠, criada a partir da branch ⁠ develop ⁠.
+•⁠  ⁠O nome da branch deve seguir o padrão:
+
+
+feat/nome-da-feature
+
+
+Exemplo:
+
+
+feat/cadastro-usuario
+
+
+### Integração e Pull Requests
+
+•⁠  ⁠Após finalizada, a branch de feature deve ser integrada na ⁠ develop ⁠ via Pull Request (PR). Além disso, o pull request deve ser aprovado por um membro diferente do mesmo que abriu o PR.
+•⁠  ⁠O PR deve ser revisado por pelo menos um membro da equipe antes do merge.
+
+### Commits Diretos na Main
+
+•⁠  ⁠*Commits diretos na branch ⁠ main ⁠ são proibidos.*
+•⁠  ⁠A proteção da branch ⁠ main ⁠ está garantida no GitHub para evitar alterações não revisadas e imprevistos perigosos para o projeto.
+
+### Correções Críticas (Hotfixes)
+
+•⁠  ⁠Em caso de erros críticos em produção, uma branch do tipo ⁠ hotfix ⁠ é criada diretamente a partir da ⁠ main ⁠.
+•⁠  ⁠O nome da branch deve seguir o padrão:
+
+
+hotfix/descricao-do-hotfix
+
+
+Exemplo:
+
+
+hotfix/corrige-autenticacao
+
+
+•⁠  ⁠Após a correção, a branch deve ser mergeada tanto na ⁠ main ⁠ quanto na ⁠ develop ⁠.
+
+## 2.4 Regras de Merge
+•⁠  ⁠*Proibido* commit direto em ⁠ main ⁠ e ⁠ develop ⁠.
+•⁠  ⁠Pull Requests (PR) obrigatórios, com:
+  - Aprovação mínima de *1 revisor que não seja o autor*.
+  - Passagem em *pipelines automáticos* (build, testes, lint).
+•⁠  ⁠Após merge de hotfix na ⁠ main ⁠, fazer merge da ⁠ main ⁠ para ⁠ develop ⁠.
+
+## 2.5 Proteção de Branches
+•⁠  ⁠Bloquear ⁠ git push --force ⁠ em ⁠ main ⁠ e ⁠ develop ⁠.
+•⁠  ⁠Habilitar “Require status checks to pass before merging”.
+
+*A aplicação desses padrões de desenvolvimento serão implementados na sprint 2*
+
+Seguindo essas diretrizes, garantimos maior controle sobre o fluxo de desenvolvimento e reduzimos riscos durante deploys e integrações.
 
 # 3. Políticas de Commit
 Integrar "Conventional Commits" nas políticas de commit ajuda a manter um histórico de commits claro e estruturado, facilitando a automação de processos como geração de changelogs e versionamento semântico.
@@ -87,23 +160,50 @@ Os tipos devem ser:
 > **test**: Adição ou correção de testes.
 > **chore**: Atualizações de tarefas de build ou ferramentas auxiliares e bibliotecas, como a geração de documentação.
 
-Exemplo de commit: feat(auth): add login feature with JWT
+### Exemplo prático
 
-Proibido:
-- O uso de emojis nas mensagens de commit, e commits com mensagens vagas como "melhorias" ou "atualizações".
 
-IMPORTANTE!
-- Realizar commits frequentes (diários) para facilitar o rastreamento de mudanças e a colaboração.
+feat: adiciona component de login com JWT
+
+
+Esse commit representa a adição de uma nova funcionalidade (⁠ feat ⁠) relacionada à autenticação, com uma mensagem clara sobre o que foi feito.
+
+### Recomendações
+
+•⁠  ⁠Escreva a mensagem no imperativo (ex: "adiciona", "corrige", "cria").
+•⁠  ⁠Evite commits genéricos como "atualização", "ajustes", "coisas".
+•⁠  ⁠Commits devem ser pequenos e frequentes - de forma a ajudar o acompanhamento de desenvolvimento de features.
+•⁠  ⁠Commits com múltiplas alterações devem ser evitados — prefira dividir por propósito.
+
+Essa padronização contribui para a manutenção do código, facilita a revisão por pares e melhora a compreensão do histórico por toda a equipe.
+
+### Proibido:
+
+•⁠  ⁠O uso de emojis nas mensagens de commits é proibido.
+
+
+## 3.1 Convenções de nomes de arquivos e imagens
+
+•⁠  ⁠Pastas de imagens para frontend e documentação: ⁠ src/frontend/public/imagens/ ⁠ e ⁠ documentos/imagens/ ⁠.
+
+•⁠  ⁠Use lower-kebab-case em nomes de arquivos e imagens: por exemplo ⁠ tela-dashboard-v1.png ⁠, ⁠ rf01-sequencia.png ⁠.
+
+•⁠  ⁠Evite espaços, acentuação e caracteres especiais em nomes de arquivos. Use ⁠ - ⁠ para separar palavras.
+
 
 # 4. Política de Push e Pull Requests
 
 **Políticas de Push**:
 - Não é permitido fazer push diretamente para a main ou dev.
-- Todas as contribuições devem ser feitas via branches e submetidas por meio de pull requests.
+•⁠  ⁠Todas as alterações no projeto devem ser feitas por meio de branches individuais, seguindo a convenção estabelecida (ex: ⁠ feat/nome-da-feature ⁠, ⁠ fix/corrige-bug ⁠).
+
+•⁠  ⁠O push só é permitido em branches auxiliares (feat, fix, etc.), que deverão ser integradas por meio de Pull Requests.
 
 **Regras de Push**:
 - Todo código deve passar por revisão de código por pares antes de ser mergeado.
 - A revisão só deve ser aprovada se os testes automatizados forem bem-sucedidos e os critérios de qualidade (cobertura de testes, análise de código) forem atendidos.
+- O projeto possui um template de PR no GitHub que deve ser preenchido de forma a evidenciar as mudanças propostas naquele pull request.
+- ⁠A branch só poderá ser mergeada após aprovação por, no mínimo, um revisor que não seja o mesmo que fez.
 
 **Revisão por Pares - Critério de Aprovação**:
 - O pull request deve ser revisado por, no mínimo, uma pessoa.
@@ -115,6 +215,13 @@ IMPORTANTE!
   - Não introduz duplicidade de código.
 - Após a aprovação, a branch deve ser mergeada na dev e o pull request pode ser fechado. 
 - O Scrum Master da Sprint é responsável por subir os artefatos para a MAIN ao final da Sprint.
+
+**Formato de nome dos pull resquests**:
+
+- O título dos pull resquests deve serguir a seguinte estrutura: 
+  - {TIPO} | {Mensagem clara e descritiva}
+
+- Exemplo prático: DOCS | Adiciona politica de branches/commits/push e pull requests #5
 
 
 ## 5. Infraestrutura como Código
@@ -152,6 +259,11 @@ IMPORTANTE!
   - DB_PASS= # Senha do banco (NUNCA commitada)
   - SECRET_KEY= # Chave secreta do sistema
 
+## 9. Política de Trabalho
+&nbsp;&nbsp;&nbsp;&nbsp;Nossa política de trabalho para dailies é simples e direta. Todos os dias, das 14:00 às 14:15, cada pessoa fala primeiro o que fez no dia anterior, em seguida se há algum impedimento, e por fim o que fará no dia. Caso alguém vá faltar, deve enviar a daily por WhatsApp ou Slack antes ou durante o horário. Sempre que abrir um PR, avisar no canal para facilitar as revisões, e manter o Trello aberto durante a reunião para atualizar status e enxergar o que ainda falta. Se sobrar tempo dentro do timebox, usamos o restante para discutir pontos do projeto que dependem de alinhamento rápido.
+
+&nbsp;&nbsp;&nbsp;&nbsp;No GitHub, seguimos a mesma lógica de clareza e fluxo: commits quando a task é finalizada, com mensagens claras no padrão Conventional Commits, sempre referenciando sobre o que foi realizado no commit ou no PR. Nada vai direto para main: trabalhamos em branches nomeadas e abrimos PR para a develop, fazendo uma marcação caso ainda faltar acabamento. Todo PR deve ter descrição objetiva do que muda; ao abrir, marcar revisores, e avisar no canal. Mantemos os PRs enxutos para revisão rápida e evitamos “mega PRs”. Antes de pedir merge, garantir que o PR não está com nenhum conflito; caso surgir conflito, resolver sem force push em branches compartilhadas. Ao aprovar ou solicitar mudanças, deixar comentários objetivos; ao mergear, atualizar o status no Trello e fechar a issue vinculada.
+
 # Referências
 - Conventional Commits: https://www.conventionalcommits.org/en/v1.0.0/
 - GitFlow: https://nvie.com/posts/a-successful-git-branching-model/
@@ -169,3 +281,4 @@ IMPORTANTE!
 - How to Use Git Revert and Git Reset: https://www.git-tower.com/learn/git/faq/git-reset-vs-revert/
 - 12 Factor App: Config: https://12factor.net/config
 - Dotenv (Exemplo e uso de arquivos .env): https://github.com/motdotla/dotenv#usage
+
