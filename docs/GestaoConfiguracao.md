@@ -181,6 +181,16 @@ Essa padronização contribui para a manutenção do código, facilita a revisã
 
 •⁠  ⁠O uso de emojis nas mensagens de commits é proibido.
 
+
+## 3.1 Convenções de nomes de arquivos e imagens
+
+•⁠  ⁠Pastas de imagens para frontend e documentação: ⁠ src/frontend/public/imagens/ ⁠ e ⁠ documentos/imagens/ ⁠.
+
+•⁠  ⁠Use lower-kebab-case em nomes de arquivos e imagens: por exemplo ⁠ tela-dashboard-v1.png ⁠, ⁠ rf01-sequencia.png ⁠.
+
+•⁠  ⁠Evite espaços, acentuação e caracteres especiais em nomes de arquivos. Use ⁠ - ⁠ para separar palavras.
+
+
 # 4. Política de Push e Pull Requests
 
 **Políticas de Push**:
