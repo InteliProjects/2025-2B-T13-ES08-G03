@@ -214,51 +214,51 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 
     O sistema deve capturar e registrar todas as ações realizadas por usuários e automações, criando um histórico detalhado de interações. Essa tática garante a visibilidade completa das operações e possibilita a reconstrução de eventos em auditorias. Possui os seguintes mecanismos associados:
 
-- Logs estruturados: armazenam tipo de ação, autor, timestamp e contexto.
+  - Logs estruturados: armazenam tipo de ação, autor, timestamp e contexto.
 
-- Identificadores únicos: cada evento recebe um ID exclusivo.
+  - Identificadores únicos: cada evento recebe um ID exclusivo.
 
-- Timestamps automáticos: marcam a ordem cronológica exata das ações.
+  - Timestamps automáticos: marcam a ordem cronológica exata das ações.
 
 2. Correlacionar ações
 
     As ações registradas devem ser associadas a entidades específicas (contratos, portfólios, projetos) e conectadas entre si quando fizerem parte de um mesmo fluxo de processo. Isso permite compreender não só o que foi feito, mas por quem, quando e em qual contexto. Possui os seguintes mecanismos associados:
 
-- IDs relacionais: conectam ações a entidades e usuários.
+  - IDs relacionais: conectam ações a entidades e usuários.
 
-- Associação contrato/usuário: cada ação é vinculada ao documento ou projeto correspondente.
+  - Associação contrato/usuário: cada ação é vinculada ao documento ou projeto correspondente.
 
-- Contexto de processo: identifica o fluxo (ex: aprovação, revisão, assinatura).
+  - Contexto de processo: identifica o fluxo (ex: aprovação, revisão, assinatura).
 
 3. Versionar dados
 
     Cada modificação deve gerar uma nova versão do registro, sem sobrescrever a anterior. Essa tática garante histórico completo e previne perda de informação, permitindo reverter alterações indevidas. Possui os seguintes mecanismos associados:
 
-- Histórico de versões: mantém registros anteriores acessíveis.
+  - Histórico de versões: mantém registros anteriores acessíveis.
 
-- Controle de edição: bloqueia edições simultâneas e rastreia autores.
+  - Controle de edição: bloqueia edições simultâneas e rastreia autores.
 
-- Armazenamento incremental: salva apenas as diferenças entre versões para otimizar espaço.
+  - Armazenamento incremental: salva apenas as diferenças entre versões para otimizar espaço.
 
 4. Centralizar logs
 
     Os registros de ações devem ser consolidados em um repositório unificado, integrando dados de diferentes ferramentas (SharePoint, Power Automate, Power BI). Isso elimina redundâncias e facilita auditorias. Possui os seguintes mecanismos associados:
 
-- Base unificada de auditoria: concentra logs de todas as fontes.
+  - Base unificada de auditoria: concentra logs de todas as fontes.
 
-- Padronização de formato: estrutura uniforme de registro para todos os componentes do sistema.
+  - Padronização de formato: estrutura uniforme de registro para todos os componentes do sistema.
 
-- Mecanismo de sincronização: fluxo que mantém os registros atualizados entre os módulos do sistema.
+  - Mecanismo de sincronização: fluxo que mantém os registros atualizados entre os módulos do sistema.
 
 5. Auditar e recuperar
 
     Os logs e versões devem ser facilmente acessíveis e visualizados por meio de ferramentas que permitam auditorias, filtros de consulta e restauração de estados anteriores. Essa tática fecha o ciclo da rastreabilidade, permitindo análise e correção de falhas. Possui os seguintes mecanismos associados:
 
-- Painel de histórico: apresenta linha do tempo de ações por contrato.
+  - Painel de histórico: apresenta linha do tempo de ações por contrato.
 
-- Filtros de consulta: permitem buscas por usuário, data ou tipo de ação.
+  - Filtros de consulta: permitem buscas por usuário, data ou tipo de ação.
 
-- Restauração de versões: retorna o sistema a um estado anterior validado.
+  - Restauração de versões: retorna o sistema a um estado anterior validado.
 
 ---
 
@@ -772,4 +772,5 @@ _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 for
 
 # Referências
 _conteúdo_
+
 
