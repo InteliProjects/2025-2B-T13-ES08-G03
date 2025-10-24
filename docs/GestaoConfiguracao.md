@@ -74,8 +74,8 @@ Abaixo estão os padrões de nomenclatura adotados:
 	⁠*fix/[nome-do-bug]*: Utilizada para corrigir bugs encontrados durante o desenvolvimento, também originada da ⁠ dev ⁠.  
 	⁠Exemplo: ⁠ bugfix/corrige-login ⁠
 
-  *docs/[nome-da-documentacao]*: Utilizada para alterações, adições e melhorias na documentação do projeto. Originada da branch ⁠ dev ⁠.  
-  Exemplo: ⁠ docs/adiciona-guia-instalacao ⁠
+  	*docs/[nome-da-documentacao]*: Utilizada para alterações, adições e melhorias na documentação do projeto. Originada da branch ⁠ dev ⁠.  
+  	Exemplo: ⁠ docs/adiciona-guia-instalacao ⁠
 
 	⁠*hotfix/[nome-do-hotfix]*: Usada para corrigir erros críticos encontrados em produção. Originada da ⁠ main ⁠ e mergeada tanto na ⁠ main ⁠ quanto na ⁠ dev ⁠.  
 	⁠Exemplo: ⁠ hotfix/corrige-bug-em-producao ⁠
@@ -245,3 +245,4 @@ Essa padronização contribui para a manutenção do código, facilita a revisã
 - How to Use Git Revert and Git Reset: https://www.git-tower.com/learn/git/faq/git-reset-vs-revert/
 - 12 Factor App: Config: https://12factor.net/config
 - Dotenv (Exemplo e uso de arquivos .env): https://github.com/motdotla/dotenv#usage
+
