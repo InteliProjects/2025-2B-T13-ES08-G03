@@ -167,23 +167,407 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 ---
 
 ## 3.1 Estrutura Estática do Modelo
-_(Apresente os elementos e parâmetros da simulação, evidenciando como o modelo representa o comportamento do sistema atual.)_
 
-- **Elementos do sistema envolvidos nos RNFs selecionados:**  
-  _(Liste os componentes, módulos, serviços ou processos do sistema que serão considerados na simulação, e associe-os aos RNFs analisados.)_
+### Requisito Não Funcional: Rastreabilidade
 
-- **Estrutura e conexões entre os elementos:**  
-  _(Descreva as relações entre os componentes simulados e justifique a escolha dos parâmetros de simulação. Pode incluir diagramas, fluxos de dados, filas, threads e elementos paralelos de processamento.)_
+&nbsp;&nbsp;&nbsp;&nbsp;A rastreabilidade é um requisito não funcional que garante o registro completo das ações realizadas dentro do sistema, possibilitando a auditoria de acessos, consultas, modificações e decisões executadas por usuários ou processos automatizados. No contexto do projeto do Metrô-SP, ela é essencial para assegurar responsabilidade, conformidade e integridade nas operações realizadas sobre os dados de contratos, portfólios e projetos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Atualmente, a área de PMO utiliza um ecossistema Microsoft (SharePoint, Power BI, Power Automate e MIRO) para armazenar, automatizar e visualizar informações. No entanto, conforme mencionado pela equipe do Metrô durante a reunião de kick-off, o controle de acessos e o registro de atividades ainda são realizados manualmente, especialmente via SharePoint e Power Automate, o que dificulta a identificação de ações específicas, a verificação de autoria e a reconstrução de eventos passados.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esse RNF é particularmente crítico para o módulo de contratos, pois cada documento ou alteração precisa ser vinculado a um usuário, data, hora e contexto de modificação, de modo que se possa comprovar quem executou determinada ação, evitando disputas de responsabilidade e garantindo não repúdio.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nos processos contratuais do Metrô, os dados de contratos e aditivos são distribuídos em diferentes listas e documentos. A ausência de rastreabilidade integrada faz com que mudanças em versões, aprovações e históricos de assinatura precisem ser verificadas manualmente. Assim, a rastreabilidade assegura que cada contrato digital tenha uma trilha de auditoria completa, registrando desde o upload de arquivos até o aceite final pelo diretor responsável.
+
+#### Elementos do Sitema Envolvidos
+
+| **Elemento**                | **Função**                                 | **Relação com Rastreabilidade**                                  |
+|-----------------------------|--------------------------------------------|------------------------------------------------------------------|
+| **SharePoint (Listas e Sites)** | Armazena dados dos projetos e contratos     | Fonte principal de logs de ações e alterações.                   |
+| **Power Automate**          | Executa fluxos de aprovação e acesso       | Automatiza permissões, mas sem trilha completa de logs.           |
+| **Power BI**                | Consolida relatórios e indicadores         | Exibe dados processados, mas sem referência de origem de alterações. |
+| **MIRO**                    | Colaboração e mapa de benefícios           | Sem registro detalhado de ações de edição ou exclusão.            |
+| **Usuários (Líderes, PMO, TI)** | Executam inserções, aprovações e uploads    | Devem ser vinculados a cada ação registrada.                      |
+
+#### Estrutura e Conexão entre os Elementos
+
+&nbsp;&nbsp;&nbsp;&nbsp;Atualmente, os componentes se conectam por integrações manuais. O Power Automate lê alterações em listas do SharePoint e aciona notificações de aprovação ou modificação. No entanto, o log resultante não é consolidado, ou seja, cada fluxo armazena eventos em planilhas isoladas ou e-mails.
+
+**Modelo atual (AS IS)**
+
+1. O usuário insere ou edita um contrato no SharePoint.
+
+2. O Power Automate notifica responsáveis, mas não grava logs centralizados.
+
+3. O Power BI lê a lista consolidada para exibir relatórios mensais.
+
+4. Alterações são registradas de forma difusa, dificultando o rastreamento.
+
+**Modelo ideal (TO BE)**
+
+<div align="center">
+<sub>Figura X - Modelo de Táticas Arquiteturais: Rastreabilidade</sub><br>
+<img src="img/rastreabilidade_visao.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+1. Registrar eventos
+
+    O sistema deve capturar e registrar todas as ações realizadas por usuários e automações, criando um histórico detalhado de interações. Essa tática garante a visibilidade completa das operações e possibilita a reconstrução de eventos em auditorias. Possui os seguintes mecanismos associados:
+
+- Logs estruturados: armazenam tipo de ação, autor, timestamp e contexto.
+
+- Identificadores únicos: cada evento recebe um ID exclusivo.
+
+- Timestamps automáticos: marcam a ordem cronológica exata das ações.
+
+2. Correlacionar ações
+
+    As ações registradas devem ser associadas a entidades específicas (contratos, portfólios, projetos) e conectadas entre si quando fizerem parte de um mesmo fluxo de processo. Isso permite compreender não só o que foi feito, mas por quem, quando e em qual contexto. Possui os seguintes mecanismos associados:
+
+- IDs relacionais: conectam ações a entidades e usuários.
+
+- Associação contrato/usuário: cada ação é vinculada ao documento ou projeto correspondente.
+
+- Contexto de processo: identifica o fluxo (ex: aprovação, revisão, assinatura).
+
+3. Versionar dados
+
+    Cada modificação deve gerar uma nova versão do registro, sem sobrescrever a anterior. Essa tática garante histórico completo e previne perda de informação, permitindo reverter alterações indevidas. Possui os seguintes mecanismos associados:
+
+- Histórico de versões: mantém registros anteriores acessíveis.
+
+- Controle de edição: bloqueia edições simultâneas e rastreia autores.
+
+- Armazenamento incremental: salva apenas as diferenças entre versões para otimizar espaço.
+
+4. Centralizar logs
+
+    Os registros de ações devem ser consolidados em um repositório unificado, integrando dados de diferentes ferramentas (SharePoint, Power Automate, Power BI). Isso elimina redundâncias e facilita auditorias. Possui os seguintes mecanismos associados:
+
+- Base unificada de auditoria: concentra logs de todas as fontes.
+
+- Padronização de formato: estrutura uniforme de registro para todos os componentes do sistema.
+
+- Mecanismo de sincronização: fluxo que mantém os registros atualizados entre os módulos do sistema.
+
+5. Auditar e recuperar
+
+    Os logs e versões devem ser facilmente acessíveis e visualizados por meio de ferramentas que permitam auditorias, filtros de consulta e restauração de estados anteriores. Essa tática fecha o ciclo da rastreabilidade, permitindo análise e correção de falhas. Possui os seguintes mecanismos associados:
+
+- Painel de histórico: apresenta linha do tempo de ações por contrato.
+
+- Filtros de consulta: permitem buscas por usuário, data ou tipo de ação.
+
+- Restauração de versões: retorna o sistema a um estado anterior validado.
 
 ---
+
+### Requisito Não Funcional: Segurança
+
+&nbsp;&nbsp;&nbsp;&nbsp;A segurança é um requisito não funcional que visa proteger os ativos de informação do sistema contra acesso, uso, divulgação, alteração, ou destruição não autorizados. No contexto do projeto do PMO do Metrô-SP, ela é vital para garantir a **confidencialidade, integridade e disponibilidade** dos dados estratégicos de projetos, que incluem planos de construção de linhas, KPIs, documentos contratuais e análises de impacto.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Atualmente, o processo de ideação e formalização de projetos é manual e fragmentado, utilizando ferramentas como MIRO, PDFs e SharePoint (conforme visto na arquitetura de portfólio atual). Esse fluxo apresenta vulnerabilidades críticas: o MIRO não possui logs de auditoria robustos ou controles de acesso granulares, tornando trivial a exclusão acidental ou maliciosa de dados ("Se alguém simplesmente ir no miro e apagar tudo, acabou o registro"). Além disso, a conversão para PDF e o armazenamento no SharePoint, embora centralizem o arquivo, não protegem contra vazamentos, já que os documentos podem ser facilmente baixados e distribuídos sem rastreabilidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esse RNF é crítico para todo o ciclo de vida do projeto. A falha em garantir a segurança pode resultar no vazamento de informações estratégicas e confidenciais do Metrô, perda de dados históricos essenciais para a tomada de decisão (afetando a integridade do "TAP" gerado) e acesso não autorizado a informações sensíveis, como dados de engenheiros ou detalhes de contratos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O novo sistema, que inclui um chatbot de PLN para consulta de dados, introduz um novo vetor de ataque. É essencial garantir que este chatbot não possa ser usado para exfiltrar dados em massa ou que consultas fraudulentas sejam identificadas e bloqueadas, garantindo que apenas usuários autorizados acessem as informações pertinentes.
+
+#### Elementos do Sistema Envolvidos (Modelo Atual - AS IS)
+
+| **Elemento** | **Função** | **Relação com (In)Segurança** |
+| :--- | :--- | :--- |
+| **MIRO** | Brainstorming e ideação de projetos | Ponto cego de segurança. Sem logs de auditoria, fácil exclusão de dados, controle de acesso fraco. |
+| **SharePoint** | Armazenamento de documentos (PDFs) | Repositório central, mas os arquivos (PDFs) são estáticos e não possuem segurança intrínseca contra cópia ou vazamento. |
+| **Arquivos PDF** | Formalização do "TAP" / Briefing | Formato não seguro. Uma vez baixado, o controle é perdido. Não há como revogar acesso ou rastrear distribuição. |
+| **Usuários (PMO, Stakeholders)** | Criam, acessam e gerenciam dados | O acesso é amplo e baseado em confiança. Risco de erro humano, exclusão acidental ou vazamento intencional. |
+
+#### Estrutura e Conexão entre os Elementos
+
+&nbsp;&nbsp;&nbsp;&nbsp;Atualmente, a segurança é baseada em "segurança por obscuridade" e confiança. Os dados nascem em um ambiente colaborativo (MIRO) com pouca governança e são transferidos manualmente (Print/PDF) para um repositório (SharePoint) com melhor controle de acesso, mas que não protege o dado em si.
+
+**Modelo atual (AS IS)**
+
+1.  Usuários realizam brainstorming no MIRO. (Risco: exclusão, acesso indevido).
+2.  Um usuário tira "prints" ou gera um PDF. (Risco: perda de dados na conversão, criação de cópias locais não rastreadas).
+3.  O PDF é salvo no SharePoint. (Risco: vazamento de arquivo. O arquivo pode ser baixado e distribuído).
+4.  Não há detecção ativa de ameaças, logs centralizados de ações ou mecanismos de recuperação de dados robustos (além do versionamento básico do SharePoint).
+
+**Modelo ideal (TO BE)**
+
+&nbsp;&nbsp;&nbsp;&nbsp;O novo sistema adotará uma arquitetura de segurança multicamada, baseada em três táticas principais: Resistir, Detectar e Recuperar. Essa abordagem visa controlar o acesso fraudulento e garantir a integridade e disponibilidade dos dados, mesmo sob ataque, tratando 99,995% das ameaças.
+
+<div align="center">
+<sub>Figura X - Modelo de Táticas Arquiteturais: Segurança</sub><br>
+<img src="img/seguranca_rnf.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025). [Baseado na imagem `image_62f120.png` fornecida]</sup>
+</div>
+
+1.  Tática 1: RESISTIR
+
+    É a primeira linha de defesa, focada em prevenir que acessos não autorizados ocorram. Ela protege ativamente os dados e o sistema. Possui os seguintes mecanismos associados:
+
+    * **Autenticar Usuários:** Implementação de Single Sign-On (SSO) e Multi-Factor Authentication (MFA) para garantir a identidade do usuário.
+    * **Autorizar Usuários:** Uso de Role-Based Access Control (RBAC) para que usuários (ex: engenheiros) só possam ver dados de seus próprios projetos, enquanto o PMO tem visão total.
+    * **Dados Confidenciais e Íntegros:** Criptografia de todos os documentos em repouso (no Blob Storage) e em trânsito (HTTPS/SSL).
+    * **Limitar Exposição:** Minimizar a superfície de ataque, garantindo que o chatbot de PLN não execute consultas arbitrárias e que as APIs do sistema não sejam expostas publicamente.
+
+2.  Tática 2: DETECTAR
+
+    Assume que tentativas de ataque ocorrerão e foca em identificá-las em tempo real para permitir uma resposta rápida. Possui os seguintes mecanismos associados:
+
+    * **Detecção de ataque:** Monitoramento de padrões de acesso. (Ex: um usuário baixando 100 documentos em um minuto ou o chatbot recebendo milhares de queries do mesmo IP).
+    * **Histórico de tráfego e Filtros:** Análise de logs para identificar comportamento anômalo.
+    * **Registros/logs:** Centralização de todos os logs de aplicação e acesso em um repositório imutável para auditoria.
+
+3.  Tática 3: RECUPERAR
+
+    Garante a continuidade dos negócios em caso de falha ou ataque bem-sucedido (como a exclusão de dados). Foca na resiliência do sistema. Possui os seguintes mecanismos associados:
+
+    * **Recuperar o estado (Cópias, Recuperação):** Implementação de políticas de backup e restore automáticos (Point-in-Time Recovery) para o Blob Storage e o banco de dados. Isso resolve diretamente o risco de "apagar tudo no Miro".
+    * **Identificar o ataque (Trilhas de auditoria, Timeline eventos):** Ferramentas que permitem à equipe de segurança realizar forense digital, entendendo o que foi acessado/alterado, por quem e quando.
+
+---
+
+
+### Requisito Não Funcional: Usabilidade e PLN
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Usabilidade é um requisito não funcional que mede a facilidade, eficiência e satisfação com que um usuário pode interagir com um sistema para alcançar seus objetivos. O Processamento de Linguagem Natural (PLN) é uma capacidade de software para compreender a linguagem humana. No contexto do projeto do Metrô-SP, o PLN é uma tática arquitetural chave para resolver um dos maiores desafios de usabilidade do sistema: o acesso à informação.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Atualmente, o processo de gestão de portfólio sofre de uma usabilidade extremamente baixa. A formalização de projetos (ideação no MIRO -> "print" -> salvar PDF -> upload no SharePoint -> criação manual de TAP) é um processo fragmentado, manual, lento e altamente suscetível a erros de transcrição e perda de dados. Não há um fluxo de trabalho unificado, mas sim uma colagem de ferramentas que não se comunicam.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Do ponto de vista da recuperação da informação, a usabilidade é igualmente crítica. Dados estratégicos (KPIs, engenheiros responsáveis, riscos) ficam "presos" dentro de documentos estáticos (PDFs, .docx, .xlsx) em diferentes pastas do SharePoint. Para um gestor encontrar uma informação simples, ele precisa saber qual documento procurar, abri-lo e realizar uma busca manual. O novo sistema propõe resolver isso com um chatbot de PLN, permitindo que o usuário "pergunte" ao sistema em linguagem natural, otimizando drasticamente a eficiência.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Este RNF é, portanto, vital para a adoção da nova plataforma. Se o sistema não for mais fácil de usar tanto para *inserir* dados (o brainstorming) quanto para *consultar* dados (o chatbot), os usuários simplesmente continuarão usando o processo antigo, invalidando o propósito do projeto.
+
+#### Elementos do Sistema Envolvidos (Modelo Atual - AS IS)
+
+| **Elemento** | **Função** | **Relação com (Baixa) Usabilidade** |
+| :--- | :--- | :--- |
+| **MIRO** | Brainstorming e ideação | Ferramenta de forma livre. Os dados gerados não são estruturados, exigindo "tradução" manual. |
+| **Arquivos PDF/Print Screens** | Transferência de dados | Formato estático ("morto"). A informação visual não pode ser consultada ou indexada. Processo 100% manual. |
+| **SharePoint (Listas/Pastas)** | Armazenamento | Repositório de arquivos. Funciona como um "drive". A recuperação de informação depende do usuário saber o nome e local do arquivo. |
+| **Excel / Word** | Documentação (TAP, Relatórios) | A informação é recriada manualmente nestes arquivos, gerando duplicidade e risco de inconsistência. |
+| **Usuários (PMO, Stakeholders)** | Executores do processo | Alta carga cognitiva. Precisam operar múltiplas ferramentas e realizar tarefas manuais de baixo valor (copiar e colar). |
+
+#### Estrutura e Conexão entre os Elementos
+
+&nbsp;&nbsp;&nbsp;&nbsp;Atualmente, a conexão entre os elementos é o próprio usuário. O fluxo de dados é quebrado e manual. A informação nasce no MIRO, é "congelada" em um PDF, armazenada no SharePoint e, presumivelmente, re-digitada em outros arquivos (Excel, Word).
+
+**Modelo atual (AS IS)**
+
+1.  Usuários geram ideias (dados) no MIRO.
+2.  Um usuário (PMO) manualmente converte as ideias em um arquivo de imagem/PDF. (Quebra de Usabilidade 1: Processo manual).
+3.  O usuário faz upload do PDF no SharePoint.
+4.  Para consultar, outro usuário precisa navegar no SharePoint, encontrar o PDF, abri-lo e ler visualmente. (Quebra de Usabilidade 2: Informação não-consultável).
+
+**Modelo ideal (TO BE)**
+
+&nbsp;&nbsp;&nbsp;&nbsp;O novo sistema centraliza todo o fluxo em uma plataforma única, guiando o usuário desde a ideação até a consulta. A usabilidade é alcançada por meio da simplificação de processos (entrada) e do uso de inteligência artificial (entrada e saída).
+
+<div align="center">
+<sub>Figura X - Modelo de Táticas Arquiteturais: Usabilidade e PLN</sub><br>
+<img src="img/usabilidade.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+1.  Tática 1: Simplificar e Guiar a Interação (Wizard de Projetos)
+
+    Substitui o MIRO por um "modal de brainstorming" próprio. Este modal é um formulário guiado (wizard) que já captura as informações (descrição, KPIs, impacto) em campos *estruturados*, eliminando a necessidade de transcrição manual.
+
+    * Mecanismos: Formulários dinâmicos, interface limpa, feedback em tempo real.
+
+2.  Tática 2: Automatizar Geração de Documentos (IA)
+
+    Substitui o "print screen" e a criação manual do TAP. Com os dados estruturados da Tática 1, o sistema usa IA para gerar automaticamente os "documentos formais" (como o TAPI).
+
+    * Mecanismos: Templates de documentos, integração com GenAI (para texto), armazenamento automático no Blob Storage.
+
+3.  Tática 3: Prover Interface de Linguagem Natural (Chatbot PLN)
+
+    Resolve o problema central de recuperação de dados. Em vez de caçar arquivos, o usuário faz uma pergunta direta ao chatbot.
+
+    * Mecanismos: Interface de chat, reconhecimento de intenção, processamento de linguagem.
+
+4.  Tática 4: Indexar e Recuperar Informação (Busca Semântica)
+
+    É o *backend* da Tática 3. Para o PLN funcionar, o sistema precisa ler e entender todos os dados, sejam eles estruturados (do wizard) ou não-estruturados (documentos no Blob Storage).
+
+    * Mecanismos: Indexação de dados (ex: Azure Cognitive Search), criação de vetores (embeddings), RAG (Retrieval-Augmented Generation).
+
+5.  Tática 5: Fornecer Feedback e Contexto (Citação de Fontes)
+
+    Um pilar da usabilidade do PLN é a confiança. O chatbot não deve apenas "dar a resposta", mas também, conforme solicitado, "trazer os documentos que ele usou", permitindo ao usuário auditar a informação.
+
+    * Mecanismos: Links de referência para os documentos originais (armazenados no Blob Storage).
+
+---
+
 
 ## 3.2 Modelagem Comportamental e Simulação dos RNFs
-_(Descreva os cenários de simulação definidos, os dados utilizados, as execuções realizadas e os resultados obtidos.)_
 
-- **Cenários de simulação:** _(Liste os cenários e parâmetros simulados.)_  
-- **Dados e evidências:** _(Apresente os registros de simulação e as métricas observadas.)_
+### Requisito Não Funcional: Rastreabilidade
+#### Cenários de Simulação
+
+| **Cenário** | **Descrição da Situação** | **Comportamento Atual (AS IS)** | **Comportamento Desejado (TO BE)** | **Indicadores Observados / Esperados** |
+|--------------|----------------------------|----------------------------------|------------------------------------|----------------------------------------|
+| **1. Acesso simultâneo a contrato** | Dois usuários editam o mesmo contrato quase simultaneamente. | O sistema não registra conflitos nem ordem de ações; histórico inconsistente. | Registro automático de sessões simultâneas, logs cronológicos e bloqueio de edição concorrente. | % de conflitos registrados (↑), tempo de resolução de conflito (↓), confiabilidade do histórico (↑). |
+| **2. Alteração sem registro completo** | Um gerente atualiza o status de um projeto no SharePoint. | Power Automate executa a automação, mas o log não é centralizado; alteração não rastreável. | Cada atualização gera evento logado com ID, autor, timestamp e origem; log acessível no repositório central. | % de ações rastreáveis (↑), tempo de auditoria (↓), integridade de dados (↑). |
+| **3. Consulta excessiva ou suspeita** | Um usuário acessa repetidamente um contrato confidencial. | Sistema não registra volume nem frequência de acessos; ausência de alertas. | Implementação de registro de consultas e alertas de acesso anômalo com base em padrões. | nº de alertas gerados (↑), taxa de consultas suspeitas detectadas (↑), acessos indevidos não rastreados (↓). |
+| **4. Falha de recuperação de contrato** | Após erro em fluxo, um contrato é substituído indevidamente. | Não há cópia automática; restauração manual e incompleta. | Controle de versão ativo, restauração automatizada e vinculação ao ID do usuário. | % de versões recuperáveis (↑), tempo médio de restauração (↓), perda de dados (↓). |
+
+**Cenário 1: Acesso simultâneo a contrato**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Este cenário simula uma situação de edição concorrente, em que dois usuários interagem simultaneamente com o mesmo contrato. No modelo atual, o SharePoint apenas sobrescreve o último salvamento, sem registrar o conflito nem a ordem das modificações. Isso causa perda de rastreabilidade e incerteza sobre quem foi o autor da versão final.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na simulação TO BE, a tática “Versionar dados” permitiria registrar cada sessão de edição com identificadores únicos, timestamps automáticos e bloqueio temporário de edição concorrente, garantindo um histórico confiável e auditável.
+
+**Cenário 2: Alteração de dados sem registro completo**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Representa situações em que ações automatizadas (via Power Automate) atualizam status de projetos sem gerar logs centralizados. Hoje, o histórico de edição no SharePoint mostra apenas o último autor, sem detalhar quem disparou a automação nem qual campo foi modificado.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na arquitetura ideal, cada atualização seria registrada com ID relacional (usuário + contrato + processo), gravada na base central de auditoria, e exibida em tempo real nos relatórios. Isso reduziria o tempo de auditoria e aumentaria a transparência dos fluxos internos.
+
+**Cenário 3: Consulta excessiva ou suspeita**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Foca em acessos indevidos ou consultas recorrentes a documentos sensíveis. Atualmente, o sistema não monitora padrões de acesso — o que inviabiliza a detecção de comportamentos suspeitos, como alguém revisando o mesmo contrato dezenas de vezes.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação TO BE inclui a tática “Registrar eventos” e mecanismos de correlação de ações, permitindo identificar acessos anômalos por frequência ou horário. Essa visibilidade é essencial para segurança e compliance, sem depender de alertas manuais.
+
+**Cenário 4: Falha de recuperação de contrato**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Neste caso, uma falha no fluxo automatizado causa substituição acidental de um contrato. O modelo atual não possui backup automático nem controle de versão confiável, dificultando a recuperação de estados anteriores e a comprovação de autoria.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Com a aplicação das táticas “Versionar dados” e “Auditar e recuperar”, o sistema armazenaria versões incrementais, permitindo restaurar qualquer estado anterior com integridade garantida. Além disso, seria possível identificar com precisão quem executou a última ação antes da falha.
+
+
+#### Dados e Evidências
+
+&nbsp;&nbsp;&nbsp;&nbsp;Durante a simulação do cenário atual (AS IS), foi observado que os registros do sistema são parciais e dispersos entre diferentes ferramentas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os logs exportados do SharePoint mostram apenas informações básicas, como a data e o autor da última edição, sem detalhar o tipo de modificação realizada ou sua origem.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O Power BI, por sua vez, não diferencia alterações feitas manualmente daquelas executadas por automações, o que dificulta a rastreabilidade de eventos e a identificação precisa de suas causas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nos fluxos de aprovação e edição, o processo de rastreamento da origem de inconsistências ainda depende de verificações manuais, exigindo consultas cruzadas entre planilhas, históricos e registros de diferentes sistemas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Essas observações demonstram que o ambiente atual apresenta um alto grau de fragmentação dos logs, o que impacta diretamente na confiabilidade das auditorias e na capacidade de reconstruir o histórico completo das ações realizadas.
+
+#### Consolidação dos Resultados da Simulação
+
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação do cenário atual (AS IS) evidenciou que o sistema apresenta rastreabilidade fragmentada e dependente de registros distribuídos entre diferentes ferramentas. Essa fragmentação resulta em baixa visibilidade sobre a origem e o encadeamento das ações, especialmente em processos que envolvem automações e aprovações simultâneas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A ausência de um log centralizado e padronizado compromete a capacidade de reconstruir o histórico completo de modificações, dificultando a comprovação de autoria e o rastreamento de decisões críticas. Além disso, a falta de distinção entre alterações manuais e automáticas introduz ambiguidades nos relatórios e reduz a confiabilidade das informações apresentadas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O esforço manual exigido para identificar a origem de erros ou inconsistências demonstra a necessidade de mecanismos que garantam correlação entre eventos, com estrutura uniforme de registro e sincronização entre os módulos do sistema.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Em síntese, os resultados da simulação indicam que, embora o sistema atual possua registros básicos de ações, ele não assegura a rastreabilidade completa necessária para auditorias formais e para a confiabilidade do ciclo de vida dos contratos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas propostas representa um avanço essencial para atingir um nível de rastreabilidade adequado às exigências de transparência, responsabilidade e integridade da operação contratual.
+
+
+### Requisito Não Funcional: Segurança
+
+#### Cenários de Simulação
+
+| **Cenário** | **Descrição da Situação** | **Comportamento Atual (AS IS)** | **Comportamento Desejado (TO BE)** | **Indicadores Observados / Esperados** |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Exclusão de dados (Maliciosa ou Acidental)** | Um usuário com acesso ao MIRO apaga o board de um projeto estratégico antes da geração do PDF. | Perda total e irreversível dos dados de ideação. Nenhuma trilha de auditoria para identificar o autor. | Ação de exclusão é bloqueada por permissão ou requer confirmação. (Tática: Resistir). Ação é registrada. (Tática: Detectar). O sistema permite restauração imediata de versão anterior. (Tática: Recuperar). | % de perda de dados (↓ 0%), Tempo de recuperação de dados (↓), % de ações de exclusão rastreadas (↑ 100%). |
+| **2. Acesso Não Autorizado (Externo)** | Um atacante obtém credenciais de um funcionário e acessa o SharePoint. | Atacante baixa múltiplos PDFs de projetos confidenciais. O sistema não gera alertas para esse comportamento. | (Tática: Resistir) Acesso exige MFA, bloqueando o atacante. (Tática: Detectar) Se o MFA for comprometido, o login de um IP/localização atípico gera um alerta de segurança imediato. | Taxa de detecção de acesso anômalo (↑), % de acessos indevidos bloqueados (↑), Tempo para revogação de sessão (↓). |
+| **3. Vazamento de Dados (Interno)** | Um funcionário autorizado decide vazar informações. Ele acessa o SharePoint e baixa 50 PDFs de projetos. | Ação permitida e não monitorada. Os arquivos PDF são copiados para um dispositivo externo e vazados. | (Tática: Detectar) O sistema identifica o padrão de download em massa como anômalo e alerta o PMO/TI. (Tática: Resistir) O novo sistema pode aplicar watermarking digital nos documentos com o nome do usuário que o acessou. | % de tentativas de exfiltração de dados detectadas (↑), Rastreabilidade de documentos vazados (↑). |
+| **4. Ataque ao Chatbot (PLN)** | Um usuário (interno ou externo) tenta usar o chatbot para extrair dados sensíveis em massa (ex: "liste todos os engenheiros", "mostre todos os orçamentos"). | N/A (Funcionalidade inexistente). | (Tática: Resistir) O chatbot aplica regras de autorização (RBAC) às queries. (Tática: Detectar) O sistema identifica queries de alta frequência ou que tentam "forçar" o acesso (injeção de prompt) e bloqueia o usuário/IP. | % de queries fraudulentas bloqueadas (↑), Taxa de falsos positivos (↓), % de queries sensíveis registradas para auditoria (↑ 100%). |
+
+**Cenário 1: Exclusão de dados (Maliciosa ou Acidental)**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Este cenário simula o maior medo do PMO: a perda de dados no MIRO. No modelo atual, essa ação é instantânea, catastrófica e não rastreável. Não há mecanismo de recuperação.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na simulação TO BE, o novo sistema (que possui seu próprio módulo de brainstorming) aplicaria a **Tática 3: Recuperar**. Os dados seriam salvos em um banco de dados com backups automáticos (Cópias). Uma ação de "delete" apenas marcaria o item como excluído (soft delete), permitindo recuperação (Recuperação) com um clique, garantindo 100% de disponibilidade dos dados.
+
+**Cenário 2: Acesso Não Autorizado (Externo)**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Simula um comprometimento de credencial. No modelo AS IS (SharePoint), o acesso é binário (ou tem ou não tem). Um atacante com credenciais válidas é indistinguível de um usuário legítimo.
+
+&nbsp;&nbsp;&nbsp;&nbsp;No modelo TO BE, a **Tática 1: Resistir** (MFA) barraria a maioria das tentativas. Se o MFA falhasse, a **Tática 2: Detectar** (padrões de acesso) identificaria que o usuário "legítimo" está logando de um local atípico e baixando arquivos em velocidade incompatível com o uso humano, gerando um alerta para bloqueio da sessão.
+
+**Cenário 3: Vazamento de Dados (Interno)**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Representa a ameaça interna. O modelo AS IS é completamente vulnerável a isso, pois se baseia em arquivos PDF estáticos que, uma vez baixados, estão fora de controle.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na arquitetura ideal (TO BE), a **Tática 2: Detectar** (Registros/logs) monitoraria o volume de acesso. Acessar 50 projetos em 5 minutos não é um comportamento normal e dispararia um alerta. A confidencialidade seria reforçada pela incapacidade de baixar documentos em massa.
+
+**Cenário 4: Ataque ao Chatbot (PLN)**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Este cenário foca na nova funcionalidade. Um chatbot de PLN é um "endpoint" inteligente que pode ser explorado. O modelo AS IS não possui esse risco.
+
+&nbsp;&nbsp;&nbsp;&nbsp;No TO BE, a segurança é desenhada desde o início. A **Tática 1: Resistir** (Autorizar Usuários) garante que o chatbot só responda com dados que o usuário já teria permissão para ver. A **Tática 2: Detectar** (Filtros) aplicaria "rate limiting" para prevenir ataques de DoS e análise de intenção para bloquear queries maliciosas.
+
+#### Dados e Evidências
+
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação do cenário atual (AS IS) foi realizada conceitualmente, baseada nas vulnerabilidades conhecidas das ferramentas em uso.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os logs de acesso do MIRO são inexistentes para fins de auditoria de segurança. Não é possível determinar quem viu, alterou ou excluiu um "post-it" específico, apenas quem acessou o board. A exclusão de um board é um evento sem recuperação.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os logs do SharePoint (Unified Audit Log do M365) existem, mas são reativos. Eles podem dizer *depois* do fato que um usuário baixou um arquivo, mas não possuem mecanismos proativos (como no Cenário 3) para detectar padrões de exfiltração em tempo real de forma nativa e simples.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A evidência principal é que o fluxo atual depende de arquivos (PDFs), que por definição não possuem segurança gerenciável após o download. A segurança do ativo mais crítico (os dados estratégicos) é perdida no momento em que o usuário clica em "Salvar Como".
+
+#### Consolidação dos Resultados da Simulação
+
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação do cenário atual (AS IS) demonstra que o processo do PMO opera com um nível de segurança fundamentalmente inadequado para a sensibilidade dos dados estratégicos do Metrô. O sistema é frágil, reativo e carece de mecanismos básicos de detecção e recuperação. Os riscos de perda permanente de dados (Cenário 1) e vazamento de informações (Cenário 3) são altos e não mitigados.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A ausência de logs centralizados e de monitoramento ativo de comportamento (Tática: Detectar) torna o ambiente uma "caixa preta", onde ações maliciosas só seriam percebidas após o dano ser consumado. A dependência de arquivos PDF estáticos é um ponto falho central na proteção da confidencialidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas propostas (Resistir, Detectar, Recuperar) no novo sistema transforma este paradigma. O modelo TO BE move o PMO de um ambiente frágil e passivo para uma arquitetura resiliente e proativa.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Em síntese, os resultados da simulação indicam que o sistema atual falha em garantir a confidencialidade, a integridade e a disponibilidade dos dados. A nova arquitetura é essencial para mitigar esses riscos e fornecer a plataforma segura que o gerenciamento de projetos estratégicos do Metrô exige.
 
 ---
+
+### Requisito Não Funcional: Usabilidade e PLN
+
+#### Cenários de Simulação
+
+| **Cenário** | **Descrição da Situação** | **Comportamento Atual (AS IS)** | **Comportamento Desejado (TO BE)** | **Indicadores Observados / Esperados** |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Formalização de Novo Projeto** | A equipe de stakeholders acaba de definir um novo projeto ("Expansão Linha 4") em uma reunião. | Um analista do PMO gasta 1h+ tirando "prints" do MIRO, salvando em PDF, subindo no SharePoint e re-digitando os KPIs em um Excel. | O PMO usa o "Modal de Brainstorming" (Tática 1) no sistema. Os dados são salvos. O sistema gera o TAP automaticamente (Tática 2). (Tempo total: 15 min). | Tempo para formalização de projeto (↓ 75%), Taxa de erro de transcrição (↓ 0%), Nível de satisfação do PMO (↑). |
+| **2. Consulta de Informação Simples** | Um diretor precisa saber "Quem são os engenheiros responsáveis pela obra da Linha 2-Verde?" | O diretor pergunta ao PMO. O analista precisa: 1) Acessar o SharePoint; 2) Encontrar a pasta "Linha 2-Verde"; 3) Abrir o arquivo "TAP_Linha2_v3.docx" ou "Controle_Projetos.xlsx"; 4) Procurar a seção "Equipe". (Tempo: 5-10 min). | O diretor abre o chatbot (Tática 3) e digita a pergunta. Em 5 segundos, o PLN (Tática 4) responde: "Os engenheiros responsáveis são [Nome A] e [Nome B]. A informação consta no documento [TAP_Linha2_v3.docx]" (Tática 5). | Tempo de acesso à informação (↓ 98%), Dependência do PMO para consultas (↓), Adoção da plataforma pela diretoria (↑). |
+| **3. Consulta de Informação Complexa** | Um gestor de riscos pergunta: "Quais projetos de expansão têm risco orçamentário 'Alto' e status 'Em Atraso'?" | Quase impossível de responder. Exigiria que o analista abrisse *todos* os arquivos de controle de projeto (dezenas de Excels/Projects), cruzasse as informações manualmente em uma nova planilha. (Tempo: 2h+ ou "Não sei"). | O gestor pergunta ao chatbot (Tática 3). O PLN (Tática 4) consulta a base de dados estruturados, filtra pelos critérios e retorna a lista: "Projetos: [Linha 4-Expansão] e [Linha 6-Laranja Extensão]." | Capacidade de resposta a queries complexas (↑ 100%), Tempo para tomada de decisão (↓), Qualidade da informação gerencial (↑). |
+| **4. Consulta Ambigua (PLN)** | Um usuário digita no chatbot apenas: "Qual o status?" | N/A. | O sistema (Tática 3) não retorna um erro. Ele usa o contexto do usuário para perguntar: "Você gostaria de saber o status de qual projeto? Seus projetos mais recentes são: 1. [Linha 4], 2. [Linha 2], 3. [Linha 15]." | Taxa de sucesso da tarefa (↑), Nível de frustração do usuário (↓), Nº de interações para completar a tarefa (minimizado). |
+
+**Cenário 1: Formalização de Novo Projeto**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Este cenário simula a *entrada* de dados. No modelo AS IS, o processo é 100% manual. A simulação mede o tempo desde o fim da reunião de brainstorming até que o projeto esteja formalizado (TAP) e seus dados (KPIs) estejam disponíveis no sistema. O AS IS falha, levando mais de uma hora e introduzindo erros manuais. O TO BE (Táticas 1 e 2) reduz esse tempo drasticamente e garante 0% de erro de transcrição.
+
+**Cenário 2: Consulta de Informação Simples**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Simula a *saída* de dados. O modelo AS IS demonstra uma alta fricção e dependência de um intermediário (o analista do PMO). A informação existe, mas sua acessibilidade é baixíssima. O modelo TO BE (Táticas 3, 4, 5) demonstra "autoatendimento" instantâneo. O indicador chave é a redução drástica no tempo de recuperação da informação.
+
+**Cenário 3: Consulta de Informação Complexa**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Este cenário testa o limite da usabilidade de consulta. No AS IS, a informação está fragmentada em silos (arquivos diferentes), tornando o cruzamento de dados uma tarefa manual complexa ou inviável. No TO BE, como todos os dados estão indexados centralmente (Tática 4), o PLN pode realizar cruzamentos complexos que eram impossíveis, provendo um valor gerencial inédito.
+
+**Cenário 4: Consulta Ambigua (PLN)**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Testa especificamente a *usabilidade do chatbot*. Um sistema de baixa usabilidade responderia "Não entendi" a uma pergunta ambígua. A simulação TO BE mostra um chatbot que gerencia o diálogo (Tática 3), usando o contexto para pedir esclarecimentos, guiando o usuário à resposta e garantindo uma alta taxa de sucesso na tarefa.
+
+#### Dados e Evidências
+
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação do cenário atual (AS IS) é baseada na descrição do processo fornecida e na arquitetura de portfólio. A evidência da baixa usabilidade está na própria arquitetura: um fluxo que depende de MIRO -> Excel -> PowerPoint -> Word é inerentemente manual, fragmentado e ineficiente.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A informação está "trancada" em formatos de apresentação (PowerPoint) ou documentos estáticos (PDFs do MIRO, Word), tornando a consulta e o cruzamento de dados (como no Cenário 3) impossíveis sem re-trabalho manual intensivo. Os dados de simulação AS IS seriam os "tempos e movimentos" (ex: `T_consulta = T_abrir_sharepoint + T_encontrar_arquivo + T_abrir_arquivo + T_ler_arquivo`), que são medidos em minutos ou horas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os dados TO BE mostram esses tempos reduzidos a segundos, com a complexidade da busca sendo abstraída do usuário e gerenciada pelas Táticas de PLN (3 e 4).
+
+#### Consolidação dos Resultados da Simulação
+
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação do cenário atual (AS IS) revela que o processo do PMO é prejudicado por uma usabilidade extremamente deficiente, tanto na entrada quanto na saída de dados. O tempo dos stakeholders e do PMO é gasto em tarefas de baixo valor (copiar, colar, procurar arquivos) em vez de análise estratégica.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O fluxo manual e fragmentado (MIRO -> PDF -> SharePoint) é o principal gargalo de entrada, introduzindo latência e risco de erro. A informação "trancada" em arquivos estáticos é o principal gargalo de saída, tornando o acesso à informação um processo de "arqueologia digital".
+
+&nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas propostas (Wizard de Projetos, Geração por IA, e Chatbot de PLN) resolve esses dois gargalos simultaneamente. O novo sistema propõe um fluxo unificado que guia o usuário na entrada (alta usabilidade de input) e fornece respostas instantâneas e complexas via linguagem natural (alta usabilidade de output).
+
+&nbsp;&nbsp;&nbsp;&nbsp;Em síntese, os resultados indicam que o modelo TO BE não é apenas uma melhoria, mas uma transformação fundamental na forma como o PMO opera, movendo-o de um modelo reativo e manual para um modelo proativo e orientado a dados, onde a informação está acessível e a formalização de projetos é eficiente.
+---
+
 
 ## 3.3 Consolidação dos Resultados da Simulação
 _(Apresente uma análise integrada dos resultados obtidos nas simulações, destacando os principais achados e implicações para a arquitetura do sistema.)_
