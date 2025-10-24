@@ -128,6 +128,19 @@ hotfix/corrige-autenticacao
 
 •⁠  ⁠Após a correção, a branch deve ser mergeada tanto na ⁠ main ⁠ quanto na ⁠ develop ⁠.
 
+## 2.4 Regras de Merge
+•⁠  ⁠*Proibido* commit direto em ⁠ main ⁠ e ⁠ develop ⁠.
+•⁠  ⁠Pull Requests (PR) obrigatórios, com:
+  - Aprovação mínima de *1 revisor que não seja o autor*.
+  - Passagem em *pipelines automáticos* (build, testes, lint).
+•⁠  ⁠Após merge de hotfix na ⁠ main ⁠, fazer merge da ⁠ main ⁠ para ⁠ develop ⁠.
+
+## 2.5 Proteção de Branches
+•⁠  ⁠Bloquear ⁠ git push --force ⁠ em ⁠ main ⁠ e ⁠ develop ⁠.
+•⁠  ⁠Habilitar “Require status checks to pass before merging”.
+
+*A aplicação desses padrões de desenvolvimento serão implementados na sprint 2*
+
 Seguindo essas diretrizes, garantimos maior controle sobre o fluxo de desenvolvimento e reduzimos riscos durante deploys e integrações.
 
 # 3. Políticas de Commit
