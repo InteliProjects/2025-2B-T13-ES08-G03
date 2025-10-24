@@ -44,9 +44,10 @@ _conteúdo_
 **Nota:** Insira informações sobreobjetivo do documento
 
 # 2. Avaliação das Sprints
-_conteúdo_
 
-## 2.1 Sprint Atual
+Esta seção mostra como foi a gestão de projetos em cada uma das sprints.
+
+## 2.1 Sprint 1
 
 ## Pontos Fortes
 
@@ -63,7 +64,7 @@ _conteúdo_
 
 * **Melhorar a comunicação e visibilidade das tarefas**: Garantir que as ferramentas de acompanhamento estejam funcionando corretamente e sejam utilizadas de forma padronizada por todos os membros.
 * **Dividir as tarefas em partes menores e interdependentes**: Isso permitirá um acompanhamento mais granular do progresso e incentivará maior colaboração entre os integrantes.
-* **Reforçar checkpoints de alinhamento**: Promover encontros curtos e regulares para atualizar o status das atividades e identificar obstáculos de forma precoce.
+* **Revisar o processo de estimativa de esforço**: Refinar a forma como as tarefas são estimadas para melhorar a previsibilidade e o balanceamento de carga entre os integrantes.
 
 &emsp;Com essas melhorias, a equipe poderá aprimorar a transparência no trabalho conjunto e fortalecer a cooperação, garantindo entregas mais integradas e eficientes.
 
