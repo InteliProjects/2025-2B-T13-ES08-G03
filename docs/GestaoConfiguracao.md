@@ -173,6 +173,7 @@ Essa padronização contribui para a manutenção do código, facilita a revisã
 **Políticas de Push**:
 - Não é permitido fazer push diretamente para a main ou dev.
 •⁠  ⁠Todas as alterações no projeto devem ser feitas por meio de branches individuais, seguindo a convenção estabelecida (ex: ⁠ feat/nome-da-feature ⁠, ⁠ fix/corrige-bug ⁠).
+
 •⁠  ⁠O push só é permitido em branches auxiliares (feat, fix, etc.), que deverão ser integradas por meio de Pull Requests.
 
 **Regras de Push**:
@@ -191,6 +192,13 @@ Essa padronização contribui para a manutenção do código, facilita a revisã
   - Não introduz duplicidade de código.
 - Após a aprovação, a branch deve ser mergeada na dev e o pull request pode ser fechado. 
 - O Scrum Master da Sprint é responsável por subir os artefatos para a MAIN ao final da Sprint.
+
+**Formato de nome dos pull resquests**:
+
+- O título dos pull resquests deve serguir a seguinte estrutura: 
+  - {TIPO} | {Mensagem clara e descritiva}
+
+- Exemplo prático: DOCS | Adiciona politica de branches/commits/push e pull requests #5
 
 
 ## 5. Infraestrutura como Código
