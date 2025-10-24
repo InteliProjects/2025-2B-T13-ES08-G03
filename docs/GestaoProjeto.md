@@ -7,20 +7,20 @@
   </tr>
 </table>
 
-# Nome do Projeto: <nome do projeto>
+# Nome do Projeto: Estação da Luz
 
-## Nome do Grupo: <nome do grupo>
+## Nome do Grupo: Estação da Luz
 
 ## Integrantes:
 
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
+- <a href="https://www.linkedin.com/in/felipefmsimao/">Felipe Simão</a>
+- <a href="https://www.linkedin.com/in/larissa-temoteo/">Larissa Temoteo</a>
+- <a href="https://www.linkedin.com/in/rodrigo-lee">Rodrigo Lee</a>
+- <a href="https://www.linkedin.com/in/ryan-botelho-gartlan/">Ryan Gartlan</a>
+- <a href="https://www.linkedin.com/in/tainacortez/">Tainá Cortez</a>
+- <a href="https://www.linkedin.com/in/thiagogomesalmeida/">Thiago Gomes</a>
+- <a href="https://www.linkedin.com/in/thiagovolcati/">Thiago Volcati</a>
+- <a href="https://www.linkedin.com/in/yasmin-minario/">Yasmin Minário</a>
 
 
 # Sumário
@@ -40,8 +40,10 @@
   - [4.3 Lições Aprendidas](#43-lições-aprendidas)
 
 # 1. Introdução
-_conteúdo_
-**Nota:** Insira informações sobreobjetivo do documento
+
+&emsp;Este documento tem como objetivo principal estabelecer as orientações e diretrizes de gestão de projeto aplicadas ao desenvolvimento da proposta arquitetural do projeto Estação da Luz, em parceria com o Metrô de São Paulo. Seu propósito é garantir que todas as etapas do projeto sejam conduzidas de forma estruturada, colaborativa e alinhada às práticas de governança, segurança e confiabilidade exigidas pela instituição parceira.
+&emsp;Além disso, o documento busca definir boas práticas de planejamento, monitoramento e controle, assegurando a integração entre os membros da equipe e a rastreabilidade das decisões tomadas durante o ciclo de desenvolvimento. As orientações aqui apresentadas servem como guia para uniformizar os processos internos, otimizar a comunicação e contribuir para uma execução eficiente das entregas propostas.
+&emsp;Dessa forma, este material consolida o comprometimento da equipe com a excelência e a transparência, fornecendo uma base sólida para o alcance dos objetivos do projeto e para a entrega de resultados alinhados às necessidades estratégicas do parceiro.
 
 # 2. Avaliação das Sprints
 

@@ -7,27 +7,38 @@
   </tr>
 </table>
 
-# Nome do Projeto: <nome do projeto>
+# Nome do Projeto: Estação da Luz
 
-## Nome do Grupo: <nome do grupo>
+## Nome do Grupo: Estação da Luz
 
 ## Integrantes:
 
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
+- <a href="https://www.linkedin.com/in/felipefmsimao/">Felipe Simão</a>
+- <a href="https://www.linkedin.com/in/larissa-temoteo/">Larissa Temoteo</a>
+- <a href="https://www.linkedin.com/in/rodrigo-lee">Rodrigo Lee</a>
+- <a href="https://www.linkedin.com/in/ryan-botelho-gartlan/">Ryan Gartlan</a>
+- <a href="https://www.linkedin.com/in/tainacortez/">Tainá Cortez</a>
+- <a href="https://www.linkedin.com/in/thiagogomesalmeida/">Thiago Gomes</a>
+- <a href="https://www.linkedin.com/in/thiagovolcati/">Thiago Volcati</a>
+- <a href="https://www.linkedin.com/in/yasmin-minario/">Yasmin Minário</a>
 
 # Sumário
 
 
 
 # 1. Introdução
-_conteúdo_
+
+Este documento define os **padrões arquiteturais, práticas de modelagem e diretrizes de documentação** que orientam o desenvolvimento do projeto **Estação da Luz**. O objetivo é assegurar que todas as decisões e entregas técnicas sigam princípios de qualidade, coerência e segurança, promovendo uma base sólida para futuras evoluções.
+
+O documento visa garantir:
+
+* **Coerência Arquitetural**: Manter uma estrutura uniforme entre os artefatos, diagramas e modelos de solução.
+* **Confiabilidade e Segurança**: Projetar componentes que assegurem disponibilidade, integridade e confidencialidade das informações.
+* **Colaboração Efetiva**: Padronizar formatos e ferramentas para facilitar o trabalho conjunto entre as equipes e o parceiro.
+* **Escalabilidade e Sustentabilidade**: Assegurar que a arquitetura proposta suporte expansão e adaptações futuras sem comprometer a estabilidade.
+* **Clareza e Documentação**: Garantir que todos os elementos arquiteturais sejam claros, rastreáveis e bem justificados.
+
+Seguir estas diretrizes é essencial para **preservar a integridade e a consistência do projeto**, além de **facilitar a comunicação entre os envolvidos** e o **alinhamento contínuo com os objetivos estratégicos do Metrô de São Paulo**.
 
 ## 1.1 Objetivo do Documento
 

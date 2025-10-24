@@ -14,14 +14,14 @@
 
 ## Integrantes:
 
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
+- <a href="https://www.linkedin.com/in/felipefmsimao/">Felipe Simão</a>
+- <a href="https://www.linkedin.com/in/larissa-temoteo/">Larissa Temoteo</a>
+- <a href="https://www.linkedin.com/in/rodrigo-lee">Rodrigo Lee</a>
+- <a href="https://www.linkedin.com/in/ryan-botelho-gartlan/">Ryan Gartlan</a>
+- <a href="https://www.linkedin.com/in/tainacortez/">Tainá Cortez</a>
+- <a href="https://www.linkedin.com/in/thiagogomesalmeida/">Thiago Gomes</a>
+- <a href="https://www.linkedin.com/in/thiagovolcati/">Thiago Volcati</a>
+- <a href="https://www.linkedin.com/in/yasmin-minario/">Yasmin Minário</a>
 
 
 # Sumário

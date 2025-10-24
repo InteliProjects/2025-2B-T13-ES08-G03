@@ -7,20 +7,20 @@
   </tr>
 </table>
 
-# Nome do Projeto: <nome do projeto>
+# Nome do Projeto: Estação da Luz
 
-## Nome do Grupo: <nome do grupo>
+## Nome do Grupo: Estação da Luz
 
 ## Integrantes:
 
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
+- <a href="https://www.linkedin.com/in/felipefmsimao/">Felipe Simão</a>
+- <a href="https://www.linkedin.com/in/larissa-temoteo/">Larissa Temoteo</a>
+- <a href="https://www.linkedin.com/in/rodrigo-lee">Rodrigo Lee</a>
+- <a href="https://www.linkedin.com/in/ryan-botelho-gartlan/">Ryan Gartlan</a>
+- <a href="https://www.linkedin.com/in/tainacortez/">Tainá Cortez</a>
+- <a href="https://www.linkedin.com/in/thiagogomesalmeida/">Thiago Gomes</a>
+- <a href="https://www.linkedin.com/in/thiagovolcati/">Thiago Volcati</a>
+- <a href="https://www.linkedin.com/in/yasmin-minario/">Yasmin Minário</a>
 
 # Sumário
 Incluir Sumário
@@ -31,14 +31,42 @@ Incluir Sumário
 
 # 1. Introdução
 
+&emsp;Este documento consolida o escopo, governança e entregáveis do projeto Estação da Luz — uma proposta de arquitetura digital segura, flexível e tolerante a falhas para o PMO do Metrô. Serve como guia para planejamento arquitetural, critérios de aceitação, responsabilidades e roadmap de implementação do MVP.
+
 ## 1.1 Termos e Abreviações
-_(Liste e defina siglas, termos técnicos e nomenclaturas utilizadas no projeto.)_
+
+* **PMO** — Project Management Office: escritório de gestão de projetos responsável pela governança do portfólio.
+* **MVP** — Minimum Viable Product (Produto Mínimo Viável): entrega mínima que valida hipóteses de valor.
+* **PoC** — Proof of Concept (Prova de Conceito): experimento técnico de curta duração para validar viabilidade.
+* **SLA** — Service Level Agreement: acordo de nível de serviço entre provedor e cliente.
+* **RTO** — Recovery Time Objective: tempo máximo aceitável para recuperação após falha.
+* **RPO** — Recovery Point Objective: quantidade máxima de dados aceitável a perder após falha.
+* **API** — Application Programming Interface: interface de integração entre sistemas.
+* **RBAC** — Role-Based Access Control: controle de acesso baseado em papéis.
+* **ABAC** — Attribute-Based Access Control: controle de acesso baseado em atributos/contexto.
+* **IA** — Inteligência Artificial: técnicas de aprendizado e automação inteligente.
+* **PEP / PDP** — Policy Enforcement Point / Policy Decision Point: componentes de autorização baseada em políticas.
+* **SharePoint / MIRO / Power BI / Power Automate** — plataformas e ferramentas citadas no escopo do projeto (gestão documental, colaboração visual, relatórios e automação de fluxos).
+
 
 ## 1.2 Contexto e Motivação
-_(Descreva o contexto do parceiro, o problema identificado e a motivação para o desenvolvimento da solução.)_
+
+&emsp;O parceiro, representado pelo PMO do Metrô de São Paulo, mantém um conjunto consolidado de práticas e plataformas (ex.: SharePoint, Power Automate, Power BI, MIRO) para gestão de portfólio, mas ainda depende de processos manuais e esforços repetitivos para manter a qualidade e a atualidade dos dados. A necessidade de reduzir retrabalho, aumentar a confiabilidade das informações e permitir a integração controlada de capacidades inteligentes motivou a proposta de especificação arquitetural. O projeto visa criar uma base arquitetural que torne possível a automação inteligente futura, preservando segurança, rastreabilidade e disponibilidade exigidas pelo parceiro.
 
 ## 1.3 Objetivo
-_(Apresente o objetivo geral e os objetivos específicos do projeto.)_
+
+&emsp;**Objetivo Geral:** especificar uma arquitetura digital segura, flexível e tolerante a falhas que suporte a evolução da plataforma de gestão de portfólio do Metrô, permitindo integrações controladas com agentes de automação inteligente.
+
+**Objetivos Específicos:**
+
+* Definir requisitos não funcionais críticos (segurança, disponibilidade, RTO/RPO, auditabilidade).
+* Especificar contratos de integração e padrões de APIs entre SharePoint, chatbot e demais componentes.
+* Propor padrões de autorização (RBAC/ABAC) e mecanismo de políticas (PDP/PEP) compatíveis com compliance.
+* Elaborar PoCs e mocks para validar integrações e ganhos arquiteturais.
+* Desenhar blueprint de redundância e estratégias de degradação graciosa para garantir tolerância a falhas.
+* Documentar runbooks, RACI e catálogo de riscos com medidas de mitigação.
+* Entregar um plano de adoção e roadmap técnico para implantação incremental do MVP arquitetural.
+
 
 ---
 
