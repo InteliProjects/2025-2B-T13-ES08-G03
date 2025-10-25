@@ -162,9 +162,8 @@ _(Descreva possibilidades de aprimorar níveis de serviço, incluindo segurança
 
 # 3. Visão de Modelo Comportamental (Simulação do Sistema Atual)
 
-Esta seção deve apresentar a **modelagem comportamental** do sistema atual e os **experimentos de simulação** realizados para observar seu comportamento frente a cenários críticos, especialmente aqueles relacionados a **Requisitos Não Funcionais (RNFs)**, como desempenho, segurança, privacidade e tolerância a falhas.
+&nbsp;&nbsp;&nbsp;&nbsp;Esta seção apresentar o comportamento do sistema atual e os experimentos de simulação realizados para observar seu comportamento frente a cenários críticos, especialmente aqueles relacionados a **Requisitos Não Funcionais (RNFs)**, como desempenho, segurança, privacidade e tolerância a falhas.
 
----
 
 ## 3.1 Estrutura Estática do Modelo
 
@@ -214,53 +213,51 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 
     O sistema deve capturar e registrar todas as ações realizadas por usuários e automações, criando um histórico detalhado de interações. Essa tática garante a visibilidade completa das operações e possibilita a reconstrução de eventos em auditorias. Possui os seguintes mecanismos associados:
 
-- Logs estruturados: armazenam tipo de ação, autor, timestamp e contexto.
+    - Logs estruturados: armazenam tipo de ação, autor, timestamp e contexto.
 
-- Identificadores únicos: cada evento recebe um ID exclusivo.
+    - Identificadores únicos: cada evento recebe um ID exclusivo.
 
-- Timestamps automáticos: marcam a ordem cronológica exata das ações.
+    - Timestamps automáticos: marcam a ordem cronológica exata das ações.
 
 2. Correlacionar ações
 
     As ações registradas devem ser associadas a entidades específicas (contratos, portfólios, projetos) e conectadas entre si quando fizerem parte de um mesmo fluxo de processo. Isso permite compreender não só o que foi feito, mas por quem, quando e em qual contexto. Possui os seguintes mecanismos associados:
 
-- IDs relacionais: conectam ações a entidades e usuários.
+    - IDs relacionais: conectam ações a entidades e usuários.
 
-- Associação contrato/usuário: cada ação é vinculada ao documento ou projeto correspondente.
+    - Associação contrato/usuário: cada ação é vinculada ao documento ou projeto correspondente.
 
-- Contexto de processo: identifica o fluxo (ex: aprovação, revisão, assinatura).
+    - Contexto de processo: identifica o fluxo (ex: aprovação, revisão, assinatura).
 
 3. Versionar dados
 
     Cada modificação deve gerar uma nova versão do registro, sem sobrescrever a anterior. Essa tática garante histórico completo e previne perda de informação, permitindo reverter alterações indevidas. Possui os seguintes mecanismos associados:
 
-- Histórico de versões: mantém registros anteriores acessíveis.
+    - Histórico de versões: mantém registros anteriores acessíveis.
 
-- Controle de edição: bloqueia edições simultâneas e rastreia autores.
+    - Controle de edição: bloqueia edições simultâneas e rastreia autores.
 
-- Armazenamento incremental: salva apenas as diferenças entre versões para otimizar espaço.
+    - Armazenamento incremental: salva apenas as diferenças entre versões para otimizar espaço.
 
 4. Centralizar logs
 
     Os registros de ações devem ser consolidados em um repositório unificado, integrando dados de diferentes ferramentas (SharePoint, Power Automate, Power BI). Isso elimina redundâncias e facilita auditorias. Possui os seguintes mecanismos associados:
 
-- Base unificada de auditoria: concentra logs de todas as fontes.
+    - Base unificada de auditoria: concentra logs de todas as fontes.
 
-- Padronização de formato: estrutura uniforme de registro para todos os componentes do sistema.
+    - Padronização de formato: estrutura uniforme de registro para todos os componentes do sistema.
 
-- Mecanismo de sincronização: fluxo que mantém os registros atualizados entre os módulos do sistema.
+    - Mecanismo de sincronização: fluxo que mantém os registros atualizados entre os módulos do sistema.
 
 5. Auditar e recuperar
 
     Os logs e versões devem ser facilmente acessíveis e visualizados por meio de ferramentas que permitam auditorias, filtros de consulta e restauração de estados anteriores. Essa tática fecha o ciclo da rastreabilidade, permitindo análise e correção de falhas. Possui os seguintes mecanismos associados:
 
-- Painel de histórico: apresenta linha do tempo de ações por contrato.
+    - Painel de histórico: apresenta linha do tempo de ações por contrato.
 
-- Filtros de consulta: permitem buscas por usuário, data ou tipo de ação.
+    - Filtros de consulta: permitem buscas por usuário, data ou tipo de ação.
 
-- Restauração de versões: retorna o sistema a um estado anterior validado.
-
----
+    - Restauração de versões: retorna o sistema a um estado anterior validado.
 
 ### Requisito Não Funcional: Segurança
 
@@ -299,7 +296,7 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 <div align="center">
 <sub>Figura X - Modelo de Táticas Arquiteturais: Segurança</sub><br>
 <img src="img/seguranca_rnf.png" width="65%"><br>
-<sup>Fonte: Material produzido pelos autores (2025). [Baseado na imagem `image_62f120.png` fornecida]</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
 1.  Tática 1: RESISTIR
@@ -325,8 +322,6 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 
     * **Recuperar o estado (Cópias, Recuperação):** Implementação de políticas de backup e restore automáticos (Point-in-Time Recovery) para o Blob Storage e o banco de dados. Isso resolve diretamente o risco de "apagar tudo no Miro".
     * **Identificar o ataque (Trilhas de auditoria, Timeline eventos):** Ferramentas que permitem à equipe de segurança realizar forense digital, entendendo o que foi acessado/alterado, por quem e quando.
-
----
 
 
 ### Requisito Não Funcional: Usabilidade e PLN
@@ -452,18 +447,6 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 
 &nbsp;&nbsp;&nbsp;&nbsp;Essas observações demonstram que o ambiente atual apresenta um alto grau de fragmentação dos logs, o que impacta diretamente na confiabilidade das auditorias e na capacidade de reconstruir o histórico completo das ações realizadas.
 
-#### Consolidação dos Resultados da Simulação
-
-&nbsp;&nbsp;&nbsp;&nbsp;A simulação do cenário atual (AS IS) evidenciou que o sistema apresenta rastreabilidade fragmentada e dependente de registros distribuídos entre diferentes ferramentas. Essa fragmentação resulta em baixa visibilidade sobre a origem e o encadeamento das ações, especialmente em processos que envolvem automações e aprovações simultâneas.
-
-&nbsp;&nbsp;&nbsp;&nbsp;A ausência de um log centralizado e padronizado compromete a capacidade de reconstruir o histórico completo de modificações, dificultando a comprovação de autoria e o rastreamento de decisões críticas. Além disso, a falta de distinção entre alterações manuais e automáticas introduz ambiguidades nos relatórios e reduz a confiabilidade das informações apresentadas.
-
-&nbsp;&nbsp;&nbsp;&nbsp;O esforço manual exigido para identificar a origem de erros ou inconsistências demonstra a necessidade de mecanismos que garantam correlação entre eventos, com estrutura uniforme de registro e sincronização entre os módulos do sistema.
-
-&nbsp;&nbsp;&nbsp;&nbsp;Em síntese, os resultados da simulação indicam que, embora o sistema atual possua registros básicos de ações, ele não assegura a rastreabilidade completa necessária para auditorias formais e para a confiabilidade do ciclo de vida dos contratos.
-
-&nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas propostas representa um avanço essencial para atingir um nível de rastreabilidade adequado às exigências de transparência, responsabilidade e integridade da operação contratual.
-
 
 ### Requisito Não Funcional: Segurança
 
@@ -510,18 +493,6 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 
 &nbsp;&nbsp;&nbsp;&nbsp;A evidência principal é que o fluxo atual depende de arquivos (PDFs), que por definição não possuem segurança gerenciável após o download. A segurança do ativo mais crítico (os dados estratégicos) é perdida no momento em que o usuário clica em "Salvar Como".
 
-#### Consolidação dos Resultados da Simulação
-
-&nbsp;&nbsp;&nbsp;&nbsp;A simulação do cenário atual (AS IS) demonstra que o processo do PMO opera com um nível de segurança fundamentalmente inadequado para a sensibilidade dos dados estratégicos do Metrô. O sistema é frágil, reativo e carece de mecanismos básicos de detecção e recuperação. Os riscos de perda permanente de dados (Cenário 1) e vazamento de informações (Cenário 3) são altos e não mitigados.
-
-&nbsp;&nbsp;&nbsp;&nbsp;A ausência de logs centralizados e de monitoramento ativo de comportamento (Tática: Detectar) torna o ambiente uma "caixa preta", onde ações maliciosas só seriam percebidas após o dano ser consumado. A dependência de arquivos PDF estáticos é um ponto falho central na proteção da confidencialidade.
-
-&nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas propostas (Resistir, Detectar, Recuperar) no novo sistema transforma este paradigma. O modelo TO BE move o PMO de um ambiente frágil e passivo para uma arquitetura resiliente e proativa.
-
-&nbsp;&nbsp;&nbsp;&nbsp;Em síntese, os resultados da simulação indicam que o sistema atual falha em garantir a confidencialidade, a integridade e a disponibilidade dos dados. A nova arquitetura é essencial para mitigar esses riscos e fornecer a plataforma segura que o gerenciamento de projetos estratégicos do Metrô exige.
-
----
-
 ### Requisito Não Funcional: Usabilidade e PLN
 
 #### Cenários de Simulação
@@ -557,7 +528,35 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 
 &nbsp;&nbsp;&nbsp;&nbsp;Os dados TO BE mostram esses tempos reduzidos a segundos, com a complexidade da busca sendo abstraída do usuário e gerenciada pelas Táticas de PLN (3 e 4).
 
-#### Consolidação dos Resultados da Simulação
+---
+
+## 3.3 Consolidação dos Resultados da Simulação
+
+### Requisito Não Funcional: Rastreabilidade
+
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação do cenário atual (AS IS) evidenciou que o sistema apresenta rastreabilidade fragmentada e dependente de registros distribuídos entre diferentes ferramentas. Essa fragmentação resulta em baixa visibilidade sobre a origem e o encadeamento das ações, especialmente em processos que envolvem automações e aprovações simultâneas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A ausência de um log centralizado e padronizado compromete a capacidade de reconstruir o histórico completo de modificações, dificultando a comprovação de autoria e o rastreamento de decisões críticas. Além disso, a falta de distinção entre alterações manuais e automáticas introduz ambiguidades nos relatórios e reduz a confiabilidade das informações apresentadas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O esforço manual exigido para identificar a origem de erros ou inconsistências demonstra a necessidade de mecanismos que garantam correlação entre eventos, com estrutura uniforme de registro e sincronização entre os módulos do sistema.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Em síntese, os resultados da simulação indicam que, embora o sistema atual possua registros básicos de ações, ele não assegura a rastreabilidade completa necessária para auditorias formais e para a confiabilidade do ciclo de vida dos contratos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas propostas representa um avanço essencial para atingir um nível de rastreabilidade adequado às exigências de transparência, responsabilidade e integridade da operação contratual.
+
+
+### Requisito Não Funcional: Segurança
+
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação do cenário atual (AS IS) demonstra que o processo do PMO opera com um nível de segurança fundamentalmente inadequado para a sensibilidade dos dados estratégicos do Metrô. O sistema é frágil, reativo e carece de mecanismos básicos de detecção e recuperação. Os riscos de perda permanente de dados (Cenário 1) e vazamento de informações (Cenário 3) são altos e não mitigados.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A ausência de logs centralizados e de monitoramento ativo de comportamento (Tática: Detectar) torna o ambiente uma "caixa preta", onde ações maliciosas só seriam percebidas após o dano ser consumado. A dependência de arquivos PDF estáticos é um ponto falho central na proteção da confidencialidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas propostas (Resistir, Detectar, Recuperar) no novo sistema transforma este paradigma. O modelo TO BE move o PMO de um ambiente frágil e passivo para uma arquitetura resiliente e proativa.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Em síntese, os resultados da simulação indicam que o sistema atual falha em garantir a confidencialidade, a integridade e a disponibilidade dos dados. A nova arquitetura é essencial para mitigar esses riscos e fornecer a plataforma segura que o gerenciamento de projetos estratégicos do Metrô exige.
+
+
+### Requisito Não Funcional: Uabilidade PLN
 
 &nbsp;&nbsp;&nbsp;&nbsp;A simulação do cenário atual (AS IS) revela que o processo do PMO é prejudicado por uma usabilidade extremamente deficiente, tanto na entrada quanto na saída de dados. O tempo dos stakeholders e do PMO é gasto em tarefas de baixo valor (copiar, colar, procurar arquivos) em vez de análise estratégica.
 
@@ -566,11 +565,10 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 &nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas propostas (Wizard de Projetos, Geração por IA, e Chatbot de PLN) resolve esses dois gargalos simultaneamente. O novo sistema propõe um fluxo unificado que guia o usuário na entrada (alta usabilidade de input) e fornece respostas instantâneas e complexas via linguagem natural (alta usabilidade de output).
 
 &nbsp;&nbsp;&nbsp;&nbsp;Em síntese, os resultados indicam que o modelo TO BE não é apenas uma melhoria, mas uma transformação fundamental na forma como o PMO opera, movendo-o de um modelo reativo e manual para um modelo proativo e orientado a dados, onde a informação está acessível e a formalização de projetos é eficiente.
----
 
+### Consolidação Geral
 
-## 3.3 Consolidação dos Resultados da Simulação
-_(Apresente uma análise integrada dos resultados obtidos nas simulações, destacando os principais achados e implicações para a arquitetura do sistema.)_
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação evidencia que o sistema atual sofre de rastreabilidade fragmentada, segurança reativa e usabilidade deficiente: logs dispersos e ausência de centralização impedem auditoria confiável; dependência de PDFs e falta de monitoramento expõem dados a perdas e vazamentos; e o fluxo manual (MIRO → PDF → SharePoint) consome tempo e dificulta recuperação de informação. As táticas propostas foram: centralização e padronização de logs e versionamento, abordagem Resistir/Detectar/Recuperar para segurança, e um fluxo unificado com wizard, geração por IA e chatbot PLN. Essas táticas visam restaurar transparência e responsabilidade, elevar a confidencialidade, integridade e disponibilidade dos dados, e transformar a experiência do PMO em um processo mais ágil e consultável.
 
 ---
 
@@ -768,4 +766,6 @@ _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 for
 
 # Referências
 _conteúdo_
+
+
 
