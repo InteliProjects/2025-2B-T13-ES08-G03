@@ -132,33 +132,155 @@
 # 2. Descrição do Sistema Atual
 
 ## 2.1 Visão Geral e Contexto de Negócio
-_(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando seus pontos fortes e oportunidades de melhoria.)_
+
+O sistema de gestão de portfólio do METRÔ-SP demonstra maturidade reconhecida (3º lugar PMO Brazil Awards 2024), mas apresenta vulnerabilidades críticas que limitam sua escalabilidade. A principal é a perda de dados estruturados no mapeamento de benefícios (MIRO exportado em PDF), impossibilitando análises históricas e machine learning. Processos manuais intensivos consomem capacidade estratégica do PMO, e a ausência de SLAs formais expõe o negócio a riscos não gerenciados.
+
+**Pontos Fortes Identificados:**
+O sistema atual apresenta maturidade reconhecida (3º lugar PMO Brazil Awards 2024), governança bem estabelecida através de 6 portfólios estratégicos, cultura consolidada de monitoramento mensal, e ecossistema Microsoft integrado com familiaridade das equipes. Iniciativas de IA (Copilot/Copilot Studio) já em desenvolvimento demonstram proatividade na modernização.
 
 ### Business Drivers e Finalidade Baseada em Dados
-- **Setor de aplicação:** _(Informe o(s) setor(es) ou domínio(s) de atuação do sistema.)_
-- **Adição de valor:** _(Explique como o sistema agrega valor ao negócio ou aos usuários.)_
-- **Processos de negócio e fluxos críticos suportados:**  
-  _(Descreva os fluxos de negócio suportados e o papel do sistema nesses fluxos. Inclua diagramas, fluxogramas ou tabelas se necessário.)_
-- **Volumes operacionais:**  
-  _(Informe dados quantitativos como número de usuários, transações, registros, incidentes ou falhas relevantes.)_
-- **Estratégias de crescimento:**  
-  _(Explique planos ou estratégias de evolução do sistema frente aos desafios identificados.)_
+
+#### Setor de aplicação
+
+Transporte público metropolitano. O METRÔ-SP opera 104,2 km de rede com 91 estações, transportando mais de 4 milhões de passageiros diariamente. A empresa controla diretamente 71,4 km e 63 estações (Linhas 1-Azul, 2-Verde, 3-Vermelha, 15-Prata) com aproximadamente 3 milhões de passageiros diários.
+
+#### Adição de valor
+
+O sistema agrega valor através de cinco pilares: conecta projetos aos objetivos corporativos e Planejamento Plurianual do Governo; fornece visibilidade consolidada para decisões de priorização da diretoria; viabiliza monitoramento mensal de progresso físico e financeiro; quantifica e rastreia benefícios esperados (redução de custos, receitas não-tarifárias); e estabelece governança madura reconhecida pelo mercado.
+
+#### Processos de negócio e fluxos críticos suportados
+
+<div align="center">
+<sub>Figura X - Fluxo Macro do Processo</sub><br>
+<img src="img/fluxo_macro_do_processo.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+O processo inicia com definição estratégica e priorização através de análise de iniciativas. O mapeamento colaborativo ocorre no MIRO, identificando entregas e benefícios. Após aprovação, o TAP é criado no SharePoint. Durante execução, o monitoramento mensal coleta status e riscos. O ciclo culmina com reportes em Word/PowerPoint.
+
+**Arquitetura Atual (22/10/2025):** Forms (coleta iniciativas), Excel (priorização), MIRO (mapa colaborativo), SharePoint (repositório central), Power Automate (acessos e aprovações), Teams (comunicação), Project/Excel (cronogramas), Power BI (dashboards), Word/PowerPoint (relatórios), Copilot/Copilot Studio (IA em desenvolvimento).
+
+<div align="center">
+<sub>Figura X - Vulnerabilidades Críticas</sub><br>
+<img src="img/vulnerabilidade critica.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+**Vulnerabilidades Identificadas:**
+
+O mapa MIRO exportado em PDF perde toda estrutura de dados, impossibilitando ML e benchmarking. A transcrição manual para SharePoint gera retrabalho e inconsistências. O cadastro manual de acessos (SharePoint, Teams, Power BI) atrasa projetos. Cronogramas em formatos diversos (Project, Excel) impedem análise consolidada do portfólio.
+
+<div align="center">
+<sub>Figura X - Fluxo Detalhado Criação de Projeto</sub><br>
+<img src="img/fluxo_detalhado_criacao_de_projeto.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+#### Volumes operacionais
+
+| Métrica | Valor |
+|---------|-------|
+| Passageiros/dia (operado) | 3 milhões |
+| Passageiros/ano (total) | 1,5 bilhão |
+| Extensão operada | 71,4 km, 63 estações |
+| Portfólios Estratégicos | 6 (Timing Office, Expansão, Operação, Receita, Pessoas/Patrimônio, Suporte) |
+| Prazo reporte mensal | Dia 10 de cada mês |
+
+**Vulnerabilidades:** Atrasos frequentes no preenchimento mensal (decisões com dados incompletos), processo demorado de criação de TAP, configuração manual de acessos, horas significativas consolidando relatórios. Ausência de métricas formais: sem registro de tempo de resposta, SLA de disponibilidade, integridade de dados, ou rastreamento de falhas.
+
+#### Estratégias de crescimento
+
+Desafios: custos operacionais crescentes (energia), pressão por sustentabilidade, expansão contínua da rede.
+
+**Estratégias (com metas quantificadas):**
+1. **Automação Inteligente:** Reduzir 60% das tarefas manuais do PMO, liberando 240 horas/mês para análise estratégica
+2. **Estruturação de Dados:** Aumentar precisão de estimativas de benefícios em 40% através de ML e benchmarking
+3. **Riscos Proativos:** Reduzir tempo de identificação de riscos externos em 80% com monitoramento automatizado
+4. **Padronização:** Reduzir tempo de análise consolidada em 70%
+5. **Reportes Automáticos:** Economizar 200 horas/ano (80% do tempo atual)
+
+**ROI Estimado:** Economia total de 480 horas/mês = potencial de restituição de competitividade operacional significativa
 
 ---
 
 ## 2.2 Riscos e Oportunidades
-_(Identifique riscos e oportunidades associados ao sistema atual, considerando aspectos técnicos, de negócio e legais.)_
 
 ### Matriz de Riscos
-_(Insira aqui uma tabela com probabilidade × impacto dos riscos identificados.)_
+
+<div align="center">
+<sub>Figura X - Fluxo Detalhado Criação de Projeto</sub><br>
+<img src="img/Matriz de Risco.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
 
 ### Riscos ligados ao sistema
-_(Liste vulnerabilidades técnicas, de negócio ou de conformidade legal observadas no sistema.)_
+
+**Técnicos:**
+- **RT-01:** Perda de dados MIRO (exportação PDF sem versionamento) - impossibilita ML e análise histórica
+- **RT-02:** Inconsistência entre fontes (MIRO, SharePoint, Excel não sincronizados) - transcrição manual propensa a erros
+- **RT-03:** Cronogramas não parseáveis (formatos diversos Project/Excel) - análise consolidada impossível
+
+**Negócio:**
+- **RN-01:** Decisões com dados incompletos (atrasos no reporte dia 10) - impacto crítico nas decisões estratégicas
+- **RN-02:** Subestimação de benefícios (sem benchmarks históricos) - dificuldade em quantificar (ex: Energia 5.0)
+- **RN-03:** Sobrecarga PMO (tarefas administrativas) - reduz capacidade estratégica
+
+**Compliance/Lei:**
+- **RC-01:** Violação LGPD (dados sem auditoria completa) - múltiplas ferramentas sem rastreabilidade
+- **RC-02:** Acesso indevido (configuração manual propensa a erro) - permissões SharePoint/Teams/Power BI
+- **RC-03:** Falta rastreabilidade (sem logs consolidados) - impossibilita auditorias completas
+- **RC-04:** Mudanças regulatórias (sem monitoramento proativo) - Assembleia Legislativa SP pode aprovar leis impactando operação
+
+**Exemplos específicos:** Erro em notas fiscais, acesso indevido a dados sensíveis, transação fraudulenta, impacto de lei não detectada.
 
 ### Oportunidades de melhoria dos SLAs
-_(Descreva possibilidades de aprimorar níveis de serviço, incluindo segurança, disponibilidade, desempenho e tolerância a falhas.)_
 
+**Situação Atual:** Sistema sem SLAs formalmente definidos ou medidos.
+
+**Segurança:**
+- Atual: Sem logs de auditoria completos, controle manual, sem detecção de anomalias
+- Oportunidades: MFA (Azure AD), logging centralizado (Azure Monitor), RBAC automatizado, detecção de anomalias (Sentinel), criptografia TLS 1.3
+- Como evidenciar: Dashboards mostrando acessos bloqueados, bem-sucedidos, anomalias detectadas
+
+**Disponibilidade:**
+- Atual: Sem monitoramento de uptime, SharePoint como single point of failure, sem plano DR
+- Oportunidades: Monitoramento 24x7 (Application Insights), redundância geográfica (Multi-Region), balanceamento de carga, backups automatizados, DR testado
+- Como evidenciar: Dashboards de uptime mensal, MTTR, número de incidentes
+
+**Desempenho:**
+- Atual: Sem métricas de performance, lentidão em relatórios, picos no dia 10
+- Oportunidades: Cache (Redis), otimização de queries, CDN, processamento assíncrono, auto-scaling
+- Como evidenciar: Dashboards de tempo de resposta P95, throughput, utilização de recursos
+
+**Tolerância a Falhas:**
+- Atual: Falhas transientes causam perda, sem validação de integridade, sem prevenção de cascata
+- Oportunidades: Retry com backoff, circuit breaker, validação de dados, health checks
+- Como evidenciar: Dashboards de taxa de sucesso, falhas recuperadas, integridade de dados
+
+**Rastreabilidade:**
+- Atual: Logs dispersos, sem correlação de eventos, sem política de retenção
+- Oportunidades: Logging centralizado (Log Analytics), correlation IDs, audit trail imutável, alertas inteligentes (KQL)
+- Como evidenciar: Dashboards de auditoria (quem/o quê/quando), trilha de modificações, compliance reports
+
+**Arquitetura Proposta (TO-BE):**
+
+A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, Excel, MIRO, SharePoint desconectados) para uma arquitetura centralizada em dados estruturados. A solução mantém as ferramentas conhecidas pelos usuários (MIRO, SharePoint, Teams) enquanto adiciona uma camada de inteligência artificial (Azure OpenAI + Copilot) que interage com uma base de dados estruturada (Azure SQL ou Cosmos DB). Esta base centralizada alimenta analytics avançados com machine learning, Power BI em tempo real, e geração automática de relatórios. Um sistema de monitoramento 24x7 (Azure Monitor + Log Analytics) garante rastreabilidade completa através de logs centralizados e alertas proativos. A camada de integração (API Management) permite flexibilidade para conectar múltiplas plataformas futuras (Project, Planner Premium, SoftExpert) sem perda de dados históricos.
+
+**Ganhos da Transformação:** TAP criado de forma manual e demorada passa a ser assistido por IA com sugestões inteligentes. Atualização do BI evolui de batch diário (24h) para near real-time (menos de 1 hora). Rastreabilidade sai de ausente para completa com audit trail imutável. SLA de disponibilidade evolui de não medido para monitorado continuamente com meta de alta disponibilidade.
+
+**SLAs Propostos:**
+
+| Categoria | Atual | Alvo |
+|-----------|-------|------|
+| Disponibilidade | Não medido | Alta disponibilidade (24x7) |
+| Tempo Resposta | Não medido | Rápido (interface otimizada) |
+| Atualização BI | 24h | Near real-time |
+| Config Acesso | Manual | Automatizado |
+| Taxa Sucesso | Não medido | Alta confiabilidade |
+| RTO | Não definido | Objetivo definido |
+| RPO | Não definido | Objetivo definido |
 ---
+
 
 # 3. Visão de Modelo Comportamental (Simulação do Sistema Atual)
 
