@@ -27,12 +27,12 @@
 ### Orientador(a) 
 - <a href="https://www.linkedin.com/in/vanunes/">Vanessa Nunes</a>
 ### Instrutores
-- <a href="https://www.linkedin.com/in/professor1/">Computação - Reginaldo</a>
-- <a href="https://www.linkedin.com/in/professor1/">Computação - Ovídio</a>
-- <a href="https://www.linkedin.com/in/professor1/">Matemática e Física - Cristina</a>
-- <a href="https://www.linkedin.com/in/professor1/">Negócios - Pedro</a>
-- <a href="https://www.linkedin.com/in/professor1/">Design - Francisco</a> 
-- <a href="https://www.linkedin.com/in/professor1/">Liderança - Filipe Gonçalves</a>
+- <a href="https://www.linkedin.com/in/reginaldo-arakaki-9574222b/">Computação - Reginaldo</a>
+- <a href="https://www.linkedin.com/in/ovidio-netto/">Computação - Ovídio</a>
+- <a href="https://www.linkedin.com/in/cristinagramani/">Matemática e Física - Cristina</a>
+- <a href="https://www.linkedin.com/in/pedroteberga/">Negócios - Pedro</a>
+- <a href="https://www.linkedin.com/in/francisco-escobar/">Design - Francisco</a> 
+- <a href="https://www.linkedin.com/in/filipe-gon%C3%A7alves-08a55015b/">Liderança - Filipe Gonçalves</a>
 
 ## 📝 Descrição
 
