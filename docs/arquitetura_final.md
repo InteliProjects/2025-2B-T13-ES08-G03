@@ -8,9 +8,9 @@
   </tr>
 </table>
 
-# Nome do Projeto: <nome do projeto>
+# Nome do Projeto: Estação da Luz
 
-## Nome do Grupo: <nome do grupo>
+## Nome do Grupo: Estação da Luz
 
 ## Integrantes:
 
