@@ -81,6 +81,8 @@
   * [10.1 Implantação e Configuração do Banco de Dados](#101-implantação-e-configuração-do-banco-de-dados)
   * [10.2 Implantação do Protótipo para uso por equipe de desenvolvimento](#102-implantação-do-protótipo-para-uso-por-equipe-de-desenvolvimento)
 * [11. Orçamento e Caixa](#11-orçamento-e-caixa)
+* [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
+* [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais) 
 * [Referências](#referências)
 
 
