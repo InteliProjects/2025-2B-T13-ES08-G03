@@ -25,63 +25,69 @@
 # Sumário
 
 * [1. Introdução](#1-introdução)
+
   * [1.1 Termos e Abreviações](#11-termos-e-abreviações)
-  * [1.2 Objetivo do Documento](#12-objetivo-do-documento)
-* [2. Entendimento do Projeto e do Negócio](#2-entendimento-do-projeto-e-do-negócio)
-  * [2.1 Contexto da Indústria do Parceiro](#21-contexto-da-indústria-do-parceiro)
-  * [2.2 Problema](#22-problema)
-  * [2.3 Visão do Projeto e do Produto](#23-visão-do-projeto-e-do-produto)
-  * [2.4 Personas e Jornada do Usuário](#24-personas-e-jornada-do-usuário)
-  * [2.5 Modelagem do Fluxo de Negócio](#25-modelagem-do-fluxo-de-negócio)
-    * [2.5.1 Fluxo de Negócio do Processo Atual (AS-IS)](#251-fluxo-de-negócio-do-processo-atual-as-is)
-  * [2.6 Matriz de Risco do Projeto](#26-matriz-de-risco-do-projeto)
-  * [2.7 Matriz SWOT](#27-matriz-swot)
-  * [2.8 Ideação](#28-ideação)
-  * [2.9 Definição da Estratégia de Entrega para as Sprints 3, 4 e 5](#29-definição-da-estratégia-de-entrega-para-as-sprints-3-4-e-5)
-  * [2.10 Canvas do Projeto](#210-canvas-do-projeto)
-  * [2.11 Business Drivers](#211-business-drivers)
-* [3. Requisitos do Projeto](#3-requisitos-do-projeto)
-  * [3.1 Requisitos Funcionais (RFs)](#31-requisitos-funcionais-rfs)
-  * [3.2 Requisitos Não Funcionais (RNFs)](#32-requisitos-não-funcionais-rnfs)
-  * [3.3 Correlação RFs e RNFs](#33-correlação-rfs-e-rnfs)
-  * [3.4 Casos de Uso](#34-casos-de-uso)
-  * [3.5 Casos de Uso x Requisitos Funcionais](#35-casos-de-uso-x-requisitos-funcionais)
-* [4. Modelagem de Dados](#4-modelagem-de-dados)
-  * [4.1 Modelo Conceitual de Dados](#41-modelo-conceitual-de-dados)
-  * [4.2 Modelo Lógico de Dados](#42-modelo-lógico-de-dados)
-  * [4.3 Modelo Físico de Dados](#43-modelo-físico-de-dados)
-* [5. Solução Técnica (Design)](#5-solução-técnica-design)
-  * [5.1 Diagrama de Classes](#51-diagrama-de-classes)
-  * [5.2 Diagrama de Componentes da UML](#52-diagrama-de-componentes-da-uml)
-  * [5.3 Diagramas de Sequência da UML](#53-diagramas-de-sequência-da-uml)
-* [6. Mapeamento Técnico de Infraestrutura e Implantação](#6-mapeamento-técnico-de-infraestrutura-e-implantação)
-  * [6.1 Justificativa das Escolhas de Implantação](#61-justificativa-das-escolhas-de-implantação)
-* [7. Projeto Visual da Solução](#7-projeto-visual-da-solução)
-  * [7.1 e 7.2 Do Wireframe ao Mockup: A Evolução Visual](#71-e-72-do-wireframe-ao-mockup-a-evolução-visual)
-  * [7.3 Guia Visual (Style Guide)](#73-guia-visual-style-guide)
-* [8. Desenvolvimento do Projeto](#8-desenvolvimento-do-projeto)
-  * [8.1 API de Áudio](#81-api-de-áudio)
-  * [8.2 Algoritmo de NLP Utilizado e sua Implementação](#82-algoritmo-de-nlp-utilizado-e-sua-implementação)
-  * [8.3 Desenvolvimento de Features](#83-desenvolvimento-de-features)
-    * [8.3.1 Sprint 3](#831-sprint-3)
-  * [8.4 Documentações automáticas](#84-documentações-automáticas)
-* [9. Planejamento e Execução de Testes](#9-planejamento-e-execução-de-testes)
-  * [9.1 Testes Funcionais](#91-testes-funcionais)
-    * [9.1.1 Planejamento](#911-planejamento)
-    * [9.1.2 Resultados](#912-resultados)
-  * [9.2 Testes de RNFs](#92-testes-de-rnfs)
-    * [9.2.1 Planejamento](#921-planejamento)
-    * [9.2.2 Resultados](#922-resultados)
-  * [9.3 Testes de Usabilidade](#93-testes-de-usabilidade)
-    * [9.3.1 Planejamento](#931-planejamento)
-    * [9.3.2 Resultados](#932-resultados)
-  * [9.4 Testes Unitários](#94-testes-unitários)
-  * [9.5 Testes de Integração](#95-testes-de-integração)
-* [10. Procedimentos de Implantação](#10-procedimentos-de-implantação)
-  * [10.1 Implantação e Configuração do Banco de Dados](#101-implantação-e-configuração-do-banco-de-dados)
-  * [10.2 Implantação do Protótipo para uso por equipe de desenvolvimento](#102-implantação-do-protótipo-para-uso-por-equipe-de-desenvolvimento)
-* [11. Orçamento e Caixa](#11-orçamento-e-caixa)
+  * [1.2 Contexto e Motivação](#12-contexto-e-motivação)
+  * [1.3 Objetivo](#13-objetivo)
+* [2. Descrição do Sistema Atual](#2-descrição-do-sistema-atual)
+
+  * [2.1 Visão Geral e Contexto de Negócio](#21-visão-geral-e-contexto-de-negócio)
+  * [2.2 Riscos e Oportunidades](#22-riscos-e-oportunidades)
+
+    * [Matriz de Riscos](#matriz-de-riscos)
+    * [Oportunidades de melhoria dos SLAs](#oportunidades-de-melhoria-dos-slas)
+* [3. Visão de Modelo Comportamental (Simulação do Sistema Atual)](#3-visão-de-modelo-comportamental-simulação-do-sistema-atual)
+
+  * [3.1 Estrutura Estática do Modelo](#31-estrutura-estática-do-modelo)
+
+    * [Requisito Não Funcional: Rastreabilidade](#requisito-não-funcional-rastreabilidade)
+    * [Requisito Não Funcional: Segurança](#requisito-não-funcional-segurança)
+    * [Requisito Não Funcional: Usabilidade e PLN](#requisito-não-funcional-usabilidade-e-pln)
+  * [3.2 Modelagem Comportamental e Simulação dos RNFs](#32-modelagem-comportamental-e-simulação-dos-rnfs)
+
+    * [Cenários de Simulação (Rastreabilidade, Segurança, Usabilidade/PLN)](#cenários-de-simulação-rastreabilidade-segurança-usabilidadepln)
+    * [Dados e Evidências](#dados-e-evidências)
+  * [3.3 Consolidação dos Resultados da Simulação](#33-consolidação-dos-resultados-da-simulação)
+
+    * [Rastreabilidade — conclusões](#rastreabilidade--conclusões)
+    * [Segurança — conclusões](#segurança--conclusões)
+    * [Usabilidade/PLN — conclusões](#usabilidadepln--conclusões)
+* [4. Arquitetura do Sistema Novo: Especificação de Requisitos](#4-arquitetura-do-sistema-novo-especificação-de-requisitos)
+
+  * [4.1 Visão Arquitetural do Sistema Atual e Novo (AS IS vs. TO BE)](#41-visão-arquitetural-do-sistema-atual-e-novo-as-is-vs-to-be)
+
+    * [4.1.1 Diagrama Conceitual da Arquitetura TO BE (Visão Lógica)](#411-diagrama-conceitual-da-arquitetura-to-be-visão-lógica)
+  * [4.2 Requisitos Não Funcionais (RNF) - Foco nos RNFs Críticos](#42-requisitos-não-funcionais-rnf---foco-nos-rnfs-críticos)
+
+    * [4.2.1 Justificativa da Seleção de RNFs Críticos (Business Drivers / ISO/IEC 25010)](#421-justificativa-da-seleção-de-rnfs-críticos-business-drivers--isoiec-25010)
+    * [4.2.2 Melhoria da Usabilidade e Ganhos Esperados (Visão de Desenvolvimento e Implementação)](#422-melhoria-da-usabilidade-e-ganhos-esperados-visão-de-desenvolvimento-e-implementação)
+    * [4.2.3 (se aplicável) Análise de Trade-offs Arquiteturais](#423-se-aplicável-análise-de-trade-offs-arquiteturais)
+  * [4.3 Plano de Validação do Sistema Novo](#43-plano-de-validação-do-sistema-novo)
+
+    * [4.3.1 Análise Preditiva de Riscos (Pseudocódigo Simples)](#431-análise-preditiva-de-riscos-pseudocódigo-simples)
+  * [4.4 Conclusão e Recomendações (Roadmap)](#44-conclusão-e-recomendações-roadmap)
+* [5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)](#5-avaliação-dos-mecanismos-utilizados-no-sistema-atual-diagnóstico-atam)
+  * [5.1 Revisão do Mapa de RNFs e Vulnerabilidades](#51-revisão-do-mapa-de-rnfs-e-vulnerabilidades)
+  * [5.2 Táticas Arquiteturais e Componentes Adotados](#52-táticas-arquiteturais-e-componentes-adotados)
+  * [5.3 Análise de Causas e Impactos](#53-análise-de-causas-e-impactos)
+* [6. Especificação da Solução Técnica do Sistema Novo](#6-especificação-da-solução-técnica-do-sistema-novo)
+
+  * [6.1 Revisão do Mapa de RNFs do Sistema Novo](#61-revisão-do-mapa-de-rnfs-do-sistema-novo)
+  * [6.2 Táticas Arquiteturais e Componentes Adotados](#62-táticas-arquiteturais-e-componentes-adotados)
+  * [6.3 Justificativas Arquiteturais e Racional das Decisões](#63-justificativas-arquiteturais-e-racional-das-decissões)
+  * [6.4 Consolidação Técnica da Solução](#64-consolidação-técnica-da-solução)
+* [7. Simulação do Sistema Novo](#7-simulação-do-sistema-novo)
+* [8. Implementação dos Mecanismos Arquiteturais](#8-implementação-dos-mecanismos-arquiteturais)
+
+  * [8.1 Testes e Validação dos Mecanismos](#81-testes-e-validação-dos-mecanismos)
+* [9. Revisão do Modelo de Simulação do Sistema Novo](#9-revisão-do-modelo-de-simulação-do-sistema-novo)
+* [10. Ajustes na Implementação](#10-ajustes-na-implementação)
+* [11. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
+* [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
+* [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
+* [14. [A construir]](#14-a-construir)
 * [Referências](#referências)
+
 
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
@@ -694,7 +700,7 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 ---
 
-# 4. Arquitetura do Sistema Novo – Especificação de Requisitos
+# 4. Arquitetura do Sistema Novo: Especificação de Requisitos
 
 O presente artefato técnico visa especificar os Requisitos Não Funcionais (RNFs) da arquitetura evoluída (**TO BE**) do sistema de Gerenciamento de Portfólio e Projetos (PMO) do Metrô de São Paulo. A especificação segue as diretrizes da **ISO/IEC 25010** (Qualidade de Software) e utiliza conceitos de arquitetura distribuída da **ISO/IEC 10746** (para múltiplas visões e integração de IA).
 
