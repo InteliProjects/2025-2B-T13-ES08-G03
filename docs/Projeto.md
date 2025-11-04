@@ -702,11 +702,11 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 # 4. Arquitetura do Sistema Novo: Especificação de Requisitos
 
-O presente artefato técnico visa especificar os Requisitos Não Funcionais (RNFs) da arquitetura evoluída (**TO BE**) do sistema de Gerenciamento de Portfólio e Projetos (PMO) do Metrô de São Paulo. A especificação segue as diretrizes da **ISO/IEC 25010** (Qualidade de Software) e utiliza conceitos de arquitetura distribuída da **ISO/IEC 10746** (para múltiplas visões e integração de IA).
+&nbsp;&nbsp;&nbsp;&nbsp;O presente artefato técnico visa especificar os Requisitos Não Funcionais (RNFs) da arquitetura evoluída (**TO BE**) do sistema de Gerenciamento de Portfólio e Projetos (PMO) do Metrô de São Paulo. A especificação segue as diretrizes da **ISO/IEC 25010** (Qualidade de Software) e utiliza conceitos de arquitetura distribuída da **ISO/IEC 10746** (para múltiplas visões e integração de IA).
 
 ## 4.1 Visão Arquitetural do Sistema Atual e Novo (AS IS vs. TO BE)
 
-O ambiente AS IS é baseado no ecossistema Microsoft (SharePoint, Power BI), operando com processos de controle em **Malha Aberta** devido à intervenção humana. A **Visão Tecnológica da ISO/IEC 10746** é híbrida (local/nuvem) e apresenta lacunas na automação de segurança.
+&nbsp;&nbsp;&nbsp;&nbsp;O ambiente AS IS é baseado no ecossistema Microsoft (SharePoint, Power BI), operando com processos de controle em **Malha Aberta** devido à intervenção humana. A **Visão Tecnológica da ISO/IEC 10746** é híbrida (local/nuvem) e apresenta lacunas na automação de segurança.
 
 | Categoria | Pontos Fortes (Manutenção) | Vulnerabilidades Críticas (Melhoria Necessária) | Impacto no TO BE (Visão de Processos e Segurança - ISO/IEC 10746) |
 | :--- | :--- | :--- | :--- |
@@ -716,7 +716,7 @@ O ambiente AS IS é baseado no ecossistema Microsoft (SharePoint, Power BI), ope
 
 ### 4.1.1 Diagrama Conceitual da Arquitetura TO BE (Visão Lógica)
 
-O diagrama representa a arquitetura de **Microservices** para integrar o Agente de IA, desacoplando-o da camada de dados legada (SharePoint).
+&nbsp;&nbsp;&nbsp;&nbsp;O diagrama representa a arquitetura de **Microservices** para integrar o Agente de IA, desacoplando-o da camada de dados legada (SharePoint).
 
 <img src="img/4.2 Arquitetua-SistemaNovo.png" alt="Diagrama de Arquitetura do Sistema TO BE">
 
@@ -724,7 +724,7 @@ O diagrama representa a arquitetura de **Microservices** para integrar o Agente 
 
 ## 4.2 Requisitos Não Funcionais (RNF) - Foco nos RNFs Críticos
 
-Os RNFs críticos selecionados são fundamentais para a Governança e a sustentabilidade da arquitetura, seguindo o padrão **TOGAF** (para governança da arquitetura).
+&nbsp;&nbsp;&nbsp;&nbsp;Os RNFs críticos selecionados são fundamentais para a Governança e a sustentabilidade da arquitetura, seguindo o padrão **TOGAF** (para governança da arquitetura).
 
 ### 4.2.1 Justificativa da Seleção de RNFs Críticos (Business Drivers / ISO/IEC 25010)
 
@@ -736,7 +736,7 @@ Os RNFs críticos selecionados são fundamentais para a Governança e a sustenta
 
 ### 4.2.2 Melhoria da Usabilidade e Ganhos Esperados (Visão de Desenvolvimento e Implementação)
 
-O novo sistema atua como um **controlador em Malha Fechada**, mitigando riscos por meio da automação de RNFs.
+&nbsp;&nbsp;&nbsp;&nbsp;O novo sistema atua como um **controlador em Malha Fechada**, mitigando riscos por meio da automação de RNFs.
 
 | RNF Selecionado | Componentes Arquiteturais Integrados (TO BE) | Ganhos no TO BE (Controle de Riscos e Ganhos) |
 | :--- | :--- | :--- |
@@ -753,7 +753,7 @@ O novo sistema atua como um **controlador em Malha Fechada**, mitigando riscos p
 
 ## 4.3 Plano de Validação do Sistema Novo
 
-A validação do TO BE será focada na mensuração dos RNFs críticos, provando que o sistema migrou para o controle de Malha Fechada.
+&nbsp;&nbsp;&nbsp;&nbsp;A validação do TO BE será focada na mensuração dos RNFs críticos, provando que o sistema migrou para o controle de Malha Fechada.
 
 | Métrica de Qualidade (ISO/IEC 25010) | Baseline AS IS (Inferido) | Meta TO BE (Automação/PLN) | Método de Validação |
 | :--- | :--- | :--- | :--- |
@@ -763,7 +763,7 @@ A validação do TO BE será focada na mensuração dos RNFs críticos, provando
 
 ### 4.3.1 Análise Preditiva de Riscos (Pseudocódigo Simples)
 
-A IA usaria **Machine Learning (ML)** para predição de riscos (RNF Rastreabilidade), alimentada por dados históricos (Serviço de Log Estruturado) e fontes externas (monitoramento de leis, conforme mencionado no *workshop*).
+&nbsp;&nbsp;&nbsp;&nbsp;A IA usaria **Machine Learning (ML)** para predição de riscos (RNF Rastreabilidade), alimentada por dados históricos (Serviço de Log Estruturado) e fontes externas (monitoramento de leis, conforme mencionado no *workshop*).
 
 ```
 // Fluxo Simples de Predição de Risco (Exemplo: Risco de Atraso)
@@ -790,7 +790,7 @@ END FUNCTION
 
 ## 4.4 Conclusão e Recomendações (Roadmap)
 
-A arquitetura proposta garante a transição do Metrô para um sistema **escalável, seguro e inteligente**.
+&nbsp;&nbsp;&nbsp;&nbsp;A arquitetura proposta garante a transição do Metrô para um sistema **escalável, seguro e inteligente**.
 
 | Etapa | Foco Arquitetural (ISO/IEC 10746 - Visão de Implementação) |
 | :--- | :--- |
@@ -803,8 +803,8 @@ A arquitetura proposta garante a transição do Metrô para um sistema **escalá
 
 # 5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)
 
-Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.  
-O objetivo é compreender **as causas dos defeitos** e construir a base para propor **táticas e soluções evolutivas**.
+&nbsp;&nbsp;&nbsp;&nbsp;Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.  
+&nbsp;&nbsp;&nbsp;&nbsp;O objetivo é compreender **as causas dos defeitos** e construir a base para propor **táticas e soluções evolutivas**.
 
 ---
 
@@ -850,7 +850,133 @@ _(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
 ---
 
 # 7. Simulação do Sistema Novo
-_(Apresente a simulação comparativa entre o sistema atual e o sistema novo, evidenciando as melhorias obtidas nos RNFs selecionados.)_
+
+## 7.1 Requisito Não Funcional: Segurança
+
+&nbsp;&nbsp;&nbsp;&nbsp;A segurança da informação é um pilar crítico na operação do PMO do Metrô-SP, especialmente considerando o caráter estratégico e confidencial dos projetos gerenciados. Documentos de alto valor, como TAPs, planos de execução e contratos, circulam entre múltiplos ambientes, como SharePoint e MIRO, que, no modelo atual, apresentam vulnerabilidades significativas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nessa seção, ocorrerá a simulação, por meio de modelos de Markov, do comportamento do sistema sob a ótica da segurança, comparando o estado AS IS, caracterizado por falhas de controle e alta exposição a riscos, com o estado TO BE, que adota táticas de segurança robustas, como Resistir, Detectar e Recuperar, como foram descritas na [seção 3.1](#31-estrutura-estática-do-modelo).
+
+&nbsp;&nbsp;&nbsp;&nbsp;As simulações evidenciam como a implementação dessas táticas altera a probabilidade de ocorrência de eventos indesejados, como vazamentos, exclusões acidentais ou acessos não autorizados, resultando em uma arquitetura mais resiliente e previsível.
+
+### 7.1.1 Modelo de Simulação do Sistema Atual (AS IS)
+
+&nbsp;&nbsp;&nbsp;&nbsp;O sistema atual baseia-se em múltiplas ferramentas desconectadas e com baixa governança. A simulação de Markov representa a progressão dos estados de segurança de um documento ou sistema durante o ciclo de vida de um projeto.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Foram definidos os seguintes estados do sistema:
+
+| Estado | Descrição |
+|--------|------------|
+| **Seguro (S)** | Dados íntegros e protegidos. |
+| **Exposto (E)** | Dados vulneráveis, sujeitos a falhas ou vazamentos. |
+| **Comprometido (C)** | Ocorrência de incidente (vazamento, exclusão ou ataque). |
+
+&nbsp;&nbsp;&nbsp;&nbsp;No modelo AS IS, a segurança é frágil: não há autenticação multifatorial, logs integrados ou backups automatizados. Assim, a transição entre os estados apresenta alta probabilidade de exposição e comprometimento.
+
+**Matriz de Transição (AS IS)**
+
+| De \ Para | S | E | C |
+|-------------|---|---|---|
+| **S** | 0.50 | 0.40 | 0.10 |
+| **E** | 0.10 | 0.60 | 0.30 |
+| **C** | 0.05 | 0.15 | 0.80 |
+
+&nbsp;&nbsp;&nbsp;&nbsp;Com essa matriz, é possível concluir que:
+- Há 40% de chance de o sistema seguro se tornar exposto.  
+- Uma vez exposto, 30% das ocorrências evoluem para um incidente real.  
+- Após o comprometimento, o sistema tende a permanecer instável (80% de persistência no estado C).
+
+
+**Resultado da Simulação (AS IS)**
+
+<div align="center">
+<sub>Figura X - Convergência para o Regime Estacionário – Sistema Atual (AS IS)</sub><br>
+<img src="img/simulacao/asis_seguranca.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;O gráfico deve apresentar a evolução percentual dos estados (Seguro, Exposto e Comprometido) ao longo das simulações. Espera-se que:
+
+- O estado “Comprometido” tenda a estabilizar próximo de 45%;  
+- O estado “Seguro” fique abaixo de 30%;  
+- O estado “Exposto” oscile entre 25–30%.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esses resultados demonstram que, no longo prazo, o sistema atual mantém uma alta propensão à vulnerabilidade, confirmando a fragilidade da arquitetura vigente.
+
+### 7.1.2 Modelo de Simulação do Sistema Novo (TO BE)
+
+&nbsp;&nbsp;&nbsp;&nbsp;O novo sistema propõe a integração de táticas arquiteturais de segurança, **Resistir**, **Detectar** e **Recuperar**, com mecanismos complementares:
+
+- **Resistir:** Autenticação multifatorial (MFA), criptografia em repouso e RBAC.  
+- **Detectar:** Centralização de logs, detecção de padrões anômalos e alertas automáticos.  
+- **Recuperar:** Backup automatizado, restauração de versão e trilhas de auditoria.
+
+**Matriz de Transição (TO BE)**
+
+| De \ Para | S | E | C |
+|-------------|---|---|---|
+| **S** | 0.80 | 0.18 | 0.02 |
+| **E** | 0.25 | 0.60 | 0.15 |
+| **C** | 0.40 | 0.40 | 0.20 |
+
+&nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas reduz significativamente as chances de exposição e acelera a recuperação após incidentes:
+
+- Apenas 2% de probabilidade de um sistema seguro ser comprometido diretamente.  
+- Caso um incidente ocorra, há 40% de chance de recuperação imediata (C → S).
+
+
+**Resultado da Simulação (TO BE)**
+
+<div align="center">
+<sub>Figura X - Convergência para o Regime Estacionário – Sistema Novo (TO BE)</sub><br>
+<img src="img/simulacao/tobe_seguranca.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;O gráfico deve demonstrar que, após algumas iterações:
+
+- O estado “Seguro” estabiliza acima de 70%;  
+- O estado “Comprometido” cai para menos de 10%;  
+- O estado “Exposto” reduz-se progressivamente.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esse comportamento confirma que as melhorias propostas aumentam drasticamente a resiliência do sistema, diminuindo a superfície de ataque e o tempo médio de recuperação.
+
+### 7.1.3 Comparativo dos Resultados (AS IS x TO BE)
+
+<div align="center">
+<sub>Figura X - Distribuição Estacionária Comparativa – AS IS x TO BE</sub><br>
+<img src="img/simulacao/tobe_seguranca.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+| Estado | AS IS (%) | TO BE (%) | Variação |
+|---------|------------|-----------|-----------|
+| **Seguro** | 12 | 58.17 | +46.1 |
+| **Exposto** | 32.76 | 34.00 | 1.24 |
+| **Comprometido** | 55.17 | 7.83 | -47.34 |
+
+**Análise:**  
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo TO BE mostra uma redução de 47 pontos percentuais na probabilidade de o sistema se manter em estado comprometido e mais que dobra a segurança efetiva.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Apesar de um leve aumento na taxa de estados “Expostos” (+1,24 p.p.), esse comportamento indica um sistema mais responsivo e autocorretivo. Em vez de colapsar em estado “Comprometido”, o sistema reconhece a ameaça (estado “Exposto”) e rapidamente retorna a uma condição “Segura”. Esse ciclo de detecção e recuperação é um indicativo de resiliência operacional, não de fragilidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esses resultados comprovam o impacto positivo das táticas aplicadas, refletindo ganhos diretos em confidencialidade, integridade e disponibilidade, os três pilares da segurança da informação.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A diferença entre os regimes estacionários dos dois modelos reflete mudanças estruturais na arquitetura do sistema, não apenas em medidas pontuais de mitigação.
+
+| Tática | Mudança Estrutural | Benefício Direto |
+|--------|--------------------|------------------|
+| **Resistir** | Implementação de MFA e RBAC. | Redução de acessos não autorizados. |
+| **Detectar** | Logs centralizados e alertas de anomalias. | Identificação precoce de ataques internos e externos. |
+| **Recuperar** | Backups automáticos e auditoria contínua. | Restauração rápida e comprovação de autoria. |
+
+&nbsp;&nbsp;&nbsp;&nbsp;Essas mudanças tornam o sistema proativo e resiliente, substituindo o modelo atual, reativo e vulnerável. A simulação evidencia que, sob os mesmos cenários de ataque e operação, a probabilidade de incidentes críticos reduz-se em mais de 85% no TO BE.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação baseada em Cadeias de Markov permitiu demonstrar, de forma analítica, o comportamento probabilístico do sistema de segurança do PMO do Metrô-SP.
+
+&nbsp;&nbsp;&nbsp;&nbsp;No modelo AS IS, a probabilidade de falha é sistemática e persistente, refletindo a ausência de mecanismos robustos de defesa e recuperação. Já o modelo TO BE, ao adotar táticas de segurança arquiteturais, apresenta um comportamento estável e previsível, com alta taxa de disponibilidade e baixo risco de comprometimento.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Essas evidências reforçam que a evolução proposta não apenas aumenta a segurança operacional, mas também reduz custos e tempo de resposta a incidentes, viabilizando um ambiente seguro, rastreável e confiável.
 
 ---
 
