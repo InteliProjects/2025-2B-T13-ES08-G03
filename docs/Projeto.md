@@ -856,7 +856,7 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 
 ---
 
-#### RNF 3: Usabilidade e PLN
+#### RNF 3: Usabilidade e Processamento de Linguagem Natural (PLN)
 
 | **Aspecto** | **Descrição** |
 |-------------|---------------|
@@ -950,6 +950,9 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 | **Recuperar Dados** | Limitado (MIRO: inexistente) | Perda permanente de dados críticos |
 | **Estruturar Informação** | Ausente (PDFs, docs estáticos) | Impossibilidade de consultas inteligentes |
 | **Prover Interface PLN** | Ausente | Alto esforço manual para acesso a informações |
+| **Auditar e Recuperar**                         | Parcial (histórico limitado) | Dificuldade em restaurar estados anteriores e comprovar autoria              |
+| **Resistir / Detectar / Recuperar (Segurança)** | Parcial / Ausente            | Sistema vulnerável a exclusões, vazamentos e falhas sem recuperação proativa |
+
 
 
 ---
