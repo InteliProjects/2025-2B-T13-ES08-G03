@@ -978,6 +978,9 @@ _(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
 
 &nbsp;&nbsp;&nbsp;&nbsp;Essas evidências reforçam que a evolução proposta não apenas aumenta a segurança operacional, mas também reduz custos e tempo de resposta a incidentes, viabilizando um ambiente seguro, rastreável e confiável.
 
+&nbsp;&nbsp;&nbsp;&nbsp;Para consulta detalhada da implementação e reprodução dos resultados apresentados, o script completo de simulação encontra-se disponível no arquivo [**simulacao_seguranca.ipynb**](../simulacao-markov/simulacao_seguranca.ipynb).
+
+
 ---
 
 # 8. Implementação dos Mecanismos Arquiteturais
