@@ -901,6 +901,14 @@ _(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
 - O estado “Seguro” fique abaixo de 30%;  
 - O estado “Exposto” oscile entre 25–30%.
 
+<div align="center">
+<sub>Figura X - Modelo de Transição de Estados (Sistema AS IS)</sub><br>
+<img src="img/simulacao/grafo_asis.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo AS IS mostra um sistema em que, uma vez comprometido, há 80% de chance de permanecer vulnerável. O fluxo de recuperação para estados “seguros” é baixo (5%), evidenciando baixa capacidade de resiliência e alta dependência de correção manual.
+
 &nbsp;&nbsp;&nbsp;&nbsp;Esses resultados demonstram que, no longo prazo, o sistema atual mantém uma alta propensão à vulnerabilidade, confirmando a fragilidade da arquitetura vigente.
 
 ### 7.1.2 Modelo de Simulação do Sistema Novo (TO BE)
@@ -939,19 +947,27 @@ _(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
 - O estado “Comprometido” cai para menos de 10%;  
 - O estado “Exposto” reduz-se progressivamente.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Esse comportamento confirma que as melhorias propostas aumentam drasticamente a resiliência do sistema, diminuindo a superfície de ataque e o tempo médio de recuperação.
+<div align="center">
+<sub>Figura X - Modelo de Transição de Estados (Sistema TO BE)</sub><br>
+<img src="img/simulacao/grafo_tobe.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo TO BE evidencia uma forte retenção no estado “Seguro” (80%) e um aumento expressivo das rotas de recuperação — especialmente de “Comprometido” para “Seguro” (40%). Isso demonstra um sistema proativo e autorrecuperável, alinhado aos princípios de confidencialidade, integridade e disponibilidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esse comportamento confirma que as melhorias propostas aumentam a resiliência do sistema, diminuindo a superfície de ataque e o tempo médio de recuperação.
 
 ### 7.1.3 Comparativo dos Resultados (AS IS x TO BE)
 
 <div align="center">
 <sub>Figura X - Distribuição Estacionária Comparativa – AS IS x TO BE</sub><br>
-<img src="img/simulacao/tobe_seguranca.png" width="65%"><br>
+<img src="img/simulacao/comparacao_seguranca.png" width="65%"><br>
 <sup>Fonte: Material produzido pelos autores (2025).</sup>
 </div>
 
 | Estado | AS IS (%) | TO BE (%) | Variação |
 |---------|------------|-----------|-----------|
-| **Seguro** | 12 | 58.17 | +46.1 |
+| **Seguro** | 12.07 | 58.17 | +46.1 |
 | **Exposto** | 32.76 | 34.00 | 1.24 |
 | **Comprometido** | 55.17 | 7.83 | -47.34 |
 
