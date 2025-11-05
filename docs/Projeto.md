@@ -814,7 +814,182 @@ _(Apresente a consolidação dos RNFs analisados no sistema atual, destacando vu
 ---
 
 ## 5.2 Táticas Arquiteturais e Componentes Adotados
-_(Descreva os componentes e táticas arquiteturais implementadas para monitorar, atender e recuperar os RNFs.)_
+
+Esta seção descreve as **táticas arquiteturais** e componentes atualmente adotados no sistema, analisando como suas implementações (ou ausências) justificam as vulnerabilidades e limitações identificadas na seção 5.1.
+
+O objetivo é evidenciar **a origem sistêmica das limitações**, mostrando **como o desenho atual dos componentes, suas interações e omissões** conduzem às vulnerabilidades de rastreabilidade, segurança e usabilidade/PLN.
+
+Cada requisito é analisado em três dimensões:
+
+1. **Monitoramento** — como o sistema observa e mede o atendimento do requisito.
+2. **Resolução (Preventiva e Reativa)** — quais mecanismos buscam evitar ou mitigar falhas.
+3. **Recuperação e Tratamento de Impactos** — como o sistema responde após uma falha ou incidente.
+
+---
+
+### 5.2.1 RNF 1 — Rastreabilidade: Diagnóstico dos Componentes e Táticas
+
+O requisito de rastreabilidade é comprometido por **fragmentação estrutural** e **ausência de integração entre as fontes de log**. O sistema atual depende de componentes com **escopo limitado**, incapazes de correlacionar eventos de diferentes plataformas (SharePoint, Power Automate e MIRO).
+
+#### A. Monitoramento do RNF
+
+O sistema não possui um **componente unificado de observabilidade**.
+Os logs são distribuídos em diferentes camadas, com retenção curta e sem integração semântica:
+
+| **Componente**                 | **Função no Monitoramento**                | **Limitação Diagnóstica**                                                              |
+| ------------------------------ | ------------------------------------------ | -------------------------------------------------------------------------------------- |
+| **SharePoint Version History** | Registra versões e autores de modificação  | Histórico truncado (máx. 500 versões). Não identifica origem (manual ou automatizada). |
+| **Unified Audit Log (M365)**   | Armazena logs de acesso e modificação      | Retenção de 90 dias; logs dispersos por serviço; sem correlação entre eventos.         |
+| **Power Automate Run History** | Registra execuções de fluxos automatizados | Armazena apenas metadados; sem vínculo com alterações no SharePoint.                   |
+| **Monitoramento Manual**       | Consultas reativas pelo PMO                | Processo não sistemático e sujeito a erro humano.                                      |
+
+**Diagnóstico:** A ausência de um componente de centralização e correlação de logs faz com que **a rastreabilidade dependa de inspeção manual**. A arquitetura atual **não provê visão temporal consolidada de eventos**, impossibilitando auditorias confiáveis.
+
+---
+
+#### B. Resolução do RNF (Preventiva e Reativa)
+
+A rastreabilidade falha tanto em **prevenção** (não há registros contextuais nem versionamento completo) quanto em **reação** (os mecanismos de auditoria são manuais e lentos).
+
+| **Tática Arquitetural** | **Componente Existente**                      | **Diagnóstico da Limitação**                                                    |
+| ----------------------- | --------------------------------------------- | ------------------------------------------------------------------------------- |
+| **Registrar Eventos**   | SharePoint Event Receivers, Unified Audit Log | Capturam apenas metadados; não diferenciam ações humanas e automáticas.         |
+| **Versionar Dados**     | SharePoint Versioning                         | Não ativado em todas as listas; não correlaciona versões com logs de auditoria. |
+| **Padronizar Logs**     | Inexistente                                   | Falta de schema unificado impossibilita correlação entre plataformas.           |
+| **Auditar Manualmente** | PowerShell e consultas ad-hoc                 | Processo moroso (2–4h); dependente de especialistas.                            |
+| **Recuperar Versões**   | SharePoint Version Restore                    | Restauração manual item a item; sem rastreabilidade de restauração.             |
+
+**Diagnóstico:** As táticas de rastreabilidade estão **parcialmente implementadas e isoladas**, sem integração entre logs e versões. A falta de padronização entre os registros de evento **é a principal causa da vulnerabilidade de reconstrução histórica**.
+
+---
+
+#### C. Recuperação e Tratamento de Impactos
+
+A recuperação é limitada por **janelas de retenção curtas** e **ausência de automação**.
+
+| **Procedimento**           | **Componente**             | **Limitação Diagnóstica**                                                          |
+| -------------------------- | -------------------------- | ---------------------------------------------------------------------------------- |
+| Recuperação de documentos  | SharePoint Recycle Bin     | Retenção total de 186 dias; sem auditoria de restauração; recuperação item a item. |
+| Recuperação do MIRO        | Inexistente                | Exclusão é permanente; ausência de backups estruturados.                           |
+| Rastreamento de execuções  | Power Automate + Email     | Logs não estruturados e temporários (28 dias).                                     |
+| Documentação de incidentes | Registro manual em e-mails | Falta de padronização e perda de conhecimento institucional.                       |
+
+**Diagnóstico:** As táticas reativas de rastreabilidade **não garantem persistência nem integridade histórica**. O MIRO representa o **maior ponto cego**, sem mecanismos de restauração ou rastreamento.
+
+---
+
+### 5.2.2 RNF 2 — Segurança: Diagnóstico dos Componentes e Táticas
+
+O requisito de segurança sofre com **ausência de controles proativos e automação insuficiente**.
+A arquitetura atual implementa autenticação básica e controle de permissões manuais, mas **não há detecção automática de incidentes** nem **resposta estruturada a falhas**.
+
+#### A. Monitoramento do RNF
+
+O monitoramento de segurança é **reativo e fragmentado**, com ausência de correlação entre fontes de log e sem mecanismos de alerta proativo.
+
+| **Componente**               | **Função no Monitoramento**      | **Limitação Diagnóstica**                                    |
+| ---------------------------- | -------------------------------- | ------------------------------------------------------------ |
+| **Unified Audit Log (M365)** | Registra autenticações e acessos | Sem alertas configurados; requer licença avançada (E5).      |
+| **SharePoint Permissions**   | Controle granular de acesso      | Alterações manuais e não auditadas; risco de inconsistência. |
+| **Power Automate Flows**     | Automação de concessão de acesso | Falhas silenciosas e sem logs correlacionados.               |
+| **MIRO Access Logs**         | Inexistente                      | Nenhuma visibilidade sobre acessos ou modificações.          |
+
+**Diagnóstico:** A inexistência de um sistema SIEM (Security Information and Event Management) ou ferramenta de detecção comportamental impede **identificação antecipada de ameaças**. O MIRO é um **ponto cego de segurança total**.
+
+---
+
+#### B. Resolução do RNF (Preventiva e Reativa)
+
+As táticas de resistência, detecção e recuperação estão **incompletas ou ausentes**. A autenticação e a autorização são básicas e manuais, sem aplicação de políticas dinâmicas de risco.
+
+| **Tática Arquitetural**       | **Componente Existente**              | **Diagnóstico da Limitação**                                           |
+| ----------------------------- | ------------------------------------- | ---------------------------------------------------------------------- |
+| **Autenticar Usuários**       | Azure AD (SSO opcional, MFA opcional) | MFA não obrigatório; sem políticas condicionais de risco.              |
+| **Autorizar Usuários (RBAC)** | SharePoint Groups e RLS no Power BI   | Configuração manual e propensa a erros; ausência de revisão periódica. |
+| **Proteger Dados**            | TLS 1.2 / Criptografia gerenciada     | Sem Customer Key; PDFs não possuem DRM ou rastreabilidade.             |
+| **Limitar Exposição**         | Network Security Groups (Azure)       | SharePoint acessível via internet pública; sem WAF ou rate limiting.   |
+| **Detectar Ataques**          | Ausente                               | Sem SIEM, alertas ou machine learning comportamental.                  |
+| **Recuperar Dados**           | SharePoint Recycle Bin                | Retenção temporária; sem backup independente; MIRO sem recuperação.    |
+
+**Diagnóstico:** O sistema carece de **camadas de defesa em profundidade**. O controle de acesso é **manual e isolado**, e não há mecanismos de detecção nem resposta automatizada. A ausência de MFA e de DRM representa **falhas estruturais de confidencialidade e integridade**.
+
+---
+
+#### C. Recuperação e Tratamento de Impactos
+
+Os procedimentos de recuperação são **majoritariamente manuais** e **não garantem continuidade operacional** após incidentes.
+
+| **Cenário**                    | **Componente**              | **Limitação Diagnóstica**                                     |
+| ------------------------------ | --------------------------- | ------------------------------------------------------------- |
+| Comprometimento de credenciais | Azure AD Self-Service Reset | Não encerra sessões ativas nem executa análise forense.       |
+| Exclusão maliciosa no MIRO     | Ausente                     | Dados perdidos de forma irreversível; sem backup estruturado. |
+| Vazamento de PDFs              | Ausente                     | Falta de watermarking e DRM; impossível rastrear origem.      |
+| Ransomware / Corrupção         | Backups M365                | Processo dependente da Microsoft; RTO e RPO indefinidos.      |
+
+**Diagnóstico:** A arquitetura atual **não possui plano de resposta a incidentes (IRP)**, nem mecanismos de isolamento ou análise forense. A recuperação depende da boa vontade do provedor e do registro manual de eventos.
+
+---
+
+### 5.2.3 RNF 3 — Usabilidade e Processamento de Linguagem Natural (PLN): Diagnóstico dos Componentes e Táticas
+
+A usabilidade e o suporte a consultas inteligentes são limitados pela **falta de integração semântica** e pela **dependência de processos manuais**. O sistema não coleta métricas objetivas nem apoia o usuário com interfaces adaptativas ou PLN.
+
+#### A. Monitoramento do RNF
+
+O monitoramento da experiência do usuário é inexistente.
+As métricas são baseadas em percepção subjetiva e relatórios informais.
+
+| **Componente**                       | **Função no Monitoramento**                | **Limitação Diagnóstica**                                 |
+| ------------------------------------ | ------------------------------------------ | --------------------------------------------------------- |
+| **Métricas manuais**                 | Estimativas informais de tempo de execução | Sem coleta sistemática; dados subjetivos e incomparáveis. |
+| **Feedback ad-hoc**                  | Reuniões e mensagens informais             | Não estruturado nem rastreável; viés de recência.         |
+| **Taxa de erro / tempo de resposta** | Inexistente                                | Ausência total de indicadores quantitativos.              |
+
+**Diagnóstico:** O sistema **não mede a usabilidade de forma objetiva**, impossibilitando evoluções baseadas em evidência. Não há métricas de tempo, erro ou satisfação.
+
+---
+
+#### B. Resolução do RNF (Preventiva e Reativa)
+
+As táticas de usabilidade são rudimentares, com templates e formulários estáticos.
+A ausência de automação e de estruturação de dados causa **retrabalho e inconsistência**.
+
+| **Tática Arquitetural**    | **Componente Existente**               | **Diagnóstico da Limitação**                                             |
+| -------------------------- | -------------------------------------- | ------------------------------------------------------------------------ |
+| **Simplificar Interação**  | Templates Word                         | Campos livres e não validados; alta carga cognitiva.                     |
+| **Estruturar Dados**       | Listas do SharePoint e Microsoft Forms | Transcrição manual entre ferramentas; sem integração automática.         |
+| **Prover Busca Eficiente** | SharePoint Search                      | Busca textual simples; sem interpretação semântica ou linguagem natural. |
+| **Corrigir Erros**         | Revisão manual do PMO                  | Reativo e caro; sem histórico de correções.                              |
+| **Prover Suporte**         | Documentação e treinamentos            | Desatualizados e ineficientes; dependência de analistas experientes.     |
+
+**Diagnóstico:** As táticas são **manuais, não escaláveis e não orientadas por dados**. A arquitetura carece de **interfaces adaptativas** e **processos de validação automática**.
+
+---
+
+#### C. Recuperação e Tratamento de Impactos
+
+A recuperação de erros de usabilidade ocorre **após o dano**, com alto custo operacional e sem aprendizado institucional.
+
+| **Cenário**               | **Componente**                            | **Limitação Diagnóstica**                               |
+| ------------------------- | ----------------------------------------- | ------------------------------------------------------- |
+| Erro de transcrição       | Comparação manual entre MIRO e SharePoint | Correção demorada; sem registro histórico ou automação. |
+| Informação não encontrada | Suporte via email/Teams                   | Resposta lenta; conhecimento não registrado.            |
+| Relatórios incorretos     | Regeração manual                          | Retrabalho integral; ausência de validação automática.  |
+
+**Diagnóstico:** O sistema **não aprende com erros nem registra padrões de falha**. O suporte é artesanal e não escalável, impedindo evolução sistemática da experiência do usuário.
+
+---
+
+### Resultado Consolidado
+
+As táticas e componentes arquiteturais atuais **não suportam adequadamente os RNFs críticos**.
+O sistema apresenta:
+
+* **Monitoramento reativo**, sem visibilidade contínua;
+* **Mecanismos de prevenção e detecção fragmentados ou ausentes**;
+* **Processos de recuperação manuais e sujeitos a erro humano**.
+
+Essas falhas estruturais justificam as vulnerabilidades descritas na seção 5.1 e fundamentam a **necessidade de evolução arquitetural** na próxima fase do projeto, com ênfase em integração sistêmica, automação de logs e detecção proativa de falhas.
 
 ---
 
