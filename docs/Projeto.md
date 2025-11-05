@@ -1282,15 +1282,67 @@ _(Apresente as táticas e os componentes técnicos que garantem o atendimento do
 
 ---
 
-## 6.3 Justificativas Arquiteturais e Racional das Decisões
-_(Relacione decisões arquiteturais às vulnerabilidades anteriores e às metas de negócio.)_
+## 6.3 – Justificativas Arquiteturais e Racional das Decisões
+
+O racional das decisões arquiteturais baseia-se na eliminação das causas-raiz sistêmicas identificadas no diagnóstico ATAM **[Seção 5 - Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)](#5-avaliação-dos-mecanismos-utilizados-no-sistema-atual-diagnóstico-atam)**, as quais geravam vulnerabilidades em Rastreabilidade, Segurança e Usabilidade/PLN. A escolha pelo padrão de Microserviços, API-First e Zero-Trust é a resposta estrutural à fragmentação e à segurança reativa do sistema AS IS.
+
+### Racional da Arquitetura API-First e Microserviços
+
+| Causa Raiz do AS IS | Decisão Arquitetural (TO BE) | Racional e Impacto |
+| :--- | :--- | :--- |
+| **Fragmentação de Ferramentas** (SharePoint, MIRO, Power Automate) | Padrão **API Gateway** | Estabelece um ponto único de integração, roteamento e governança. Elimina o acesso direto aos serviços, impondo validação centralizada e desfragmentando a lógica de acesso. |
+| **Automação Parcial e Isolada** | Padrão **Microserviços Desacoplados** | Desacopla as responsabilidades (ex: `<<Serviços Gerais>>`, `<<Serviço do Modo Estúdio>>`). Uma falha em um domínio não afeta a disponibilidade do core do sistema, aumentando a **Tolerância a Falhas**. |
+| **Sem SLAs Definidos** | **Serviços Distribuídos** e **`<<Cache>>`** | Permite escalabilidade horizontal dos componentes sob demanda e o uso de `<<Cache>>` para mitigar o overhead de segurança e garantir o desempenho, tornando os SLAs mensuráveis e alcançáveis. |
+
+### Racional para o RNF Segurança (Zero-Trust e Rastreabilidade)
+
+A estratégia de segurança muda de "confiança" (AS IS) para "verificação contínua" (TO BE).
+
+| Vulnerabilidade Crítica do AS IS | Componentes Chave do TO BE | Racional e Impacto |
+| :--- | :--- | :--- |
+| **Autenticação e Autorização Manuais** (Sem MFA/RBAC) | **`<<Serviço de Autenticação>>`** e **`<<Serviço de Autorização>>`** | Implementa o princípio **Zero-Trust**. O `<<Serviço de Autorização>>` garante que todo acesso seja validado por políticas RBAC dinâmicas, e o `<<Serviço de Autenticação>>` força MFA, eliminando a vulnerabilidade de credenciais comprometidas. |
+| **Ausência de Governança de Logs** | **`<<noSQL>>` (Banco de Logs)** e **`<<Cache>>`** | Centraliza todos os logs de auditoria de forma **imutável** (Banco de Logs) e em **tempo real** (Cache). Isso resolve o problema de logs dispersos e cria a base técnica para o **Não-Repúdio** e a **detecção proativa de anomalias**. |
+| **Arquivos Estáticos Não Rastreáveis** (PDFs) | **`<<Bucket>>`** e **`<<noSQL>>` (Banco de Logs)** | Todos os documentos são armazenados com criptografia e versionamento no `<<Bucket>>`. O acesso, download ou geração é sempre registrado no Banco de Logs, garantindo **rastreabilidade pós-download** para fins forenses. |
+
+###  Racional para o RNF Usabilidade e PLN
+
+A nova arquitetura reduz o esforço manual e introduz assistência inteligente em pontos críticos do fluxo de trabalho.
+
+| Vulnerabilidade Crítica do AS IS | Componentes Chave do TO BE | Racional e Impacto |
+| :--- | :--- | :--- |
+| **Processo Fragmentado e Transcrição Manual** | **`<<Aplicação Modo Estúdio>>`** e **`<<Serviço do Modo Estúdio>>`** | Substitui a transcrição MIRO $\rightarrow$ PDF $\rightarrow$ SharePoint. O `<<Serviço do Modo Estúdio>>` captura dados estruturados e, via **PLN/IA**, gera o TAP automaticamente, reduzindo o tempo de formalização em 80% e eliminando erros de inconsistência. |
+| **Informação Não Estruturada** (Trancada em PDFs) | **`<<noSQL>>` (Banco de Estado)** e **`<<Banco Vetorial>>`** | O Banco de Estado garante que dados estratégicos (KPIs, riscos) sejam **consultáveis**. O `<<Banco Vetorial>>`, alimentado pelo `<<Bucket>>` (ETL de Documentos), permite que o **`<<Serviço de RAG e IA>>`** realize a **Busca Semântica**, respondendo perguntas complexas em segundos. |
+| **Ausência de Suporte Cognitivo** | **`<<Copiloto de IA>>`** | Integra a inteligência na interface de edição, oferecendo sugestões em tempo real. Isso transforma a experiência do usuário de um processo manual e passivo em um fluxo **guiado e produtivo**. |
 
 ---
 
-## 6.4 Consolidação Técnica da Solução
-_(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
+## 6.4 – Consolidação Técnica da Solução
+
+Esta seção sintetiza as decisões técnicas adotadas e seus impactos diretos na qualidade e resiliência do sistema, validando o cumprimento dos Requisitos Não Funcionais (RNFs). A solução transforma um ambiente fragmentado e reativo (AS IS) em uma plataforma integrada e proativa (TO BE), baseada em Microserviços e Zero-Trust.
+
+### Matriz de Consolidação Técnica e Impacto
+
+A tabela a seguir consolida as principais decisões arquiteturais e seus resultados sobre a qualidade do sistema:
+
+| Requisito de Qualidade (RNF) | Solução Arquitetural | Impacto e Ganho Estratégico |
+| :--- | :--- | :--- |
+| **Segurança** | Modelo **Zero-Trust** (`<<Serviço de Autenticação>>` e `<<Autorização>>`) e **Detecção Comportamental** (`<<Cache>>`). | Elimina vulnerabilidades por falha humana (MFA obrigatório, RBAC granular). A segurança passa de reativa para **proativa**, detectando padrões de acesso anômalos em tempo real. |
+| **Rastreabilidade** | Centralização e Imutabilidade de Logs (`<<noSQL>>` Banco de Logs) e API-First. | **Garantia de Não-Repúdio**: Trilha de auditoria 100% completa e imutável. Resolve a fragmentação de logs, sendo fundamental para **conformidade com a LGPD** e rastreamento forense. |
+| **Usabilidade/PLN** | Automação Cognitiva (**Copiloto**), **RAG** e Estruturação de Dados (`<<noSQL>>` Banco de Estado). | **Aumento de Produtividade em 80%**: Redução drástica do esforço manual (Geração automática de TAP). Acesso imediato ao conhecimento (Busca Semântica via `<<Banco Vetorial>>`), transformando dados estáticos em informação estratégica. |
+| **Resiliência / Manutenibilidade** | Padrão **Microserviços Desacoplados** e **API Gateway**. | **Alta Tolerância a Falhas**: A falha em um serviço isolado não paralisa a plataforma. Permite a implantação de novos recursos de forma independente (*deployments* desacoplados), aumentando a velocidade de entrega. |
+
+### Síntese do Impacto Estrutural
+
+A nova arquitetura de Microserviços, suportada por uma camada de dados dedicada (Banco de Estado, Banco de Logs, Banco Vetorial), resolve as deficiências sistêmicas identificadas no diagnóstico ATAM:
+
+1.  **Fragmentação Superada:** O **`<<API Gateway>>`** e a orquestração dos serviços substituem a integração manual (MIRO, SharePoint, Power Automate) por um fluxo de dados único e governado.
+2.  **Dados Estruturados e Acessíveis:** O **`<<noSQL>>` (Banco de Estado)** passa a ser a única Fonte da Verdade, garantindo que os dados de projeto sejam **consultáveis e confiáveis**, suportando tanto o processamento transacional (CRUD) quanto as análises de BI e IA.
+3.  **Sistema Orientado à Segurança:** Com o **Zero-Trust** e a centralização de logs (`<<noSQL>>` Banco de Logs), o sistema deixa de depender da "confiança" do usuário e passa a impor **controle por verificação contínua** em todas as interações.
+
+A solução técnica proposta vai além da substituição de tecnologia: reestrutura a arquitetura do sistema do Metrô-SP para atender padrões modernos de segurança, observabilidade e automação inteligente.
 
 ---
+
 
 # 7. Simulação do Sistema Novo
 _(Apresente a simulação comparativa entre o sistema atual e o sistema novo, evidenciando as melhorias obtidas nos RNFs selecionados.)_
