@@ -994,7 +994,131 @@ Essas falhas estruturais justificam as vulnerabilidades descritas na seção 5.1
 ---
 
 ## 5.3 Análise de Causas e Impactos
-_(Apresente uma análise integrada das causas das vulnerabilidades encontradas e seus impactos sobre o negócio e o desempenho do sistema.)_
+
+Esta seção aprofunda o diagnóstico das vulnerabilidades apresentadas nas seções anteriores, identificando **as causas sistêmicas e arquiteturais** que originam os problemas de rastreabilidade, segurança e usabilidade/PLN.
+A análise relaciona cada causa a **suas consequências diretas e indiretas** sobre o desempenho, a governança da informação e a resiliência operacional do sistema.
+
+---
+
+### 5.3.1 Causas Sistêmicas Comuns
+
+A revisão cruzada dos três RNFs evidencia um conjunto de **padrões de causa raiz** que atravessam todo o ecossistema digital da Estação da Luz:
+
+| **Categoria de Causa**               | **Descrição Sintética**                                                                                                           | **Impactos Associados**                                                                                                                        |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Fragmentação de Ferramentas**      | Uso de plataformas heterogêneas (SharePoint, MIRO, Power Automate) sem camada unificadora de integração ou correlação de eventos. | • Perda de contexto temporal e semântico<br>• Risco de inconsistência entre registros<br>• Dificuldade de auditoria e rastreamento cruzado     |
+| **Ausência de Governança de Logs**   | Falta de padronização, retenção e centralização de registros técnicos e administrativos.                                          | • Logs incompletos ou expirados<br>• Auditorias imprecisas e lentas<br>• Investigação manual e sujeita a erro humano                           |
+| **Automação Parcial e Isolada**      | Fluxos automatizados implementados sem integração com controles de auditoria e segurança.                                         | • Falhas silenciosas não registradas<br>• Dependência de conferência manual<br>• Redução da confiabilidade dos processos                       |
+| **Segurança Reativa**                | Mecanismos de proteção limitam-se à autenticação básica; ausência de detecção e resposta a incidentes.                            | • Alta exposição a ameaças<br>• Falta de resiliência a falhas ou ataques<br>• Perda de dados irrecuperável                                     |
+| **Informação Não Estruturada**       | Armazenamento em PDFs e documentos livres, sem metadados ou indexação.                                                            | • Impossibilidade de busca inteligente<br>• Retrabalho e perda de tempo operacional<br>• Dificuldade de extração de conhecimento institucional |
+| **Ausência de Observabilidade**      | Falta de métricas, dashboards e alertas sobre o comportamento do sistema e dos usuários.                                          | • Desconhecimento sobre falhas até que causem danos<br>• Inexistência de base empírica para priorização de melhorias                           |
+| **Dependência de Processos Humanos** | Controles e auditorias manuais como último recurso de verificação.                                                                | • Elevado esforço operacional<br>• Possibilidade de erro e viés<br>• Escalabilidade comprometida                                               |
+
+Essas causas, em conjunto, explicam por que o sistema atual apresenta **baixa rastreabilidade, vulnerabilidade a falhas e baixa eficiência de uso**.
+O problema é estrutural — não apenas técnico — e decorre da **ausência de uma arquitetura orientada a eventos e integrada por design**.
+
+---
+
+### 5.3.2 Causas Específicas por RNF
+
+#### A. Rastreabilidade
+
+**Causas-raiz identificadas:**
+
+1. **Ausência de padronização de logs** entre SharePoint, Power Automate e MIRO.
+2. **Inexistência de um repositório unificado** para auditoria e correlação temporal.
+3. **Versionamento parcial e manual**, limitado a listas específicas.
+4. **Retenção curta de registros** e ausência de backup de logs.
+
+**Impactos:**
+
+* Auditorias incompletas e lentas.
+* Dificuldade de comprovar autoria e reconstruir sequência de eventos.
+* Perda de rastreabilidade em incidentes interplataforma.
+* Risco jurídico e de não conformidade (LGPD, governança de TI).
+
+**Síntese:**
+A falta de observabilidade centralizada gera um **sistema opaco**, em que as causas dos incidentes só podem ser inferidas, não comprovadas. Isso mina a confiança na integridade das informações e compromete a tomada de decisão estratégica.
+
+---
+
+#### B. Segurança
+
+**Causas-raiz identificadas:**
+
+1. **Autenticação e autorização manuais**, sem políticas dinâmicas ou MFA obrigatório.
+2. **Ausência de mecanismos de detecção automática** (SIEM, IDS, alertas).
+3. **Falta de DRM e watermarking** em documentos sensíveis.
+4. **Backups dependentes do provedor** e sem processo validado de restauração.
+
+**Impactos:**
+
+* Vulnerabilidade a credenciais comprometidas e acessos indevidos.
+* Risco elevado de perda permanente de dados.
+* Vazamentos não rastreáveis de documentos (PDFs).
+* Tempo de resposta lento a incidentes de segurança.
+
+**Síntese:**
+A arquitetura atual opera sob uma **segurança por confiança**, não por controle.
+A ausência de camadas de detecção e recuperação transforma falhas pontuais em incidentes críticos e de difícil mitigação.
+
+---
+
+#### C. Usabilidade e PLN
+
+**Causas-raiz identificadas:**
+
+1. **Ausência de estrutura semântica dos dados** (documentos não indexáveis).
+2. **Integrações inexistentes** entre ferramentas de ideação, armazenamento e consulta.
+3. **Inexistência de interface de linguagem natural** ou de automação baseada em contexto.
+4. **Processos manuais e redundantes** em tarefas administrativas e relatórios.
+
+**Impactos:**
+
+* Elevado tempo de execução de tarefas repetitivas.
+* Dependência de pessoal especializado (PMO).
+* Dificuldade de aprendizado institucional e reuso de informações.
+* Limitação da capacidade analítica do sistema e do usuário.
+
+**Síntese:**
+A falta de estruturação e automação cognitiva impede que o sistema evolua para um modelo de **assistência inteligente**. As interações continuam centradas no esforço humano, e não no apoio contextual da tecnologia.
+
+---
+
+### 5.3.3 Interdependência entre RNFs
+
+Os três RNFs apresentam **relações de causalidade mútua** — ou seja, falhas em um requisito amplificam vulnerabilidades nos demais:
+
+| **Correlação**                        | **Efeito Cruzado**                                                                    |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| **Rastreabilidade → Segurança**       | Sem logs consolidados, não é possível detectar ou investigar incidentes de segurança. |
+| **Segurança → Rastreabilidade**       | Falhas de autenticação comprometem a confiabilidade dos registros de autoria.         |
+| **Usabilidade → Rastreabilidade**     | Interfaces manuais e não guiadas geram registros inconsistentes e duplicados.         |
+| **Rastreabilidade → Usabilidade/PLN** | A ausência de histórico estruturado impede aprendizado e recomendações inteligentes.  |
+
+Essa interdependência mostra que **as vulnerabilidades são sistêmicas e não isoladas**.
+A mitigação deve ser arquitetural, abrangendo tanto integração técnica quanto padronização de processos e políticas de governança.
+
+---
+
+### 5.3.4 Impacto Global no Sistema
+
+| **Dimensão**                     | **Descrição do Impacto**                                                 | **Consequência Observada**                                                             |
+| -------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| **Operacional**                  | Atrasos, retrabalho e perda de tempo em tarefas de controle e auditoria. | Redução de até 75% na produtividade do PMO em processos de formalização e verificação. |
+| **Segurança da Informação**      | Falhas de detecção e rastreamento de acessos indevidos.                  | Risco de perda de dados sensíveis e impossibilidade de recuperação forense.            |
+| **Confiabilidade Institucional** | Dados inconsistentes e de difícil verificação.                           | Redução da credibilidade das informações em decisões executivas e auditorias externas. |
+| **Governança e Compliance**      | Incerteza sobre autoria e integridade documental.                        | Risco de não conformidade com normas internas e regulatórias.                          |
+| **Estratégico**                  | Dificuldade de aprendizado organizacional e replicação de boas práticas. | Comprometimento da evolução para um modelo de operação inteligente e automatizado.     |
+
+---
+
+### 5.3.5 Síntese Analítica
+
+A análise consolidada evidencia que as vulnerabilidades observadas não derivam de falhas pontuais, mas de uma **arquitetura fragmentada, sem mecanismos de observabilidade, detecção e feedback contínuo**.
+Essa condição gera um sistema **reativo e frágil**, no qual as ações humanas substituem o que deveria ser garantido por design.
+
+A próxima etapa do projeto deve, portanto, focar na **recomposição arquitetural baseada em integração de eventos, centralização de logs, autenticação robusta e automação cognitiva**, fundamentos que serão tratados na Seção 6 – *Proposta de Evolução Arquitetural*.
 
 ---
 
