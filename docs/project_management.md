@@ -1,0 +1,261 @@
+<div align="center">
+  <a href="https://www.inteli.edu.br/">
+    <img src="./assets/logo_inteli_metro.png" 
+         alt="Imagem com a logotipo do Metrô e do Inteli" 
+         border="0" 
+         style="max-width: 600px; width: 100%; height: auto;">
+  </a>
+</div>
+
+# Projeto: Rastros Claros
+
+## Grupo: Estação da Luz
+
+## Integrantes:
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/felipefmsimao/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQGBbW6bNyp0qA/profile-displayphoto-shrink_400_400/B4DZQENM2vHMAk-/0/1735237357713?e=1764201600&v=beta&t=XmWW9QLySGLgtMUB9X8nvxb0qmAC0LEKmaBDjwUyEVE" width="100px;" alt="Foto de Felipe Simão" style="border-radius:50%"/>
+        <br />
+        <b>Felipe Simão</b>
+      </a>
+      <br />
+      <a href="https://github.com/FelipeSimao9">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/felipefmsimao/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/larissa-temoteo/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQGrPwcXEK7cRQ/profile-displayphoto-scale_400_400/B4DZlzjVqeH4Ag-/0/1758580269489?e=1764201600&v=beta&t=tpbw7kwMBLoCgQ_LtFFxRS8j3n-I9DQcL3If1rzjBwA" width="100px;" alt="Foto de Larissa Temoteo" style="border-radius:50%"/>
+        <br />
+        <b>Larissa Temoteo</b>
+      </a>
+      <br />
+      <a href="https://github.com/larissatemoteo">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/larissa-temoteo/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/rodrigo-lee/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQHOYB3XfTMH5g/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1732130595923?e=1764201600&v=beta&t=WKpFGJw7DPhqjaj6ijxUz1D-LHW-SjDDOAw07kcOo1M" width="100px;" alt="Foto de Rodrigo Lee" style="border-radius:50%"/>
+        <br />
+        <b>Rodrigo Lee</b>
+      </a>
+      <br />
+      <a href="https://github.com/RodrigoLeee">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/rodrigo-lee/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/ryan-botelho-gartlan/">
+        <img src="https://media.licdn.com/dms/image/v2/D5603AQGy5KTEKUM2pA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1728396516687?e=1764201600&v=beta&t=ojQTrpo8MZn6q_5fveW94RSgHBQ_A5pfHO_JwMuQSc4" width="100px;" alt="Foto de Ryan Gartlan" style="border-radius:50%"/>
+        <br />
+        <b>Ryan Gartlan</b>
+      </a>
+      <br />
+      <a href="https://github.com/ryanbotgar">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/ryan-botelho-gartlan/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/tainacortez/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQHV4IOZvu7n3A/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1713277689597?e=1764201600&v=beta&t=z-ZmqBJbgJrAxb2d5N4D_-9xe-vmAP3umaYHpspNoPs" width="100px;" alt="Foto de Tainá Cortez" style="border-radius:50%"/>
+        <br />
+        <b>Tainá Cortez</b>
+      </a>
+      <br />
+      <a href="https://github.com/taicortezz">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/tainacortez/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/thiagogomesalmeida/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQHh3rHCD36uKA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1711828725384?e=1764201600&v=beta&t=Eq7Tpmu71q47SXokdJ-PNHu7K2Ck4kg3MeiKk3u8KPA" width="100px;" alt="Foto de Thiago Gomes" style="border-radius:50%"/>
+        <br />
+        <b>Thiago Gomes</b>
+      </a>
+      <br />
+      <a href="https://github.com/thiagomes07">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/thiagogomesalmeida/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center">
+      <table align="center">
+        <tr align="center">
+          <td align="center">
+            <a href="https://www.linkedin.com/in/thiagovolcati/">
+              <img src="https://media.licdn.com/dms/image/v2/D4D03AQE__5MV-skSpA/profile-displayphoto-shrink_400_400/B4DZZKm8WlGwAg-/0/1745008445323?e=1764201600&v=beta&t=fCIePbwF86o-P2wkUycEkkM3vRK0y3v1-m207HOvff8" width="100px;" alt="Foto de Thiago Volcati" style="border-radius:50%"/>
+              <br />
+              <b>Thiago Volcati</b>
+            </a>
+            <br />
+            <a href="https://github.com/tvolcati">
+              <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+            </a>
+            <a href="https://www.linkedin.com/in/thiagovolcati/">
+              <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+            </a>
+          </td>
+          <td align="center">
+            <a href="https://www.linkedin.com/in/yasmin-minario/">
+              <img src="https://media.licdn.com/dms/image/v2/D4D03AQHADJRpO7HQIw/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1725568048211?e=1764201600&v=beta&t=-_EIsFIhZtrx_fTUyXnDli4G_zmQtCyWGpA6GM40aGk" width="100px;" alt="Foto de Yasmin Minário" style="border-radius:50%"/>
+              <br />
+              <b>Yasmin Minário</b>
+            </a>
+            <br />
+            <a href="https://github.com/yasminminario">
+              <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+            </a>
+            <a href="https://www.linkedin.com/in/yasmin-minario/">
+              <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+            </a>
+          </td>
+        </tr>
+      </table>
+      </td>
+  </tr>
+  </table>
+</div>
+
+<br/>
+
+# Sumário
+
+- [1. Introdução](#1-introdução)
+- [2. Avaliação das Sprints](#2-avaliação-das-sprints)
+  - [2.1 Sprint 1](#21-sprint-1)
+  - [2.2 Sprint 2](#21-sprint-2)
+  - [2.3 Sprint 3](#21-sprint-3)
+  - [2.4 Sprint 4](#21-sprint-4)
+  - [2.5 Sprint 5](#21-sprint-5)
+- [3. Análise de Riscos](#3-análise-de-riscos)
+  - [3.1 Riscos identificados](#31-riscos-identificados)
+  - [3.2 Mitigação de Riscos](#32-mitigação-de-riscos)
+- [4. Análise Post Mortem](#4-análise-post-mortem)
+  - [4.1 Sucessos do Projeto](#41-sucessos-do-projeto)
+  - [4.2 Oportunidades de Melhoria](#42-oportunidades-de-melhoria)
+  - [4.3 Lições Aprendidas](#43-lições-aprendidas)
+
+# 1. Introdução
+
+&emsp;Este documento tem como objetivo principal estabelecer as orientações e diretrizes de gestão de projeto aplicadas ao desenvolvimento da proposta arquitetural do projeto Estação da Luz, em parceria com o Metrô de São Paulo. Seu propósito é garantir que todas as etapas do projeto sejam conduzidas de forma estruturada, colaborativa e alinhada às práticas de governança, segurança e confiabilidade exigidas pela instituição parceira.
+&emsp;Além disso, o documento busca definir boas práticas de planejamento, monitoramento e controle, assegurando a integração entre os membros da equipe e a rastreabilidade das decisões tomadas durante o ciclo de desenvolvimento. As orientações aqui apresentadas servem como guia para uniformizar os processos internos, otimizar a comunicação e contribuir para uma execução eficiente das entregas propostas.
+&emsp;Dessa forma, este material consolida o comprometimento da equipe com a excelência e a transparência, fornecendo uma base sólida para o alcance dos objetivos do projeto e para a entrega de resultados alinhados às necessidades estratégicas do parceiro.
+
+# 2. Avaliação das Sprints
+
+Esta seção mostra como foi a gestão de projetos em cada uma das sprints.
+
+## 2.1 Sprint 1
+
+## Pontos Fortes
+
+A equipe demonstrou boa sinergia na **tomada de decisões relacionadas às tarefas**, garantindo que todos estivessem de acordo com o que seria desenvolvido. Esse alinhamento facilitou o planejamento inicial e evitou conflitos sobre prioridades e responsabilidades. A clareza nos objetivos gerais também contribuiu para um ambiente de trabalho cooperativo, reforçando o comprometimento do grupo com as metas da sprint.
+
+## Pontos Fracos
+
+&emsp;Durante o andamento da sprint, surgiram **dificuldades de comunicação e acompanhamento** das atividades dos demais membros. Parte desse problema ocorreu devido a **ferramentas que não estavam funcionando adequadamente**, comprometendo a visibilidade do progresso da equipe.
+&emsp;Além disso, a **divisão das tarefas em artefatos completos** dificultou o entendimento sobre o que cada integrante estava fazendo em tempo real, reduzindo a integração entre as partes e a possibilidade de apoio mútuo durante o desenvolvimento.
+
+## Sugestões de Melhorias
+
+&emsp;Para as próximas sprints, recomenda-se implementar as seguintes ações:
+
+- **Melhorar a comunicação e visibilidade das tarefas**: Garantir que as ferramentas de acompanhamento estejam funcionando corretamente e sejam utilizadas de forma padronizada por todos os membros.
+- **Dividir as tarefas em partes menores e interdependentes**: Isso permitirá um acompanhamento mais granular do progresso e incentivará maior colaboração entre os integrantes.
+- **Revisar o processo de estimativa de esforço**: Refinar a forma como as tarefas são estimadas para melhorar a previsibilidade e o balanceamento de carga entre os integrantes.
+
+&emsp;Com essas melhorias, a equipe poderá aprimorar a transparência no trabalho conjunto e fortalecer a cooperação, garantindo entregas mais integradas e eficientes.
+
+## 2.2 Sprint 2
+
+_conteúdo_
+**Nota:** Insira informações sobre mudanças realizadas.
+
+## 2.3 Sprint 3
+
+_conteúdo_
+**Nota:** Insira informações sobre mudanças realizadas.
+
+## 2.4 Sprint 4
+
+_conteúdo_
+**Nota:** Insira informações sobre mudanças realizadas.
+
+## 2.5 Sprint 5
+
+_conteúdo_
+**Nota:** Insira informações sobre mudanças realizadas.
+
+# 3. Análise de Riscos
+
+&emsp;A análise de riscos abaixo foi adaptada ao novo projeto **"Estação da Luz"** cujo objetivo é **Arquitetura digital segura e tolerante a falhas**. O escopo é de **planejamento arquitetural** (layout da solução, integrações, contratos e padrões) para um parceiro que depende de ferramentas como **SharePoint**, **MIRO** e **chatbot** — aproveitando o conhecimento do contexto prévio (ecossistema Microsoft, uso de SharePoint, Power Automate, Power BI e MIRO).
+
+## 3.1 Riscos identificados
+
+&emsp;A tabela a seguir apresenta os riscos principais, sua probabilidade e impacto, além de uma descrição sucinta.
+
+| Risco                                                                      | Probabilidade |  Impacto   | Descrição                                                                                                                                             |
+| :------------------------------------------------------------------------- | :-----------: | :--------: | :---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----- | ----- | --------------------------------------------------------------------------------------------------------------------- |
+| **Falha de Integração com SharePoint / APIs**                              |     Alta      |    Alto    | Contratos de integração mal definidos, versões distintas de APIs ou permissões insuficientes podem impedir a correta troca de metadados e documentos. |
+| **Disponibilidade dos Serviços Terceiros (MIRO, Chatbot hospedado)**       |  Média–Alta   |    Alto    | Interrupções, limitações de quota ou mudança de política do provedor podem degradar a solução arquitetada.                                            |
+| **Dependência de Ferramentas com Licenciamento / Vendor lock-in**          |     Alta      | Médio–Alto | Arquitetura excessivamente amarrada a recursos proprietários dificulta migração e aumenta custos no longo prazo.                                      |
+| **Segurança e Conformidade (confidencialidade / auditabilidade)**          |     Média     |    Alto    | Falta de controles de acesso, logs imcompletos ou ausência de não-repúdio afetam requisitos de compliance e confidencialidade.                        | **Fragmentação da Visão (artefatos inteiros sem granularidade)** | Média | Médio | Dividir tasks em artefatos completos dificulta visibilidade e impede identificar pontos de integração e dependências. |
+| **Risco Técnico: tolerância a falhas insuficiente no desenho**             |     Média     |    Alto    | Padrões arquiteturais (replicação, failover, timeouts) não projetados adequadamente resultam em baixo SLA operacional.                                |
+| **Qualidade dos requisitos / escopo (requisitos incompletos ou voláteis)** |     Alta      |   Médio    | Escopo mal definido para arquitetura provoca retrabalho e mudanças de layout que afetam prazo e custo.                                                |
+| **Risco de comunicação e ferramentas de colaboração**                      |     Média     |   Médio    | Ferramentas (ex.: MIRO ou canal de comunicação) fora do ar / má configuração reduzem alinhamento entre stakeholders.                                  |
+
+## 3.2 Mitigação de Riscos
+
+&emsp;Para cada risco, ações recomendadas de mitigação, indicadores de detecção e planos de contingência.
+
+| Risco                                         | Ação de Mitigação                                                                                                                                      | Indicadores de detecção                                                                    | Plano de Contingência / Controles residuais                                                                                                 |
+| :-------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| **Falha de Integração com SharePoint / APIs** | Definir contratos de API (OpenAPI/Swagger), mock servers e contratos de dados; mapear scopes/permissions necessários; especificar esquemas e exemplos. | Falhas em PoC de integração; erros 401/403/4xx em testes.                                  | Uso de adaptadores/anti-corrupção layer; manter camada de sincronização assíncrona e fila; fallback para export/import CSV.                 |
+| **Disponibilidade dos Serviços Terceiros**    | Especificar SLAs esperados; projetar com degradação elegante; incluir cache local e circuit breakers; definir políticas de retry e timeouts.           | Monitoramento de uptime dos serviços; testes de stress e chaos engineering em PoC.         | Plano de operação degradada (modo offline parcial), replicação de dados críticos em storage controlado pelo parceiro.                       |
+| **Dependência / Vendor lock-in**              | Preferir interfaces padronizadas (REST, OData), abstrair provedores por camadas de integração (factory pattern) e documentar pontos de troca.          | Análise de custo/licença; dificuldade para trocar implementações em PoC.                   | Documentar estratégia de migração; selecionar alternativas OSS para componentes críticos; garantir exportação de dados em formatos abertos. |
+| **Segurança e Conformidade**                  | Definir requisitos de confidencialidade, criptografia em trânsito/repouso, logging auditável e políticas de retenção; modelar fluxo de dados pessoal.  | Gaps em revisão de segurança; ausência de requisitos de GDPR/LGPD no design.               | Adotar padrões de anonimização/pseudonimização; registrar toda operação com evidências de auditoria; plano de resposta a incidentes.        | **Fragmentação da Visão (tarefas muito grandes)** | Dividir artefatos em entregáveis menores (interfaces, diagramas de sequência, contratos, PoC); usar checkpoints curtos. | Status pouco granular; atrasos em entregas integradas. | Replanejamento com slicing de backlog; priorizar interfaces críticas para PoC. |
+| **Tolerância a falhas insuficiente**          | Definir requisitos de SLA; projetar redundância, particionamento, failover e testes de recuperação; incluir padrões de retry e idempotência.           | Resultados de testes de recuperação ruins; métricas de disponibilidade abaixo do esperado. | Especificar arquitetura com níveis: AZ/region redundancy, replicação, fallback e runbooks operacionais.                                     |
+| **Requisitos / Escopo voláteis**              | Criar backlog priorizado com critérios de aceitação; travar scope mínimo do MVP arquitetural.                                                          | Mudanças frequentes nas entrevistas; backlog instável.                                     | Controlar mudanças com change requests; avaliar impacto e renegociar prazos/entregáveis.                                                    |
+| **Comunicação / Ferramentas de colaboração**  | Padronizar ferramenta primária (ex.: MIRO para diagramas + SharePoint para artefatos), definir canais de backup e processos de versionamento.          | Falta de acesso a artefatos; divergência entre versões de diagrama.                        | Exportar snapshots periódicos (PDF/PNG), manter repositório de versão (SharePoint/Repo Git para arquivos textuais).                         |
+
+# 4. Análise Post Mortem
+
+_conteúdo_
+
+## 4.1 Sucessos do Projeto
+
+_conteúdo_
+
+## 4.2 Oportunidades de Melhoria
+
+_conteúdo_
+
+## 4.3 Lições Aprendidas
+
+_conteúdo_
