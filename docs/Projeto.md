@@ -809,7 +809,151 @@ O objetivo é compreender **as causas dos defeitos** e construir a base para pro
 ---
 
 ## 5.1 Revisão do Mapa de RNFs e Vulnerabilidades
-_(Apresente a consolidação dos RNFs analisados no sistema atual, destacando vulnerabilidades e controles existentes.)_
+
+Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos identificados no sistema atual, detalhando suas vulnerabilidades, controles existentes e impactos operacionais.
+
+---
+
+### 5.1.1 Mapa Consolidado de RNFs do Sistema Atual
+
+#### RNF 1: Rastreabilidade
+
+| **Aspecto** | **Descrição** |
+|-------------|---------------|
+| **Entrada** | • Ações de usuários no SharePoint (criação, edição, exclusão de documentos)<br>• Fluxos automatizados do Power Automate (aprovações, notificações)<br>• Modificações em listas e bibliotecas de documentos<br>• Acessos e consultas a documentos de projetos |
+| **Saída Esperada** | • Log completo de todas as ações (autor, timestamp, tipo de modificação)<br>• Histórico de versões com rastreabilidade de autoria<br>• Trilha de auditoria consolidada e consultável<br>• Correlação entre eventos relacionados |
+| **Saída Real (AS IS)** | • Logs fragmentados entre SharePoint e Power Automate<br>• Histórico parcial (apenas última modificação visível)<br>• Ausência de correlação entre ações relacionadas<br>• Impossibilidade de reconstruir sequência completa de eventos |
+| **Controle Existente** | • **Manual e reativo**: verificação posterior através de consultas ao histórico do SharePoint<br>• **Limitado**: logs do Power Automate em planilhas isoladas<br>• **Não sistêmico**: dependência de investigação manual para rastrear origem de inconsistências |
+
+**Vulnerabilidades Críticas Identificadas:**
+
+1. **Perda de Contexto**: Impossibilidade de identificar se uma alteração foi manual ou automática
+2. **Ausência de Correlação**: Eventos relacionados não são vinculados, dificultando auditorias
+3. **Logs Dispersos**: Informações espalhadas entre múltiplas ferramentas sem consolidação
+4. **Versionamento Incompleto**: Apenas última versão é facilmente acessível, histórico completo exige esforço manual
+5. **Falta de Alertas Proativos**: Sistema não detecta padrões de acesso anômalos ou excessivos
+
+---
+
+#### RNF 2: Segurança
+
+| **Aspecto** | **Descrição** |
+|-------------|---------------|
+| **Entrada** | • Tentativas de acesso ao MIRO, SharePoint e Power BI<br>• Downloads de documentos (PDFs, contratos)<br>• Ações de exclusão ou modificação de dados críticos<br>• Consultas a informações sensíveis de projetos |
+| **Saída Esperada** | • Bloqueio de acessos não autorizados<br>• Detecção de comportamentos anômalos (downloads em massa)<br>• Recuperação rápida de dados excluídos acidentalmente<br>• Trilha de auditoria imutável de todas as ações de segurança |
+| **Saída Real (AS IS)** | • **MIRO**: Perda total e irreversível de dados em caso de exclusão<br>• **SharePoint**: Arquivos PDF podem ser baixados sem controle de distribuição<br>• **Acessos**: Configuração manual propensa a erros<br>• **Detecção**: Ausente - ações maliciosas só são percebidas após o dano |
+| **Controle Existente** | • **Baseado em confiança**: Segurança por obscuridade<br>• **Reativo**: Sem monitoramento ativo de comportamento<br>• **Manual**: Configuração de permissões via Power Automate<br>• **Logs básicos**: Unified Audit Log do M365 (apenas reativo, não proativo) |
+
+**Vulnerabilidades Críticas Identificadas:**
+
+1. **Ponto Único de Falha (MIRO)**: Exclusão de dados sem backup ou versionamento
+2. **Ausência de MFA**: Credenciais comprometidas permitem acesso total
+3. **Controle Binário**: Acesso "tudo ou nada", sem granularidade
+4. **Arquivos Estáticos Não Rastreáveis**: PDFs podem ser distribuídos sem controle
+5. **Sem Detecção de Anomalias**: Downloads em massa ou acessos atípicos não geram alertas
+6. **Falta de Mecanismos de Recuperação**: Dados excluídos são perdidos permanentemente
+7. **Ausência de Watermarking**: Impossível rastrear vazamentos de documentos
+
+---
+
+#### RNF 3: Usabilidade e Processamento de Linguagem Natural (PLN)
+
+| **Aspecto** | **Descrição** |
+|-------------|---------------|
+| **Entrada** | • Ideação de projetos no MIRO<br>• Dados de KPIs, impactos, engenheiros responsáveis<br>• Consultas de usuários sobre informações de projetos<br>• Necessidade de cruzamento de dados entre múltiplos projetos |
+| **Saída Esperada** | • Formalização ágil de projetos (TAP gerado automaticamente)<br>• Acesso imediato a informações via linguagem natural<br>• Cruzamento inteligente de dados de múltiplos projetos<br>• Redução drástica de tempo em tarefas administrativas |
+| **Saída Real (AS IS)** | • **Formalização**: 1-3 horas de trabalho manual (MIRO → PDF → SharePoint → TAP)<br>• **Consultas simples**: 5-10 minutos (navegar SharePoint, abrir arquivo, procurar informação)<br>• **Consultas complexas**: 2+ horas ou impossível (cruzamento manual de dezenas de arquivos)<br>• **Alto esforço cognitivo**: Usuários precisam saber onde procurar |
+| **Controle Existente** | • **Manual e fragmentado**: Cada etapa exige intervenção humana<br>• **Dependência de conhecimento**: Usuário precisa conhecer estrutura de pastas<br>• **Sem autoatendimento**: Consultas complexas dependem do PMO<br>• **Retrabalho constante**: Transcrição manual entre ferramentas |
+
+**Vulnerabilidades Críticas Identificadas:**
+
+1. **Processo Fragmentado**: MIRO → "print" → PDF → SharePoint → Excel/Word (múltiplas ferramentas desconectadas)
+2. **Transcrição Manual**: Alto risco de erros e inconsistências
+3. **Informação "Trancada"**: Dados em PDFs e documentos não são consultáveis programaticamente
+4. **Tempo Desperdiçado**: 75% do tempo do PMO em tarefas administrativas de baixo valor
+5. **Barreira de Acesso**: Gestores dependem de intermediários para obter informações
+6. **Impossibilidade de Análises Complexas**: Cruzamento de dados entre projetos é inviável
+7. **Falta de Feedback Inteligente**: Sistema não valida ou sugere melhorias em dados inseridos
+
+---
+
+### 5.1.2 Matriz de Impactos das Vulnerabilidades
+
+| **RNF** | **Impacto no Negócio** | **Impacto Operacional** | **Impacto Estratégico** |
+|---------|------------------------|-------------------------|-------------------------|
+| **Rastreabilidade** | • Impossibilidade de comprovar autoria em auditorias<br>• Risco de não-conformidade com LGPD | • Tempo elevado para investigar inconsistências<br>• Retrabalho para reconstruir histórico | • Perda de confiança na integridade dos dados<br>• Decisões baseadas em informações não verificáveis |
+| **Segurança** | • Risco de vazamento de dados estratégicos<br>• Perda irreversível de informações críticas | • Configuração manual propensa a erros<br>• Ausência de detecção proativa de ameaças | • Exposição de projetos confidenciais<br>• Impossibilidade de recuperação após ataques |
+| **Usabilidade/PLN** | • 75% do tempo do PMO em tarefas manuais<br>• Atrasos em decisões estratégicas | • Alto esforço cognitivo para acesso a informações<br>• Dependência de intermediários | • Capacidade estratégica do PMO comprometida<br>• Análises complexas inviáveis |
+
+---
+
+### 5.1.3 Controles Existentes e Suas Limitações
+
+#### Controles de Rastreabilidade
+
+**O que existe:**
+- Histórico de versões do SharePoint (última modificação)
+- Logs do Unified Audit Log do M365
+- Registros básicos do Power Automate
+
+**Limitações:**
+- Logs não consolidados em repositório central
+- Ausência de correlação entre eventos relacionados
+- Informações dispersas entre múltiplas ferramentas
+- Dependência de verificação manual posterior
+
+---
+
+#### Controles de Segurança
+
+**O que existe:**
+- Controle de acesso básico do SharePoint (permissões de pasta)
+- Power Automate para algumas automações de acesso
+- Unified Audit Log do M365 (reativo)
+
+**Limitações:**
+- Segurança baseada em confiança e obscuridade
+- Ausência de MFA obrigatório
+- Sem detecção proativa de anomalias
+- Configuração manual de permissões (propensa a erros)
+- MIRO sem controle de auditoria robusto
+- PDFs não rastreáveis após download
+
+---
+
+#### Controles de Usabilidade
+
+**O que existe:**
+- Estrutura de pastas organizada no SharePoint
+- Templates de documentos (TAP, relatórios)
+- Power BI para visualização consolidada
+
+**Limitações:**
+- Processo completamente manual e fragmentado
+- Informação não estruturada (PDFs, documentos estáticos)
+- Dependência de conhecimento prévio da estrutura
+- Impossibilidade de consultas inteligentes ou cruzamento de dados
+- Ausência de autoatendimento para usuários
+
+---
+
+### 5.1.4 Síntese das Vulnerabilidades por Tática Arquitetural
+
+| **Tática Requerida** | **Status no Sistema Atual** | **Impacto da Ausência** |
+|----------------------|------------------------------|-------------------------|
+| **Registrar Eventos** | Parcial (logs dispersos) | Auditoria incompleta, impossibilidade de reconstruir eventos |
+| **Correlacionar Ações** | Ausente | Eventos relacionados não são vinculados, dificultando análises |
+| **Versionar Dados** | Limitado (apenas última versão fácil) | Histórico incompleto, dificuldade em recuperar estados anteriores |
+| **Centralizar Logs** | Ausente | Informações fragmentadas, esforço manual para consolidação |
+| **Autenticar Usuários (MFA)** | Ausente | Vulnerabilidade a credenciais comprometidas |
+| **Detectar Anomalias** | Ausente | Ações maliciosas só descobertas após o dano |
+| **Recuperar Dados** | Limitado (MIRO: inexistente) | Perda permanente de dados críticos |
+| **Estruturar Informação** | Ausente (PDFs, docs estáticos) | Impossibilidade de consultas inteligentes |
+| **Prover Interface PLN** | Ausente | Alto esforço manual para acesso a informações |
+| **Auditar e Recuperar**                         | Parcial (histórico limitado) | Dificuldade em restaurar estados anteriores e comprovar autoria              |
+| **Resistir / Detectar / Recuperar (Segurança)** | Parcial / Ausente            | Sistema vulnerável a exclusões, vazamentos e falhas sem recuperação proativa |
+
+
 
 ---
 
