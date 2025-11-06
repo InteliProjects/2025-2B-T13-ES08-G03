@@ -808,7 +808,7 @@ END FUNCTION
 
 ---
 
-## 5.1 Revisão do Mapa de RNFs e Vulnerabilidades
+## 5.1 Revisão do Mapa de RNFs e Vulnerabilidades (AS-IS)
 
 Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos identificados no sistema atual, detalhando suas vulnerabilidades, controles existentes e impactos operacionais.
 
@@ -957,7 +957,7 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 
 ---
 
-## 5.2 Táticas Arquiteturais e Componentes Adotados
+## 5.2 Táticas Arquiteturais e Componentes Adotados (AS-IS)
 
 Esta seção descreve as **táticas arquiteturais** e componentes atualmente adotados no sistema, analisando como suas implementações (ou ausências) justificam as vulnerabilidades e limitações identificadas na seção 5.1.
 
@@ -1137,7 +1137,7 @@ Essas falhas estruturais justificam as vulnerabilidades descritas na seção 5.1
 
 ---
 
-## 5.3 Análise de Causas e Impactos
+## 5.3 Análise de Causas e Impactos (AS-IS)
 
 Esta seção aprofunda o diagnóstico das vulnerabilidades apresentadas nas seções anteriores, identificando **as causas sistêmicas e arquiteturais** que originam os problemas de rastreabilidade, segurança e usabilidade/PLN.
 A análise relaciona cada causa a **suas consequências diretas e indiretas** sobre o desempenho, a governança da informação e a resiliência operacional do sistema.
@@ -1263,6 +1263,87 @@ A análise consolidada evidencia que as vulnerabilidades observadas não derivam
 Essa condição gera um sistema **reativo e frágil**, no qual as ações humanas substituem o que deveria ser garantido por design.
 
 A próxima etapa do projeto deve, portanto, focar na **recomposição arquitetural baseada em integração de eventos, centralização de logs, autenticação robusta e automação cognitiva**, fundamentos que serão tratados na Seção 6 – *Proposta de Evolução Arquitetural*.
+
+---
+
+## 5.4 Visão TO-BE dos Mecanismos Arquiteturais
+
+Com base no diagnóstico apresentado nas seções anteriores e nas vulnerabilidades identificadas nos RNFs de **Rastreabilidade, Segurança** e **Usabilidade/PLN**, esta subseção apresenta a **visão futura (TO-BE)** do sistema.
+O objetivo é evidenciar **as táticas arquiteturais e os componentes necessários para eliminar as causas estruturais dos defeitos**, consolidando um ambiente digital observável, seguro e inteligente.
+
+---
+
+### 5.4.1 Rastreabilidade — TO-BE
+
+O sistema deverá evoluir para uma **arquitetura orientada a eventos**, na qual cada operação gere **logs estruturados e correlacionáveis**, garantindo visibilidade de ponta a ponta e reconstrução histórica completa.
+
+**Táticas e mecanismos TO-BE:**
+
+| **Tática Arquitetural** | **Mecanismos e Componentes Esperados**                                                                                                                | **Benefício Direto**                                   |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| **Registrar eventos**   | • Logs estruturados em formato padronizado (JSON)<br>• Identificadores únicos por transação<br>• Timestamps automáticos e assinados                   | Registro confiável e auditável de toda ação            |
+| **Correlacionar ações** | • Associação entre IDs de logs, usuários e processos de negócio<br>• Vinculação entre eventos humanos e automáticos                                   | Contextualização de operações e auditorias completas   |
+| **Versionar dados**     | • Versionamento incremental automático<br>• Controle de edição e histórico reversível                                                                 | Recuperação de qualquer estado anterior                |
+| **Centralizar logs**    | • Base unificada de auditoria (Data Lake ou SIEM)<br>• Mecanismo de sincronização entre plataformas<br>• Padronização de formato e retenção estendida | Eliminação da fragmentação e consolidação de histórico |
+| **Auditar e recuperar** | • Painel de auditoria com filtros de tempo, usuário e entidade<br>• Funções de restauração direta de versões anteriores                               | Restauração rápida e autonomia de auditoria            |
+
+**Resultado esperado:**
+A rastreabilidade passa a ser **automática e contínua**, com **trilhas de auditoria completas**, correlação temporal e sem dependência de inspeções manuais.
+Essa estrutura elimina a perda de contexto e garante **compliance integral com políticas de governança e LGPD**.
+
+### 5.4.2 Segurança — TO-BE
+
+A segurança do sistema será baseada em **táticas integradas de resistência, detecção e recuperação**, alinhadas ao princípio de **defesa em profundidade**.
+Cada camada passa a atuar de forma preventiva e autônoma, reduzindo a exposição e aumentando a resiliência.
+
+**Táticas e mecanismos TO-BE:**
+
+| **Tática Arquitetural** | **Mecanismos e Componentes Esperados**                                                                                                                                                                           | **Benefício Direto**                                           |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| **Resistir**            | • Autenticação multifator obrigatória (MFA)<br>• Políticas de acesso dinâmico (RBAC + Azure Conditional Access)<br>• Criptografia end-to-end e DRM para PDFs<br>• Limitação de exposição via WAF e rate limiting | Redução da superfície de ataque e controle granular de acesso  |
+| **Detectar**            | • Integração com SIEM (Microsoft Sentinel ou similar)<br>• Coleta e análise de logs de segurança em tempo real<br>• Detecção comportamental via Machine Learning                                                 | Identificação proativa de anomalias e comportamentos suspeitos |
+| **Recuperar**           | • Backups automáticos independentes do provedor<br>• Trilhas de auditoria imutáveis e timelines de incidentes<br>• Planos de resposta e restauração automatizada                                                 | Continuidade operacional e rastreabilidade forense             |
+
+**Resultado esperado:**
+O sistema atinge **resiliência operacional**, com capacidade de **detecção precoce, isolamento e recuperação imediata** de incidentes.
+A governança de acesso e o controle documental tornam-se **autônomos e auditáveis**, com histórico completo de incidentes.
+
+---
+
+### 5.4.3 Usabilidade e Processamento de Linguagem Natural — TO-BE
+
+A experiência do usuário evoluirá para um modelo **assistido e inteligente**, reduzindo a carga manual e promovendo interações orientadas por contexto.
+O foco passa de tarefas mecânicas para **automação cognitiva**, com suporte à geração e consulta de dados em linguagem natural.
+
+**Táticas e mecanismos TO-BE:**
+
+| **Tática Arquitetural**                   | **Mecanismos e Componentes Esperados**                                                          | **Benefício Direto**                                 |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| **Simplificar e Guiar a Interação**       | • Formulários dinâmicos e interface responsiva<br>• Feedback instantâneo e validação de entrada | Redução de erros e tempo de preenchimento            |
+| **Automatizar Geração de Documentos**     | • Templates integrados à IA generativa<br>• Armazenamento automático em Blob Storage            | Eliminação de transcrição manual e inconsistência    |
+| **Prover Interface de Linguagem Natural** | • Chat inteligente com reconhecimento de intenção<br>• Processamento semântico das consultas    | Acesso rápido e intuitivo às informações             |
+| **Indexar e Recuperar Informação**        | • Indexação vetorial de documentos<br>• Recuperação via RAG (Retrieval-Augmented Generation)    | Consulta contextual e cruzamento automático de dados |
+| **Fornecer Feedback e Contexto**          | • Exibição de fontes originais e links diretos<br>• Sugestões automáticas de melhoria           | Aprendizado contínuo e transparência de informações  |
+
+**Resultado esperado:**
+O sistema oferecerá **autoatendimento inteligente**, com tempo de resposta reduzido em até 70%, **integração semântica** entre documentos e consultas, e **retroalimentação contínua** para melhoria da experiência e da qualidade dos dados.
+
+---
+
+### 5.4.4 Síntese da Visão TO-BE
+
+| **RNF**               | **Evolução Arquitetural Almejada**                                                   | **Impacto Esperado**                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| **Rastreabilidade**   | Implementação de logging unificado, versionamento incremental e painel de auditoria. | Rastreabilidade total, auditorias rápidas e eliminação da perda de histórico.                         |
+| **Segurança**         | Camadas integradas de resistência, detecção e recuperação automatizada.              | Mitigação de ataques, rastreabilidade forense e redução de vulnerabilidades críticas.                 |
+| **Usabilidade e PLN** | Interfaces inteligentes, automação de geração e indexação semântica de conteúdo.     | Acesso em linguagem natural, redução de 70% no esforço manual e aumento da eficiência organizacional. |
+
+---
+
+### 5.4.5 Encadeamento com a Seção 6
+
+As táticas e componentes apresentados neste TO-BE constituem a **base arquitetural da proposta evolutiva** que será detalhada na **Seção 6 – Proposta de Evolução Arquitetural**.
+Cada elemento descrito aqui — do monitoramento automatizado à interface cognitiva — orienta as decisões de desenho e priorização da próxima fase do projeto.
 
 ---
 
