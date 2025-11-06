@@ -1440,6 +1440,119 @@ _(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
 &nbsp;&nbsp;&nbsp;&nbsp;Para consulta detalhada da implementação e reprodução dos resultados apresentados, o script completo de simulação encontra-se disponível no arquivo [**simulacao_seguranca.ipynb**](../simulacao-markov/simulacao_seguranca.ipynb).
 
 
+## 7.2 Requisito Não Funcional: Rastreabilidade
+
+&nbsp;&nbsp;&nbsp;&nbsp;A rastreabilidade é um requisito não funcional essencial para garantir o registro completo das ações realizadas dentro do ecossistema do PMO do Metrô-SP, permitindo auditoria e reconstrução de eventos de forma confiável. No modelo atual (AS IS), o controle de logs é feito de forma fragmentada e manual, utilizando SharePoint, Power Automate e Power BI sem integração centralizada, o que dificulta a verificação de autoria e a comprovação de responsabilidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentada a simulação do comportamento do sistema sob a ótica da rastreabilidade, comparando o modelo **AS IS**, caracterizado por logs difusos e baixa integridade de histórico, com o modelo **TO BE**, que adota táticas arquiteturais voltadas à **registro estruturado de eventos** e **centralização de logs**, conforme descrito na [seção 3.1](#31-estrutura-estática-do-modelo).
+
+&nbsp;&nbsp;&nbsp;&nbsp;As Cadeias de Markov utilizadas simulam a probabilidade de transição entre estados do sistema — desde a inserção de um contrato até a auditoria final —, demonstrando a evolução da rastreabilidade em função das melhorias propostas.
+
+---
+
+### 7.2.1 Modelo de Simulação do Sistema Atual (AS IS)
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo **AS IS** representa o cenário atual de operação, onde o PMO utiliza múltiplas ferramentas desconectadas (SharePoint, Power Automate, Power BI e MIRO) e mantém logs de forma dispersa e incompleta. A rastreabilidade é limitada e fortemente dependente de verificações manuais.  
+
+&nbsp;&nbsp;&nbsp;&nbsp;Foram definidos os seguintes **estados** para o sistema atual:
+
+| Estado | Descrição |
+|--------|------------|
+| **Solicitação de Acesso (SA)** | Inserção ou edição de contratos pelos usuários no SharePoint. |
+| **Fluxo de Aprovação (PA)** | Encaminhamento de aprovações via Power Automate. |
+| **Log Parcial / Difuso (LP)** | Registros incompletos armazenados em planilhas ou e-mails. |
+| **Sem Log (SF)** | Ação não registrada ou perda de rastreabilidade. |
+| **Relatórios Power BI (PB)** | Consolidação de dados para visualização, sem origem rastreável. |
+| **Auditoria OK (AO)** | Auditoria concluída com sucesso (evento raro). |
+| **Auditoria Falha (AF)** | Auditoria sem trilha suficiente para validação. |
+
+**Matriz de Transição (AS IS)**
+
+| De \ Para | SA | PA | LP | SF | PB | AO | AF |
+|-------------|----|----|----|----|----|----|----|
+| **SA** | 0.00 | 0.80 | 0.15 | 0.05 | 0.00 | 0.00 | 0.00 |
+| **PA** | 0.00 | 0.05 | 0.60 | 0.10 | 0.25 | 0.00 | 0.00 |
+| **LP** | 0.00 | 0.00 | 0.60 | 0.15 | 0.15 | 0.05 | 0.05 |
+| **SF** | 0.00 | 0.00 | 0.20 | 0.10 | 0.00 | 0.00 | 0.70 |
+| **PB** | 0.00 | 0.00 | 0.20 | 0.00 | 0.60 | 0.15 | 0.05 |
+| **AO** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| **AF** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 |
+
+**Figura X - Convergência para o Regime Estacionário – Sistema Atual (AS IS)**  
+<img src="img/simulacao/evolucao_tobe_rastreabilidade.png" width="65%">  
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+**Figura X - Modelo de Transição de Estados – Sistema AS IS**  
+<img src="img/simulacao/grafo_asis_rastreabilidade.jpeg" width="65%">  
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo AS IS demonstra um ecossistema reativo, onde a falta de integração entre ferramentas e o armazenamento manual de logs reduzem drasticamente a rastreabilidade e a confiabilidade dos registros. O processo de auditoria depende de reconstruções manuais, sujeitas a erros e perda de informações críticas.
+
+---
+
+### 7.2.2 Modelo de Simulação do Sistema Novo (TO BE)
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo **TO BE** incorpora as táticas arquiteturais de rastreabilidade:  
+
+- **Registrar eventos:** criação de logs estruturados contendo autor, timestamp e contexto.  
+- **Centralizar logs:** consolidação dos registros em uma base unificada, garantindo padronização e sincronização entre módulos.  
+
+| Estado | Descrição |
+|--------|------------|
+| **Solicitação de Acesso (SA)** | Criação ou edição de contratos no SharePoint. |
+| **Fluxo de Aprovação (PA)** | Encaminhamento de aprovações no Power Automate. |
+| **Registro Completo (RC)** | Log estruturado contendo autor, timestamp e contexto. |
+| **Central de Logs Unificada (CL)** | Base integrada que armazena e sincroniza eventos de múltiplas ferramentas. |
+| **Relatórios Power BI (PB)** | Visualizações vinculadas às fontes originais de dados. |
+| **Auditoria OK (AO)** | Auditoria concluída com trilha completa e validada. |
+| **Auditoria Falha (AF)** | Auditoria sem trilha suficiente (residual). |
+
+**Matriz de Transição (TO BE)**
+
+| De \ Para | SA | PA | RC | CL | PB | AO | AF |
+|-------------|----|----|----|----|----|----|----|
+| **SA** | 0.00 | 0.75 | 0.20 | 0.00 | 0.00 | 0.00 | 0.05 |
+| **PA** | 0.00 | 0.05 | 0.55 | 0.20 | 0.15 | 0.00 | 0.05 |
+| **RC** | 0.00 | 0.00 | 0.10 | 0.55 | 0.25 | 0.10 | 0.00 |
+| **CL** | 0.00 | 0.00 | 0.00 | 0.25 | 0.50 | 0.20 | 0.05 |
+| **PB** | 0.00 | 0.00 | 0.00 | 0.25 | 0.35 | 0.35 | 0.05 |
+| **AO** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| **AF** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 |
+
+**Figura X - Convergência para o Regime Estacionário – Sistema Novo (TO BE)**  
+<img src="img/simulacao/evolucao_asis_rastreabilidade.png" width="65%">  
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+**Figura X - Modelo de Transição de Estados – Sistema TO BE**  
+<img src="img/simulacao/grafo_tobe_rastreabilidade.jpeg" width="65%">  
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+---
+
+### 7.2.3 Comparativo dos Resultados (AS IS x TO BE)
+
+| Estado | AS IS (%) | TO BE (%) | Variação |
+|---------|------------|-----------|-----------|
+| **Auditoria OK (AO)** | 9.8 | 76.2 | +66.4 |
+| **Auditoria Falha (AF)** | 63.7 | 9.3 | -54.4 |
+| **Demais estados intermediários (LP, RC, CL, etc.)** | 26.5 | 14.5 | -12.0 |
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo TO BE apresenta um salto expressivo de eficiência na rastreabilidade: o número de auditorias bem-sucedidas aumenta em mais de **66 pontos percentuais**, enquanto as falhas caem mais da metade.  
+
+&nbsp;&nbsp;&nbsp;&nbsp;A introdução das táticas **Registrar eventos** e **Centralizar logs** elimina gargalos do fluxo de informações, reduz perdas e garante trilhas de auditoria completas.  
+
+| Tática | Mudança Estrutural | Benefício Direto |
+|--------|--------------------|------------------|
+| **Registrar eventos** | Armazenamento automático de logs estruturados. | Atribuição clara de autoria e contexto de ações. |
+| **Centralizar logs** | Base de auditoria única e sincronizada. | Consolidação e recuperação rápida de registros. |
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esses resultados confirmam que a rastreabilidade passa a ser intrínseca à operação, aumentando a confiabilidade, a integridade dos dados e a transparência nos processos internos do PMO.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O comportamento probabilístico obtido por meio da simulação de Cadeias de Markov evidencia que as táticas aplicadas aumentam drasticamente a **transparência operacional** e a **eficiência da auditoria**.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O script completo de simulação encontra-se disponível no arquivo [**simulacao_rastreabilidade.ipynb**](../simulacao-markov/simulacao_rastreabilidade.ipynb).
+
 ---
 
 # 8. Implementação dos Mecanismos Arquiteturais
