@@ -1297,19 +1297,21 @@ _(Apresente a simulação comparativa entre o sistema atual e o sistema novo, ev
 
 ---
 
-## 7.2 Requisito Não Funcional: Usabilidade e PLN
+## 7.2 Usabilidade _Requisito Não Funcional_
 
-&nbsp;&nbsp;&nbsp;&nbsp;A usabilidade é um requisito crítico para a adoção e efetividade de qualquer sistema de gestão. No contexto do PMO do Metrô-SP, a capacidade de inserir, consultar e recuperar informações de forma eficiente impacta diretamente a produtividade das equipes e a qualidade das decisões estratégicas. O Processamento de Linguagem Natural (PLN) surge como uma tática arquitetural essencial para eliminar barreiras de acesso à informação, permitindo interações intuitivas e reduzindo significativamente o tempo gasto em tarefas operacionais.
+&emsp; A usabilidade é um requisito crítico para a adoção e efetividade de qualquer sistema de gestão. No contexto do PMO do Metrô-SP, a capacidade de inserir, consultar e recuperar informações de forma eficiente impacta diretamente a produtividade das equipes e a qualidade das decisões estratégicas. O Processamento de Linguagem Natural (PLN) surge como uma tática arquitetural essencial para eliminar barreiras de acesso à informação, permitindo interações intuitivas e reduzindo significativamente o tempo gasto em tarefas operacionais.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, será realizada a simulação do comportamento do sistema sob a ótica da usabilidade, utilizando modelos de Markov para comparar o estado AS IS, caracterizado por processos manuais fragmentados e alta fricção de acesso, com o estado TO BE, que incorpora as táticas de **Simplificar e Guiar a Interação**, **Automatizar Geração de Documentos**, **Prover Interface de Linguagem Natural**, **Indexar e Recuperar Informação** e **Fornecer Feedback e Contexto**, conforme descritas na [seção 3.1](#31-estrutura-estática-do-modelo).
+&emsp; Nesta seção, será realizada a simulação do comportamento do sistema sob a ótica da usabilidade, utilizando modelos de Markov para comparar o estado AS IS, caracterizado por processos manuais fragmentados e alta fricção de acesso, com o estado TO BE, que incorpora as táticas de **Simplificar e Guiar a Interação**, **Automatizar Geração de Documentos**, **Prover Interface de Linguagem Natural**, **Indexar e Recuperar Informação** e **Fornecer Feedback e Contexto**, conforme descritas na [seção 3.1](#31-estrutura-estática-do-modelo).
 
-&nbsp;&nbsp;&nbsp;&nbsp;As simulações demonstram como a implementação dessas táticas altera a probabilidade de conclusão bem-sucedida de tarefas, reduz a frustração do usuário e aumenta a eficiência operacional, resultando em uma arquitetura centrada no usuário e orientada a resultados.
+&emsp; As simulações demonstram como a implementação dessas táticas altera a probabilidade de conclusão bem-sucedida de tarefas, reduz a frustração do usuário e aumenta a eficiência operacional, resultando em uma arquitetura centrada no usuário e orientada a resultados.
 
 ### 7.2.1 Modelo de Simulação do Sistema Atual (AS IS)
 
-&nbsp;&nbsp;&nbsp;&nbsp;O sistema atual caracteriza-se por um fluxo de trabalho fragmentado, onde a criação de projetos exige navegação entre múltiplas ferramentas (MIRO, PDF, SharePoint, Excel, Word) e a recuperação de informações depende de conhecimento prévio sobre localização de arquivos e estrutura de pastas. A simulação de Markov representa a progressão dos estados de usabilidade durante a execução de tarefas típicas do PMO.
+&emsp; O sistema atual caracteriza-se por um fluxo de trabalho fragmentado, onde a criação de projetos exige navegação entre múltiplas ferramentas (MIRO, PDF, SharePoint, Excel, Word) e a recuperação de informações depende de conhecimento prévio sobre localização de arquivos e estrutura de pastas. A simulação de Markov representa a progressão dos estados de usabilidade durante a execução de tarefas típicas do PMO.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Foram definidos os seguintes estados do sistema:
+&emsp; Foram definidos os seguintes estados do sistema:
+
+<div align="center">
 
 | Estado | Descrição |
 |--------|------------|
@@ -1317,23 +1319,42 @@ _(Apresente a simulação comparativa entre o sistema atual e o sistema novo, ev
 | **Obstruído (O)** | Usuário encontra dificuldades (ferramenta errada, informação não encontrada), mas persiste. |
 | **Frustrado (F)** | Usuário desiste da tarefa ou necessita de intervenção externa (analista do PMO, suporte técnico). |
 
-&nbsp;&nbsp;&nbsp;&nbsp;No modelo AS IS, a usabilidade é severamente comprometida: não há fluxo guiado para criação de projetos, a busca por informações é manual e baseada em nomes de arquivos, e não existe interface conversacional. Assim, a transição entre os estados apresenta alta probabilidade de obstrução e frustração.
+</div>
+
+&emsp; No modelo AS IS, a usabilidade é severamente comprometida: não há fluxo guiado para criação de projetos, a busca por informações é manual e baseada em nomes de arquivos, e não existe interface conversacional. Assim, a transição entre os estados apresenta alta probabilidade de obstrução e frustração.
 
 **Matriz de Transição (AS IS)**
 
-| De \ Para | E | O | F |
-|-------------|---|---|---|
-| **E** | 0.40 | 0.45 | 0.15 |
-| **O** | 0.20 | 0.50 | 0.30 |
-| **F** | 0.10 | 0.30 | 0.60 |
+<div align="center">
 
-&nbsp;&nbsp;&nbsp;&nbsp;Com essa matriz, é possível concluir que:
+  | De \ Para | E | O | F |
+  |-------------|---|---|---|
+  | **E** | 0.40 | 0.45 | 0.15 |
+  | **O** | 0.20 | 0.50 | 0.30 |
+  | **F** | 0.10 | 0.30 | 0.60 |
+
+</div>
+
+&emsp; Com essa matriz, é possível concluir que:
 - Apenas 40% de chance de uma tarefa iniciada de forma eficiente permanecer fluida.
 - Uma vez obstruído, o usuário tem 30% de chance de desistir ou precisar de ajuda.
 - Após atingir o estado de frustração, o sistema tende a manter o usuário nesse estado (60% de persistência no estado F).
 
 **Resultado da Simulação (AS IS)**
 
+<div align="center">
+  <sub>Figura X - Sistema Atual</sub> <br>
+
+  <img
+      src="./assets/section7/usability/chart/asis.png" alt="Sistema Atual" 
+      style="max-width: 800px; width: 100%; height: auto;">
+
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+<!-- 
+Código que gerou o gráfico acima:
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
@@ -1378,44 +1399,65 @@ print("Distribuição Estacionária (AS IS):")
 print(f"Eficiente: {historico[-1][0]*100:.2f}%")
 print(f"Obstruído: {historico[-1][1]*100:.2f}%")
 print(f"Frustrado: {historico[-1][2]*100:.2f}%")
-```
+``` 
+-->
+
+> Distribuição Estacionária (AS IS): <br/>
+> Eficiente: 20.18% <br/>
+> Obstruído: 41.28% <br/>
+> Frustrado: 38.53%
 
 **Diagrama de Estados (AS IS) - Mermaid**
 
+<div align="center">
+  <sub>Figura X - Sistema Atual</sub> <br>
+
+  <img
+      src="./assets/section7/usability/diagram/tobe.png" alt="Sistema Atual" 
+      style="max-width: 800px; width: 100%; height: auto;">
+
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+<!-- 
 ```mermaid
 graph TD
-    A["🟢 Eficiente"] -->|0.45| B["🟡 Obstruído"]
-    A -->|0.15| C["🔴 Frustrado"]
-    A -->|0.40| A
+    A["🟢 Eficiente"] --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.45| B["🟡 Obstruído"]
+    A --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.15| C["🔴 Frustrado"]
+    A --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.40| A
 
-    B -->|0.20| A
-    B -->|0.30| C
-    B -->|0.50| B
+    B --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.20| A
+    B --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.30| C
+    B --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.50| B
 
-    C -->|0.10| A
-    C -->|0.30| B
-    C -->|0.60| C
+    C --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.10| A
+    C --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.30| B
+    C --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.60| C
 
     style A fill:#a5e8a5,stroke:#006400,stroke-width:2px
     style B fill:#fff3a1,stroke:#b5a000,stroke-width:2px
     style C fill:#f8a5a5,stroke:#a30000,stroke-width:2px
 
     linkStyle default stroke-width:2px,fill:none,stroke:#555
-```
+``` 
+-->
 
-&nbsp;&nbsp;&nbsp;&nbsp;O modelo AS IS mostra um sistema em que, uma vez que o usuário atinge o estado "Frustrado", há 60% de chance de permanecer nessa condição. O fluxo de recuperação para estados "eficientes" é baixo (10%), evidenciando alta fricção de uso e baixa capacidade de autocorreção do sistema.
+&emsp; O modelo AS IS mostra um sistema em que, uma vez que o usuário atinge o estado "Frustrado", há 60% de chance de permanecer nessa condição. O fluxo de recuperação para estados "eficientes" é baixo (10%), evidenciando alta fricção de uso e baixa capacidade de autocorreção do sistema.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Esses resultados demonstram que, no longo prazo, o sistema atual mantém uma alta propensão à obstrução e frustração, confirmando a necessidade urgente de melhorias na usabilidade.
+&emsp; Esses resultados demonstram que, no longo prazo, o sistema atual mantém uma alta propensão à obstrução e frustração, confirmando a necessidade urgente de melhorias na usabilidade.
 
 ### 7.2.2 Modelo de Simulação do Sistema Novo (TO BE)
 
-&nbsp;&nbsp;&nbsp;&nbsp;O novo sistema propõe a integração de táticas arquiteturais de usabilidade e PLN:
+&emsp; O novo sistema propõe a integração de táticas arquiteturais de usabilidade e PLN:
 
 - **Tática 1 - Simplificar e Guiar a Interação:** Wizard de projetos com formulários estruturados e validação em tempo real.
 - **Tática 2 - Automatizar Geração de Documentos:** Geração automática de TAPs via IA a partir de dados estruturados.
 - **Tática 3 - Prover Interface de Linguagem Natural:** Chatbot PLN para consultas em linguagem natural.
 - **Tática 4 - Indexar e Recuperar Informação:** Busca semântica sobre dados estruturados e não-estruturados.
 - **Tática 5 - Fornecer Feedback e Contexto:** Citação de fontes e links para documentos originais.
+
+<div align="center">
 
 **Matriz de Transição (TO BE)**
 
@@ -1425,7 +1467,9 @@ graph TD
 | **O** | 0.50 | 0.40 | 0.10 |
 | **F** | 0.60 | 0.30 | 0.10 |
 
-&nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas reduz significativamente as chances de obstrução e acelera a recuperação quando problemas ocorrem:
+</div>
+
+&emsp; A aplicação das táticas reduz significativamente as chances de obstrução e acelera a recuperação quando problemas ocorrem:
 
 - 85% de probabilidade de uma tarefa eficiente se manter fluida.
 - Apenas 3% de chance de uma tarefa eficiente resultar em frustração.
@@ -1433,6 +1477,19 @@ graph TD
 
 **Resultado da Simulação (TO BE)**
 
+<div align="center">
+  <sub>Figura X - Sistema Novo</sub> <br>
+
+  <img 
+      src="./assets/section7/usability/chart/tobe.png" alt="Sistema Novo" 
+      style="max-width: 800px; width: 100%; height: auto;">
+
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+<!-- 
+Código que gerou o gráfico acima:
 ```python
 # Matriz de Transição TO BE
 P_tobe = np.array([
@@ -1470,36 +1527,69 @@ print("\nDistribuição Estacionária (TO BE):")
 print(f"Eficiente: {historico_tobe[-1][0]*100:.2f}%")
 print(f"Obstruído: {historico_tobe[-1][1]*100:.2f}%")
 print(f"Frustrado: {historico_tobe[-1][2]*100:.2f}%")
-```
+``` 
+-->
+
+> Distribuição Estacionária (TO BE): <br/>
+> Eficiente: 77.63% <br/>
+> Obstruído: 17.81% <br/>
+> Frustrado: 4.57% 
 
 **Diagrama de Estados (TO BE) - Mermaid**
 
+<div align="center">
+  <sub>Figura X - Sistema Atual</sub> <br>
+
+  <img
+      src="./assets/section7/usability/diagram/tobe.png" alt="Sistema Atual" 
+      style="max-width: 800px; width: 100%; height: auto;">
+
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+<!-- 
 ```mermaid
 graph TD
-    A["🟢 Eficiente"] -->|0.12| B["🟡 Obstruído"]
-    A -->|0.03| C["🔴 Frustrado"]
-    A -->|0.85| A
+    A["🟢 Eficiente"] --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.12| B["🟡 Obstruído"]
+    A --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.03| C["🔴 Frustrado"]
+    A --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.85| A
 
-    B -->|0.50| A
-    B -->|0.10| C
-    B -->|0.40| B
+    B --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.50| A
+    B --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.10| C
+    B --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.40| B
 
-    C -->|0.60| A
-    C -->|0.30| B
-    C -->|0.10| C
+    C --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.60| A
+    C --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.30| B
+    C --[CHAVES ADICIONADAS APENAS PARA NÃO QUEBRAR A SEÇÃO DE COMENTÁRIOS]>|0.10| C
 
     style A fill:#a5e8a5,stroke:#006400,stroke-width:2px
     style B fill:#fff3a1,stroke:#b5a000,stroke-width:2px
     style C fill:#f8a5a5,stroke:#a30000,stroke-width:2px
 
     linkStyle default stroke-width:2px,fill:none,stroke:#555
-```
+``` 
+-->
 
-&nbsp;&nbsp;&nbsp;&nbsp;O modelo TO BE evidencia uma forte retenção no estado "Eficiente" (85%) e um aumento expressivo das rotas de recuperação — especialmente de "Frustrado" para "Eficiente" (60%). Isso demonstra um sistema intuitivo e autorrecuperável, alinhado aos princípios de usabilidade e eficiência operacional.
+&emsp; O modelo TO BE evidencia uma forte retenção no estado "Eficiente" (85%) e um aumento expressivo das rotas de recuperação — especialmente de "Frustrado" para "Eficiente" (60%). Isso demonstra um sistema intuitivo e autorrecuperável, alinhado aos princípios de usabilidade e eficiência operacional.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Esse comportamento confirma que as melhorias propostas aumentam dramaticamente a satisfação do usuário e a produtividade das equipes do PMO.
+&emsp; Esse comportamento confirma que as melhorias propostas aumentam dramaticamente a satisfação do usuário e a produtividade das equipes do PMO.
 
 ### 7.2.3 Comparativo dos Resultados (AS IS x TO BE)
+
+<div align="center">
+  <sub>Figura X - Sistema Atual</sub> <br>
+
+  <img 
+      src="./assets/section7/usability/chart/comparison.png" alt="Sistema Atual" 
+      style="max-width: 800px; width: 100%; height: auto;">
+
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+<!-- 
+Código que gerou o gráfico acima:
 
 ```python
 # Gráfico Comparativo
@@ -1546,23 +1636,28 @@ for i, estado in enumerate(estados):
     sinal = "+" if variacao > 0 else ""
     print(f"{estado:<15} {valores_asis[i]:<15.2f} {valores_tobe[i]:<15.2f} {sinal}{variacao:<15.2f}")
 print("="*60)
-```
+``` 
+-->
 
-| Estado | AS IS (%) | TO BE (%) | Variação |
-|---------|------------|-----------|-----------|
-| **Eficiente** | 18.52 | 77.78 | +59.26 |
-| **Obstruído** | 33.33 | 19.44 | -13.89 |
-| **Frustrado** | 48.15 | 2.78 | -45.37 |
+<div align="center">
+
+| Estado     | AS IS (%) | TO BE (%) | Variação |
+|-------------|------------|------------|-----------|
+| Eficiente   | 20.18      | 77.63      | +57.44    |
+| Obstruído   | 41.28      | 17.81      | -23.48    |
+| Frustrado   | 38.53      | 4.57       | -33.97    |
+
+</div>
 
 **Análise:**
 
-&nbsp;&nbsp;&nbsp;&nbsp;O modelo TO BE mostra uma redução de 45 pontos percentuais na probabilidade de o usuário permanecer em estado de frustração e aumenta em quase 60 pontos percentuais a taxa de eficiência operacional.
+&emsp; O modelo TO BE mostra uma redução de 45 pontos percentuais na probabilidade de o usuário permanecer em estado de frustração e aumenta em quase 60 pontos percentuais a taxa de eficiência operacional.
 
-&nbsp;&nbsp;&nbsp;&nbsp;A redução no estado "Obstruído" (-13,89 p.p.) indica que o sistema não apenas resolve problemas mais rapidamente, mas previne ativamente que eles ocorram. O wizard de projetos (Tática 1) e o chatbot PLN (Tática 3) eliminam os principais pontos de fricção identificados no modelo AS IS.
+&emsp; A redução no estado "Obstruído" (-13,89 p.p.) indica que o sistema não apenas resolve problemas mais rapidamente, mas previne ativamente que eles ocorram. O wizard de projetos (Tática 1) e o chatbot PLN (Tática 3) eliminam os principais pontos de fricção identificados no modelo AS IS.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Esses resultados comprovam o impacto transformador das táticas aplicadas, refletindo ganhos diretos em produtividade, satisfação do usuário e qualidade das informações gerenciadas pelo PMO.
+&emsp; Esses resultados comprovam o impacto transformador das táticas aplicadas, refletindo ganhos diretos em produtividade, satisfação do usuário e qualidade das informações gerenciadas pelo PMO.
 
-&nbsp;&nbsp;&nbsp;&nbsp;A diferença entre os regimes estacionários dos dois modelos reflete mudanças estruturais profundas na experiência do usuário, não apenas melhorias pontuais de interface.
+&emsp; A diferença entre os regimes estacionários dos dois modelos reflete mudanças estruturais profundas na experiência do usuário, não apenas melhorias pontuais de interface.
 
 | Tática | Mudança Estrutural | Benefício Direto |
 |--------|--------------------|------------------|
@@ -1572,15 +1667,13 @@ print("="*60)
 | **Indexar e Recuperar Informação** | Busca semântica sobre toda a base de dados. | Capacidade inédita de responder queries complexas. |
 | **Fornecer Feedback e Contexto** | Citação de fontes e links diretos. | Aumento da confiança e transparência do sistema. |
 
-&nbsp;&nbsp;&nbsp;&nbsp;Essas mudanças transformam o sistema de uma coleção de ferramentas desconexas em uma plataforma integrada e inteligente, capaz de antecipar necessidades e guiar o usuário de forma proativa.
+&emsp; Essas mudanças transformam o sistema de uma coleção de ferramentas desconexas em uma plataforma integrada e inteligente, capaz de antecipar necessidades e guiar o usuário de forma proativa.
 
-&nbsp;&nbsp;&nbsp;&nbsp;A simulação baseada em Cadeias de Markov permitiu demonstrar, de forma analítica, o impacto das táticas de usabilidade e PLN propostas para o PMO do Metrô-SP.
+&emsp; A simulação baseada em Cadeias de Markov permitiu demonstrar, de forma analítica, o impacto das táticas de usabilidade e PLN propostas para o PMO do Metrô-SP.
 
-&nbsp;&nbsp;&nbsp;&nbsp;No modelo AS IS, a frustração é sistemática e persistente, refletindo a fragmentação do fluxo de trabalho e a inacessibilidade das informações. Já o modelo TO BE, ao adotar táticas centradas no usuário e inteligência artificial, apresenta um comportamento altamente eficiente e resiliente, com baixíssima taxa de frustração e alta capacidade de autocorreção.
+&emsp; No modelo AS IS, a frustração é sistemática e persistente, refletindo a fragmentação do fluxo de trabalho e a inacessibilidade das informações. Já o modelo TO BE, ao adotar táticas centradas no usuário e inteligência artificial, apresenta um comportamento altamente eficiente e resiliente, com baixíssima taxa de frustração e alta capacidade de autocorreção.
 
-&nbsp;&nbsp;&nbsp;&nbsp;Essas evidências reforçam que a evolução proposta não apenas melhora a experiência do usuário, mas também libera tempo valioso das equipes para atividades estratégicas, viabilizando um ambiente de trabalho produtivo, intuitivo e orientado a dados.
-
-&nbsp;&nbsp;&nbsp;&nbsp;Para consulta detalhada da implementação e reprodução dos resultados apresentados, o script completo de simulação encontra-se disponível no arquivo [**simulacao_usabilidade.ipynb**](../simulacao-markov/simulacao_usabilidade.ipynb).
+&emsp; Essas evidências reforçam que a evolução proposta não apenas melhora a experiência do usuário, mas também libera tempo valioso das equipes para atividades estratégicas, viabilizando um ambiente de trabalho produtivo, intuitivo e orientado a dados.
 
 # 8. Implementação dos Mecanismos Arquiteturais
 _(Descreva brevemente a implementação prática das táticas e componentes arquiteturais definidos.)_
