@@ -1398,7 +1398,158 @@ O mapa a seguir detalha os principais Requisitos Não Funcionais (RNFs) aprimora
 ---
 
 ## 6.2 Táticas Arquiteturais e Componentes Adotados
-_(Apresente as táticas e os componentes técnicos que garantem o atendimento dos RNFs.)_
+
+Esta seção detalha como os componentes técnicos da arquitetura do sistema novo (definidos na Seção 6.0) implementam as táticas arquiteturais (descritas na Seção 3.1) para atender e mitigar diretamente os cenários de Requisitos Não Funcionais (RNF) críticos que foram identificados na simulação do sistema atual (Seção 3.2).
+
+Cada RNF é analisado dissecando seus cenários de falha do "AS IS" e apresentando a solução de componentes "TO BE" correspondente.
+
+### 6.2.1 RNF de Rastreabilidade e Auditoria
+
+A arquitetura "TO BE" foi projetada para resolver a vulnerabilidade central do sistema "AS IS": a fragmentação e a ausência de logs. No sistema anterior, os registros de ações eram dispersos, incompletos (apenas a última modificação no SharePoint) ou inexistentes (MIRO), tornando auditorias e a reconstrução de eventos impossíveis.
+
+A nova arquitetura implementa uma trilha de auditoria centralizada, imutável e obrigatória, atendendo aos seguintes cenários:
+
+#### Cenário 3.2.1 - Alteração sem registro completo
+
+**Cenário de Risco (AS IS):** Um gerente atualiza o status de um projeto. A automação do Power Automate executa, mas o log não é centralizado, tornando impossível saber a origem (manual ou automática) e o contexto da alteração.
+
+**Táticas Arquiteturais Aplicadas:** Registrar eventos, Correlacionar ações, Centralizar logs.
+
+**Solução de Componentes (TO BE):**
+
+* Toda alteração de dados (seja do `<<Frontend do Sistema>>` ou `<<Aplicação Modo Estúdio>>`) é obrigatoriamente direcionada ao `<<API Gateway>>`.
+
+* O Gateway encaminha a requisição para o microsserviço relevante (ex: `<<Serviços Gerais>>`).
+
+* O `<<Serviços Gerais>>` executa a lógica de negócio (ex: "atualizar status do projeto") e persiste a mudança no `<<noSQL>>` (Banco de Estado).
+
+* Crucialmente, no mesmo fluxo, o `<<Serviços Gerais>>` gera um evento de auditoria padronizado (contendo quem, o quê, quando, contexto e ID de correlação) e o envia de forma assíncrona para o `<<noSQL>>` (Banco de Logs).
+
+* Este `<<noSQL>>` (Banco de Logs) é um repositório append-only (apenas adição), garantindo a imutabilidade do registro e resolvendo o cenário ao fornecer uma fonte única e confiável para auditoria.
+
+#### Cenário 3.2.1 - Consulta excessiva ou suspeita
+
+**Cenário de Risco (AS IS):** Um usuário (interno ou externo) acessa repetidamente contratos confidenciais. O sistema atual não registra o volume de consultas (apenas de edições) e não gera alertas.
+
+**Táticas Arquiteturais Aplicadas:** Registrar eventos, Detectar (Tática de Segurança).
+
+**Solução de Componentes (TO BE):**
+
+* O `<<API Gateway>>` é configurado para registrar não apenas operações de escrita, mas também operações de leitura (consulta) consideradas sensíveis.
+
+* Esses eventos de leitura são enviados ao `<<noSQL>>` (Banco de Logs) para análise forense posterior.
+
+* Para detecção em tempo real, as ações do usuário também são registradas no `<<Cache>>` (ex: Redis).
+
+* Um serviço de monitoramento (implícito na arquitetura) pode analisar este `<<Cache>>` para detectar padrões anômalos (ex: "Usuário X acessou 50 projetos em 10 segundos") e disparar alertas, mitigando o cenário de vazamento de dados.
+
+#### Cenário 3.2.1 - Falha de recuperação de contrato
+
+**Cenário de Risco (AS IS):** Um fluxo de automação falha e substitui um documento indevidamente. O versionamento do SharePoint é básico e a recuperação manual é incerta.
+
+**Táticas Arquiteturais Aplicadas:** Versionar dados, Auditar e recuperar.
+
+**Solução de Componentes (TO BE):**
+
+* A nova arquitetura separa os "dados" dos "arquivos". Os dados estruturados (KPIs, riscos) estão no `<<noSQL>>` (Banco de Estado), que possui estratégias de backup robustas (Point-in-Time Recovery).
+
+* Os arquivos gerados (como o TAP) são armazenados no `<<Bucket>>` (ex: S3, Azure Blob Storage). Este componente é configurado com versionamento de objetos habilitado por padrão.
+
+* Se um fluxo no `<<Serviço do Modo Estúdio>>` ou `<<Serviço de Geração de Relatórios>>` gerar um arquivo corrompido, o `<<Bucket>>` retém a versão anterior.
+
+* A recuperação é uma operação simples de "promover" a versão anterior do objeto no `<<Bucket>>` para ser a "atual", resolvendo o cenário com alta confiabilidade.
+
+---
+
+### 6.2.2 RNF de Segurança (Modelo Zero-Trust)
+
+A arquitetura "TO BE" abandona o modelo "AS IS" de "segurança por confiança" e adota um framework Zero-Trust, onde cada requisição é autenticada e autorizada. Isso resolve as vulnerabilidades críticas de exclusão irreversível (MIRO) e vazamento de dados (PDFs).
+
+#### Cenário 3.2.2 - Exclusão de dados (Maliciosa ou Acidental)
+
+**Cenário de Risco (AS IS):** O maior risco identificado: "Se alguém simplesmente ir no miro e apagar tudo, acabou o registro". A exclusão é irreversível e não há trilha de auditoria.
+
+**Táticas Arquiteturais Aplicadas:** Recuperar o estado (Recuperação), Autorizar Usuários (Resistir).
+
+**Solução de Componentes (TO BE):**
+
+* **Eliminação do Risco (MIRO):** A `<<Aplicação Modo Estúdio>>` substitui o MIRO. Os dados não são mais "desenhos" em um board, mas sim registros estruturados no `<<noSQL>>` (Banco de Estado).
+
+* **Soft Deletes:** O `<<Serviço de Autorização>>` é configurado para que a permissão de "exclusão permanente" seja extremamente restrita. As operações de "delete" nos `<<Serviços Gerais>>` são, por padrão, soft deletes (onde o item é apenas marcado como "excluído" no `<<noSQL (Banco de Estado)>>`, mas não removido fisicamente).
+
+* **Backups:** O `<<noSQL (Banco de Estado)>>` possui backups automatizados e contínuos.
+
+* Combinados, esses mecanismos tornam a exclusão acidental totalmente reversível (resolvendo o cenário) e a exclusão maliciosa rastreável e recuperável.
+
+#### Cenário 3.2.2 - Acesso Não Autorizado (Externo)
+
+**Cenário de Risco (AS IS):** Um atacante obtém credenciais de um funcionário. Como não há MFA, ele acessa o SharePoint e baixa documentos confidenciais.
+
+**Táticas Arquiteturais Aplicadas:** Resistir (Autenticar Usuários).
+
+**Solução de Componentes (TO BE):**
+
+* Nenhuma requisição chega aos serviços de dados sem antes ser validada.
+
+* O `<<API Gateway>>` intercepta o usuário e o direciona ao `<<Serviço de Autenticação>>`.
+
+* O `<<Serviço de Autenticação>>` é o componente que integra com o provedor de identidade (ex: Azure AD) e impõe o Multi-Factor Authentication (MFA).
+
+* Neste modelo, a senha roubada é inútil sem o segundo fator (celular, app), barrando o atacante e mitigando o cenário na primeira linha de defesa.
+
+#### Cenário 3.2.2 - Ataque ao Chatbot (PLN) / Vazamento de Dados (Interno)
+
+**Cenário de Risco (AS IS/TO BE):** Um usuário (interno ou externo) tenta usar o novo Chatbot para exfiltrar dados em massa (ex: "liste todos os projetos", "me dê todos os orçamentos") ou um funcionário autorizado baixa 50 TAPs.
+
+**Táticas Arquiteturais Aplicadas:** Resistir (Autorizar Usuários), Detectar (Detecção de ataque).
+
+**Solução de Componentes (TO BE):**
+
+* **Autorização (RBAC):** O Chatbot não é um usuário "admin". Quando o `<<Serviço de RAG e IA>>` recebe uma pergunta, ele também recebe o token de autenticação do usuário. Antes de consultar o `<<Banco Vetorial>>` ou o `<<noSQL>>`, ele deve consultar o `<<Serviço de Autorização>>`.
+
+* O `<<Serviço de Autorização>>` (implementando Role-Based Access Control - RBAC) informa ao RAG quais projetos o usuário pode ver. O RAG, então, filtra sua busca para incluir apenas aqueles projetos. Isso impede que o chatbot vaze dados que o usuário já não pudesse ver.
+
+* **Detecção (Rate Limiting):** O `<<API Gateway>>` implementa rate limiting (limite de requisições). O Cenário 3 (Vazamento Interno) de baixar 50 TAPs em um minuto seria bloqueado automaticamente pelo Gateway, que identificaria o pico de requisições do mesmo usuário.
+
+---
+
+### 6.2.3 RNF de Usabilidade e PLN (Automação Cognitiva)
+
+A arquitetura "TO BE" resolve a principal dor operacional do PMO: o trabalho manual, repetitivo e de baixo valor (o "copia e cola" entre MIRO, PDF, SharePoint e Excel). A solução ataca tanto a entrada de dados (formalização) quanto a saída (consulta).
+
+#### Cenário 3.2.3 - Formalização de Novo Projeto (Entrada de Dados)
+
+**Cenário de Risco (AS IS):** Um analista gasta horas em trabalho manual: tira "prints" do MIRO, salva em PDF, faz upload no SharePoint e, em seguida, re-digita os KPIs em um Excel. O processo é lento, frustrante e gera erros de transcrição.
+
+**Táticas Arquiteturais Aplicadas:** Simplificar e Guiar a Interação (Wizard), Automatizar Geração de Documentos (IA).
+
+**Solução de Componentes (TO BE):**
+
+* **Entrada Estruturada:** O usuário abre a `<<Aplicação Modo Estúdio>>`. Este componente age como um "wizard" (tática de simplificação), guiando o usuário a preencher campos estruturados (Nome do Projeto, KPIs, Riscos) em vez de desenhar livremente. O `<<Copiloto de IA>>` pode, inclusive, sugerir KPIs com base em projetos similares.
+
+* **Geração Automática:** Ao salvar, o `<<Serviço do Modo Estúdio>>` recebe esses dados estruturados. Ele os salva no `<<noSQL>>` (Banco de Estado) (garantindo que os dados nasçam "vivos" e consultáveis).
+
+* Imediatamente após, o mesmo serviço usa esses dados para preencher um template de TAP e gera o documento formal (PDF) automaticamente, salvando-o no `<<Bucket>>`.
+
+* Isso resolve o cenário por completo: o tempo de formalização cai de horas para minutos, o erro de transcrição é zero e o TAP (o "arquivo") torna-se um artefato secundário, um resultado do dado, e não a fonte dele.
+
+#### Cenário 3.2.3 - Consulta de Informação Simples e Complexa (Saída de Dados)
+
+**Cenário de Risco (AS IS):** Um diretor precisa saber "Quem são os engenheiros da Linha 2-Verde?" (Simples) ou "Quais projetos de expansão têm risco orçamentário 'Alto' E status 'Em Atraso'?" (Complexo). No sistema atual, ambos são impossíveis de responder sem "caçar" e abrir dezenas de arquivos PDF ou Excel manualmente.
+
+**Táticas Arquiteturais Aplicadas:** Prover Interface de Linguagem Natural, Indexar e Recuperar Informação (Busca Semântica).
+
+**Solução de Componentes (TO BE):**
+
+* O usuário digita a pergunta (simples ou complexa) no chatbot do `<<Frontend do Sistema>>`.
+
+* A pergunta é enviada ao `<<Serviço de RAG e IA>>`.
+
+* **Para a Pergunta Simples** ("Quem são os engenheiros?"): O Serviço de RAG consulta o `<<Banco Vetorial>>`. O `<<Banco Vetorial>>` (que foi alimentado pelos TAPs no `<<Bucket>>`) encontra semanticamente o trecho "Engenheiros: Fulano e Ciclano" dentro do TAP da Linha 2-Verde e o retorna.
+
+* **Para a Pergunta Complexa** ("Projetos de expansão com risco alto E atrasados?"): O Serviço de RAG identifica que esta é uma consulta de dados estruturados. Ele consulta o `<<noSQL>>` (Banco de Estado) com filtros (Ex: category='expansao' AND risk='high' AND status='atrasado').
+
+* O RAG combina as respostas (se necessário) e entrega um texto coeso ao usuário, resolvendo instantaneamente consultas que antes levariam horas ou seriam impossíveis.
 
 ---
 
