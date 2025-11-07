@@ -1268,12 +1268,132 @@ A próxima etapa do projeto deve, portanto, focar na **recomposição arquitetur
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
-_(Descreva como a nova arquitetura elimina as vulnerabilidades e implementa melhorias técnicas e de negócio.)_
+Esta seção detalha a arquitetura técnica do sistema TO BE, apresentando os componentes, suas responsabilidades e como atendem aos Requisitos Não Funcionais (RNFs) críticos: **Segurança**, **Rastreabilidade** e **Usabilidade/PLN**. Abaixo, está apresentado o diagrama de componentes da arquitetura do sistema novo:
+
+<div align="center">
+<sub>Figura X - Diagrama de Componentes do Sistema Novo </sub><br>
+<img src="img/diagrama_componentes.jpeg" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+## Componentes da Arquitetura
+
+A arquitetura proposta adota o padrão de **Microserviços**, desacoplando responsabilidades e permitindo escalabilidade, manutenibilidade e tolerância a falhas. A tabela a seguir mapeia cada componente, sua responsabilidade principal e o(s) RNF(s) que ele atende:
+
+| Componente | **Responsabilidade Chave** | **RNF Suportado** |
+| :--- | :--- | :--- |
+| `<<Frontend do Sistema>>` | Aplicação web principal (SPA). Interface para visualização de projetos, dashboards, consultas e navegação geral. | Usabilidade |
+| `<<Aplicação Modo Estúdio>>` | Aplicação web separada para edição colaborativa de projetos. Substitui o MIRO com captura de dados estruturados em campos guiados. | Usabilidade |
+| `<<API Gateway>>` | Ponto único de entrada. Roteia requisições, valida tokens, aplica rate limiting e registra logs de acesso. | Segurança, Rastreabilidade |
+| `<<Serviço de Autenticação>>` | Gerencia login, emite tokens JWT, integra com Azure AD, aplica MFA e controla sessões. | Segurança |
+| `<<Serviço de Autorização>>` | Implementa RBAC (Role-Based Access Control). Valida permissões de acesso a recursos baseado em papéis de usuário. | Segurança |
+| `<<Serviços Gerais>>` | Microsserviços de negócio para operações CRUD (Criação, Leitura, Atualização, Deleção) de projetos, portfólios e contratos. | Rastreabilidade |
+| `<<Serviço do Modo Estúdio>>` | Backend dedicado ao Modo Estúdio. Processa dados de edição, gera o TAP automaticamente via IA e persiste informações estruturadas. | Usabilidade/PLN |
+| `<<Copiloto de IA>>` | Assistente inteligente integrado ao Modo Estúdio. Oferece sugestões em tempo real baseadas em projetos similares e valida dados. | Usabilidade/PLN |
+| `<<Serviço de Geração e Envio de Relatórios>>` | Gera relatórios consolidados de portfólio e projetos específicos (exceto TAP). Envia por e-mail ou disponibiliza para download. | Usabilidade |
+| `<<Serviço de RAG e IA>>` | Implementa Retrieval-Augmented Generation. Processa perguntas em linguagem natural, busca contexto relevante e gera respostas. | Usabilidade/PLN |
+| `<<Cache>>` | Armazena logs de ações do usuário para análise de comportamento suspeito em tempo real.  | Segurança, Rastreabilidade |
+| `<<noSQL>>` | **Banco de Estado.** Fonte da verdade principal. Armazena dados estruturados de projetos, portfólios, contratos, usuários e configurações. | Rastreabilidade |
+| `<<noSQL>>` | **Banco de Logs.** Armazena histórico imutável de eventos e ações do sistema. Garante auditoria completa e não-repúdio. | Rastreabilidade, Segurança |
+| `<<Bucket>>` | Armazena documentos (PDFs, TAPs gerados, anexos). Criptografia em repouso e em trânsito. Backup automatizado. | Segurança, Rastreabilidade |
+| `<<Banco Vetorial>>` | Armazena embeddings de documentos e dados para busca semântica. Alimenta o Serviço de RAG. | Usabilidade/PLN |
+| `<<Serviço de Extração de dados via CRON JOB>>` | Função agendada para iniciar o ciclo de processamento de dados para o BI. | Rastreabilidade |
+| `<<ETL dos dados gerais>>` | Processo de Extração, Transformação e Carga para preparar dados para análise gerencial. | Rastreabilidade |
+| `<<Data Warehouse>>` | Consolida dados históricos e agregados para análises complexas e dashboards de BI. | Usabilidade |
+| `<<Serviço de BI>>` | Ferramenta de visualização de dados (Power BI). Consome dados do Data Warehouse para gerar dashboards executivos e relatórios visuais. | Usabilidade |
+
+## Fluxos de Interação entre Componentes
+
+Os fluxos a seguir descrevem as principais interações entre componentes, organizados por categoria funcional.
+
+### Fluxos de Apresentação e Autenticação
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço de Autenticação>>`:** Usuário faz login. O serviço valida credenciais (Azure AD + MFA) e retorna token JWT.
+
+* **`<<Aplicação Modo Estúdio>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço de Autenticação>>`:** Usuário acessa o Modo Estúdio. Autenticação separada garante controle de acesso específico.
+
+* **`<<API Gateway>>` $\rightarrow$ `<<Serviço de Autorização>>`:** Toda requisição autenticada passa por validação de permissões (RBAC) antes de ser roteada.
+
+### Fluxos de Serviços de Negócio
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviços Gerais>>` $\rightarrow$ `<<noSQL>>`:** Operações CRUD (criar, ler, atualizar, deletar) de projetos, portfólios e contratos.
+
+* **`<<Serviços Gerais>>` $\rightarrow$ `<<noSQL>>` (Banco de Logs):** Toda operação de escrita gera evento registrado no banco de logs para auditoria.
+
+* **`<<Serviços Gerais>>` $\rightarrow$ `<<Cache>>`:** Registro de ações do usuário para rastreamento e identificação de comportamento suspeito.
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço de Geração e Envio de Relatórios>>` $\rightarrow$ `<<Bucket>>`:** Usuário solicita relatório consolidado de portfólio. Serviço gera PDF e armazena no Bucket.
+
+### Fluxos de Edição Colaborativa (Modo Estúdio)
+
+* **`<<Aplicação Modo Estúdio>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço do Modo Estúdio>>` $\rightarrow$ `<<noSQL>>`:** Usuário edita dados de projeto em campos estruturados. Dados são persistidos em tempo real.
+
+* **`<<Aplicação Modo Estúdio>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Copiloto de IA>>`:** Durante a edição, o Copiloto oferece sugestões inteligentes baseadas em histórico de projetos similares.
+
+* **`<<Aplicação Modo Estúdio>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço do Modo Estúdio>>`:** Usuário finaliza edição e solicita geração do TAP. O **Serviço do Modo Estúdio** processa os dados estruturados, utiliza templates e IA para gerar o documento TAP automaticamente.
+
+* **`<<Serviço do Modo Estúdio>>` $\rightarrow$ `<<Bucket>>`:** TAP gerado é armazenado no Bucket como PDF.
+
+* **`<<Serviço do Modo Estúdio>>` $\rightarrow$ `<<noSQL>>` (Banco de Logs):** Ação de geração de TAP é registrada para auditoria.
+
+### Fluxos de RAG e Processamento de Linguagem Natural
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço de RAG e IA>>`:** Usuário faz pergunta em linguagem natural via chatbot.
+
+* **`<<Serviço de RAG e IA>>` $\rightarrow$ `<<Banco Vetorial>>`:** Busca semântica por contexto relevante em documentos indexados.
+
+* **`<<Serviço de RAG e IA>>` $\rightarrow$ `<<noSQL>>`:** Consulta dados estruturados (projetos, KPIs, riscos) para complementar contexto.
+
+* **`<<Serviço de RAG e IA>>` $\rightarrow$ `<<Frontend do Sistema>>`:** Retorna resposta com citações de fontes (links para documentos no Bucket).
+
+* **`<<Serviço de RAG e IA>>` $\rightarrow$ `<<Cache>>`:** Registra a consulta para análise de comportamento e detecção de anomalias.
+
+* **`<<Bucket>>` $\rightarrow$ `<<Banco Vetorial>>`:** **Migração de Conteúdo (ETL de Documentos).** Um processo de backend extrai o texto dos documentos no Bucket, cria os embeddings vetoriais e carrega esses vetores no Banco Vetorial. Esta é a fonte de conhecimento da IA.
+
+### Fluxos de Analytics e BI
+
+* **`<<Serviço de Extração de dados via CRON JOB>>` $\rightarrow$ `<<ETL dos dados gerais>>`:** Gatilho para início do processo ETL (ex: execução diária).
+
+* **`<<ETL dos dados gerais>>` $\rightarrow$ `<<noSQL>>`:** Extração (Read) dos dados de produção para cópia e transformação.
+
+* **`<<ETL dos dados gerais>>` $\rightarrow$ `<<Data Warehouse>>`:** Carga (Write) de dados transformados prontos para análise.
+
+* **`<<Serviço de BI>>` $\rightarrow$ `<<Data Warehouse>>`:** Consultas analíticas para gerar dashboards e relatórios gerenciais.
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<Serviço de BI>>`:** Usuário acessa dashboards embarcados na interface principal.
+
+
+
+
+
+A nova arquitetura elimina as vulnerabilidades do sistema AS IS (Arquitetura Fragmentada e Processos Manuais) por meio da implementação direta dos RNFs, resultando em ganhos imediatos de eficiência e segurança.
+
+* Perda de Dados Estruturados (MIRO/PDF): Eliminada pela centralização da Fonte da Verdade no `<<noSQL>>` e `<<Data Warehouse>>`. Os dados são capturados estruturados pela `<<Aplicação Modo Estúdio>>`, garantindo que sejam consultáveis e utilizáveis para Machine Learning e BI.
+
+* Processos Manuais Intensivos (Criação de TAP/Relatórios): Resolvida pela automação. O `<<Copiloto de IA>>` e o `<<Serviço do Modo Estúdio>>` na geração do TAP reduzem tarefas manuais em até 80%, liberando centenas de horas do PMO.
+
+* Ausência de Rastreabilidade (Logs Dispersos): Corrigida pela implementação completa do RNF Rastreabilidade. O `<<noSQL>>` (Banco de Logs) e o `<<Cache>>` (para rastreio de comportamento) garantem que 100% das ações tenham uma trilha de auditoria completa e centralizada, essencial para o compliance LGPD.
+
+* Segurança Frágil (Acesso Manual): Solucionada pelo Zero-Trust. O `<<Serviço de Autenticação>>` (SSO/MFA) e o `<<API Gateway>>` (RBAC) impõem controle de acesso automatizado e granular, substituindo a falha do controle manual e aumentando a detecção de ameaças.
+
+* Informação "Presa" em Arquivos (PDFs/Word): Superada pela Usabilidade/PLN. O `<<Serviço de RAG e IA>>`, consultando o `<<Banco Vetorial>>`, permite consultas complexas em segundos, transformando documentos estáticos em conhecimento acessível via linguagem natural.
+
+* Sem SLAs Definidos (Tolerância a Falhas): Mitigada pela arquitetura de Microserviços Desacoplados. A falha de um serviço não derruba a plataforma, e a separação dos bancos de produção (`noSQL`) do banco de análise (`Data Warehouse`) garante a performance e a base para o monitoramento formal de disponibilidade.
 
 ---
 
 ## 6.1 Revisão do Mapa de RNFs do Sistema Novo
-_(Consolide os RNFs aprimorados, detalhando entradas, saídas e controles planejados.)_
+
+A arquitetura do sistema novo (TO BE) foi projetada para suplantar as vulnerabilidades críticas do sistema atual (AS IS), que é baseado em processos manuais, dados fragmentados (MIRO, PDF, SharePoint) e logs dispersos.
+
+O mapa a seguir detalha os principais Requisitos Não Funcionais (RNFs) aprimorados pela nova solução, alinhados às táticas definidas na Seção 3.1 e controlados pelos componentes da arquitetura C4.
+
+| RNF Aprimorado | Entradas (O que aciona o RNF?) | Saídas (O que o sistema entrega?) | Controle Planejado (Componentes C4 / Táticas) |
+|----------------|-------------------------------|-----------------------------------|-----------------------------------------------|
+| **1. Rastreabilidade (Confiabilidade)** | Qualquer ação de criação, edição, consulta ou exclusão de dados de projetos e contratos. | Um registro de log imutável, centralizado e padronizado, detalhando "quem, o quê, quando" para cada transação, garantindo o não repúdio. | **Controle:** O API Principal (Server) (conforme diagrama C4-Nível 2) atua como o gateway de todas as mutações de dados. Ele é o componente responsável por disparar eventos de auditoria para o contêiner Banco de Dados de Logs (Histórico). Isso implementa a tática de "Centralizar logs" em uma "Base unificada de auditoria". |
+| **2. Segurança (Proteção)** | Tentativa de acesso não autorizado a dados ou funcionalidades.<br>Tentativa de consulta fraudulenta ou exfiltração de dados em massa (ex: Cenário 3 e 4). | Acesso não autorizado bloqueado por MFA ou RBAC.<br>Alertas em tempo real para o time de TI sobre comportamentos anômalos (ex: "Detecção de ataque"). | **Controle:** A arquitetura implementa as táticas "Resistir, Detectar e Recuperar".<br>• **Resistir:** O API Principal (Server) (via seu componente interno de Autenticação) força MFA e aplica RBAC.<br>• **Detectar:** O Banco de Dados de Logs monitora padrões de acesso para "Detecção de ataque".<br>• **Recuperar:** Backups automatizados do Banco de Dados Principal e Bucket de Artefatos permitem a "Recuperação de estado". |
+| **3. Usabilidade e Eficiência (via PLN)** | **Inserção:** Usuário do PMO formalizando um projeto, substituindo o fluxo manual MIRO $\rightarrow$ PDF $\rightarrow$ SharePoint.<br>**Consulta:** Gestor fazendo uma pergunta em linguagem natural (ex: "Quem são os engenheiros da Linha 2-Verde?"). | **Inserção:** Um projeto criado de forma estruturada (não um PDF "morto"), sem necessidade de transcrição manual.<br>**Consulta:** Uma resposta direta em linguagem natural, com citação de fontes. | **Controle:** A arquitetura C4 Nível 2 controla ambos os fluxos:<br>• **Inserção:** O Front Modo Estúdio e o Copiloto de Projetos (IA) implementam as táticas "Simplificar e Guiar a Interação" e "Automatizar Geração de Documentos".<br>• **Consulta:** O Front Principal e o Chatbot (Motor IA) implementam a "Interface de Linguagem Natural".<br>• **Backend (IA):** O Pipeline de BI (ETL/Cron) e o Banco de Dados Vetorial implementam a tática "Indexar e Recuperar Informação". |
+| **4. Desempenho e Resiliência (Tolerância a Falhas)** | Uma ação "pesada" e de longa duração (ex: "Geração de relatórios automatizados") que não pode travar a interface.<br>Pico de uso do sistema (ex: fechamento de mês, "picos no dia 10"). | A interface do usuário (Front Principal / Front Estúdio) permanece responsiva (meta "Rápido"). O usuário recebe uma notificação (ex: "Seu relatório está sendo processado"). O sistema absorve picos de demanda sem falhar (meta "Alta disponibilidade (24x7)"). | **Controle:** A arquitetura C4 Nível 2 mitiga a vulnerabilidade de "lentidão em relatórios". A API Principal (Server) não executa o trabalho; ela o publica na Fila de Mensagens (Jobs). O Microsserviço de Geração (TAP) consome da fila de forma assíncrona. Isso implementa a tática de "processamento assíncrono", garantindo alta disponibilidade e tolerância a falhas. |
 
 ---
 
@@ -1282,15 +1402,67 @@ _(Apresente as táticas e os componentes técnicos que garantem o atendimento do
 
 ---
 
-## 6.3 Justificativas Arquiteturais e Racional das Decisões
-_(Relacione decisões arquiteturais às vulnerabilidades anteriores e às metas de negócio.)_
+## 6.3 – Justificativas Arquiteturais e Racional das Decisões
+
+O racional das decisões arquiteturais baseia-se na eliminação das causas-raiz sistêmicas identificadas no diagnóstico ATAM **[Seção 5 - Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)](#5-avaliação-dos-mecanismos-utilizados-no-sistema-atual-diagnóstico-atam)**, as quais geravam vulnerabilidades em Rastreabilidade, Segurança e Usabilidade/PLN. A escolha pelo padrão de Microserviços, API-First e Zero-Trust é a resposta estrutural à fragmentação e à segurança reativa do sistema AS IS.
+
+### Racional da Arquitetura API-First e Microserviços
+
+| Causa Raiz do AS IS | Decisão Arquitetural (TO BE) | Racional e Impacto |
+| :--- | :--- | :--- |
+| **Fragmentação de Ferramentas** (SharePoint, MIRO, Power Automate) | Padrão **API Gateway** | Estabelece um ponto único de integração, roteamento e governança. Elimina o acesso direto aos serviços, impondo validação centralizada e desfragmentando a lógica de acesso. |
+| **Automação Parcial e Isolada** | Padrão **Microserviços Desacoplados** | Desacopla as responsabilidades (ex: `<<Serviços Gerais>>`, `<<Serviço do Modo Estúdio>>`). Uma falha em um domínio não afeta a disponibilidade do core do sistema, aumentando a **Tolerância a Falhas**. |
+| **Sem SLAs Definidos** | **Serviços Distribuídos** e **`<<Cache>>`** | Permite escalabilidade horizontal dos componentes sob demanda e o uso de `<<Cache>>` para mitigar o overhead de segurança e garantir o desempenho, tornando os SLAs mensuráveis e alcançáveis. |
+
+### Racional para o RNF Segurança (Zero-Trust e Rastreabilidade)
+
+A estratégia de segurança muda de "confiança" (AS IS) para "verificação contínua" (TO BE).
+
+| Vulnerabilidade Crítica do AS IS | Componentes Chave do TO BE | Racional e Impacto |
+| :--- | :--- | :--- |
+| **Autenticação e Autorização Manuais** (Sem MFA/RBAC) | **`<<Serviço de Autenticação>>`** e **`<<Serviço de Autorização>>`** | Implementa o princípio **Zero-Trust**. O `<<Serviço de Autorização>>` garante que todo acesso seja validado por políticas RBAC dinâmicas, e o `<<Serviço de Autenticação>>` força MFA, eliminando a vulnerabilidade de credenciais comprometidas. |
+| **Ausência de Governança de Logs** | **`<<noSQL>>` (Banco de Logs)** e **`<<Cache>>`** | Centraliza todos os logs de auditoria de forma **imutável** (Banco de Logs) e em **tempo real** (Cache). Isso resolve o problema de logs dispersos e cria a base técnica para o **Não-Repúdio** e a **detecção proativa de anomalias**. |
+| **Arquivos Estáticos Não Rastreáveis** (PDFs) | **`<<Bucket>>`** e **`<<noSQL>>` (Banco de Logs)** | Todos os documentos são armazenados com criptografia e versionamento no `<<Bucket>>`. O acesso, download ou geração é sempre registrado no Banco de Logs, garantindo **rastreabilidade pós-download** para fins forenses. |
+
+###  Racional para o RNF Usabilidade e PLN
+
+A nova arquitetura reduz o esforço manual e introduz assistência inteligente em pontos críticos do fluxo de trabalho.
+
+| Vulnerabilidade Crítica do AS IS | Componentes Chave do TO BE | Racional e Impacto |
+| :--- | :--- | :--- |
+| **Processo Fragmentado e Transcrição Manual** | **`<<Aplicação Modo Estúdio>>`** e **`<<Serviço do Modo Estúdio>>`** | Substitui a transcrição MIRO $\rightarrow$ PDF $\rightarrow$ SharePoint. O `<<Serviço do Modo Estúdio>>` captura dados estruturados e, via **PLN/IA**, gera o TAP automaticamente, reduzindo o tempo de formalização em 80% e eliminando erros de inconsistência. |
+| **Informação Não Estruturada** (Trancada em PDFs) | **`<<noSQL>>` (Banco de Estado)** e **`<<Banco Vetorial>>`** | O Banco de Estado garante que dados estratégicos (KPIs, riscos) sejam **consultáveis**. O `<<Banco Vetorial>>`, alimentado pelo `<<Bucket>>` (ETL de Documentos), permite que o **`<<Serviço de RAG e IA>>`** realize a **Busca Semântica**, respondendo perguntas complexas em segundos. |
+| **Ausência de Suporte Cognitivo** | **`<<Copiloto de IA>>`** | Integra a inteligência na interface de edição, oferecendo sugestões em tempo real. Isso transforma a experiência do usuário de um processo manual e passivo em um fluxo **guiado e produtivo**. |
 
 ---
 
-## 6.4 Consolidação Técnica da Solução
-_(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
+## 6.4 – Consolidação Técnica da Solução
+
+Esta seção sintetiza as decisões técnicas adotadas e seus impactos diretos na qualidade e resiliência do sistema, validando o cumprimento dos Requisitos Não Funcionais (RNFs). A solução transforma um ambiente fragmentado e reativo (AS IS) em uma plataforma integrada e proativa (TO BE), baseada em Microserviços e Zero-Trust.
+
+### Matriz de Consolidação Técnica e Impacto
+
+A tabela a seguir consolida as principais decisões arquiteturais e seus resultados sobre a qualidade do sistema:
+
+| Requisito de Qualidade (RNF) | Solução Arquitetural | Impacto e Ganho Estratégico |
+| :--- | :--- | :--- |
+| **Segurança** | Modelo **Zero-Trust** (`<<Serviço de Autenticação>>` e `<<Autorização>>`) e **Detecção Comportamental** (`<<Cache>>`). | Elimina vulnerabilidades por falha humana (MFA obrigatório, RBAC granular). A segurança passa de reativa para **proativa**, detectando padrões de acesso anômalos em tempo real. |
+| **Rastreabilidade** | Centralização e Imutabilidade de Logs (`<<noSQL>>` Banco de Logs) e API-First. | **Garantia de Não-Repúdio**: Trilha de auditoria 100% completa e imutável. Resolve a fragmentação de logs, sendo fundamental para **conformidade com a LGPD** e rastreamento forense. |
+| **Usabilidade/PLN** | Automação Cognitiva (**Copiloto**), **RAG** e Estruturação de Dados (`<<noSQL>>` Banco de Estado). | **Aumento de Produtividade em 80%**: Redução drástica do esforço manual (Geração automática de TAP). Acesso imediato ao conhecimento (Busca Semântica via `<<Banco Vetorial>>`), transformando dados estáticos em informação estratégica. |
+| **Resiliência / Manutenibilidade** | Padrão **Microserviços Desacoplados** e **API Gateway**. | **Alta Tolerância a Falhas**: A falha em um serviço isolado não paralisa a plataforma. Permite a implantação de novos recursos de forma independente (*deployments* desacoplados), aumentando a velocidade de entrega. |
+
+### Síntese do Impacto Estrutural
+
+A nova arquitetura de Microserviços, suportada por uma camada de dados dedicada (Banco de Estado, Banco de Logs, Banco Vetorial), resolve as deficiências sistêmicas identificadas no diagnóstico ATAM:
+
+1.  **Fragmentação Superada:** O **`<<API Gateway>>`** e a orquestração dos serviços substituem a integração manual (MIRO, SharePoint, Power Automate) por um fluxo de dados único e governado.
+2.  **Dados Estruturados e Acessíveis:** O **`<<noSQL>>` (Banco de Estado)** passa a ser a única Fonte da Verdade, garantindo que os dados de projeto sejam **consultáveis e confiáveis**, suportando tanto o processamento transacional (CRUD) quanto as análises de BI e IA.
+3.  **Sistema Orientado à Segurança:** Com o **Zero-Trust** e a centralização de logs (`<<noSQL>>` Banco de Logs), o sistema deixa de depender da "confiança" do usuário e passa a impor **controle por verificação contínua** em todas as interações.
+
+A solução técnica proposta vai além da substituição de tecnologia: reestrutura a arquitetura do sistema do Metrô-SP para atender padrões modernos de segurança, observabilidade e automação inteligente.
 
 ---
+
 
 # 7. Simulação do Sistema Novo
 
@@ -1439,6 +1611,119 @@ _(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
 
 &nbsp;&nbsp;&nbsp;&nbsp;Para consulta detalhada da implementação e reprodução dos resultados apresentados, o script completo de simulação encontra-se disponível no arquivo [**simulacao_seguranca.ipynb**](../notebooks/sprint2/simulacao_seguranca.ipynb).
 
+
+## 7.2 Requisito Não Funcional: Rastreabilidade
+
+&nbsp;&nbsp;&nbsp;&nbsp;A rastreabilidade é um requisito não funcional essencial para garantir o registro completo das ações realizadas dentro do ecossistema do PMO do Metrô-SP, permitindo auditoria e reconstrução de eventos de forma confiável. No modelo atual (AS IS), o controle de logs é feito de forma fragmentada e manual, utilizando SharePoint, Power Automate e Power BI sem integração centralizada, o que dificulta a verificação de autoria e a comprovação de responsabilidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentada a simulação do comportamento do sistema sob a ótica da rastreabilidade, comparando o modelo **AS IS**, caracterizado por logs difusos e baixa integridade de histórico, com o modelo **TO BE**, que adota táticas arquiteturais voltadas à **registro estruturado de eventos** e **centralização de logs**, conforme descrito na [seção 3.1](#31-estrutura-estática-do-modelo).
+
+&nbsp;&nbsp;&nbsp;&nbsp;As Cadeias de Markov utilizadas simulam a probabilidade de transição entre estados do sistema — desde a inserção de um contrato até a auditoria final —, demonstrando a evolução da rastreabilidade em função das melhorias propostas.
+
+---
+
+### 7.2.1 Modelo de Simulação do Sistema Atual (AS IS)
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo **AS IS** representa o cenário atual de operação, onde o PMO utiliza múltiplas ferramentas desconectadas (SharePoint, Power Automate, Power BI e MIRO) e mantém logs de forma dispersa e incompleta. A rastreabilidade é limitada e fortemente dependente de verificações manuais.  
+
+&nbsp;&nbsp;&nbsp;&nbsp;Foram definidos os seguintes **estados** para o sistema atual:
+
+| Estado | Descrição |
+|--------|------------|
+| **Solicitação de Acesso (SA)** | Inserção ou edição de contratos pelos usuários no SharePoint. |
+| **Fluxo de Aprovação (PA)** | Encaminhamento de aprovações via Power Automate. |
+| **Log Parcial / Difuso (LP)** | Registros incompletos armazenados em planilhas ou e-mails. |
+| **Sem Log (SF)** | Ação não registrada ou perda de rastreabilidade. |
+| **Relatórios Power BI (PB)** | Consolidação de dados para visualização, sem origem rastreável. |
+| **Auditoria OK (AO)** | Auditoria concluída com sucesso (evento raro). |
+| **Auditoria Falha (AF)** | Auditoria sem trilha suficiente para validação. |
+
+**Matriz de Transição (AS IS)**
+
+| De \ Para | SA | PA | LP | SF | PB | AO | AF |
+|-------------|----|----|----|----|----|----|----|
+| **SA** | 0.00 | 0.80 | 0.15 | 0.05 | 0.00 | 0.00 | 0.00 |
+| **PA** | 0.00 | 0.05 | 0.60 | 0.10 | 0.25 | 0.00 | 0.00 |
+| **LP** | 0.00 | 0.00 | 0.60 | 0.15 | 0.15 | 0.05 | 0.05 |
+| **SF** | 0.00 | 0.00 | 0.20 | 0.10 | 0.00 | 0.00 | 0.70 |
+| **PB** | 0.00 | 0.00 | 0.20 | 0.00 | 0.60 | 0.15 | 0.05 |
+| **AO** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| **AF** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 |
+
+**Figura X - Convergência para o Regime Estacionário – Sistema Atual (AS IS)**  
+<img src="img/simulacao/evolucao_tobe_rastreabilidade.png" width="65%">  
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+**Figura X - Modelo de Transição de Estados – Sistema AS IS**  
+<img src="img/simulacao/grafo_asis_rastreabilidade.jpeg" width="65%">  
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo AS IS demonstra um ecossistema reativo, onde a falta de integração entre ferramentas e o armazenamento manual de logs reduzem drasticamente a rastreabilidade e a confiabilidade dos registros. O processo de auditoria depende de reconstruções manuais, sujeitas a erros e perda de informações críticas.
+
+---
+
+### 7.2.2 Modelo de Simulação do Sistema Novo (TO BE)
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo **TO BE** incorpora as táticas arquiteturais de rastreabilidade:  
+
+- **Registrar eventos:** criação de logs estruturados contendo autor, timestamp e contexto.  
+- **Centralizar logs:** consolidação dos registros em uma base unificada, garantindo padronização e sincronização entre módulos.  
+
+| Estado | Descrição |
+|--------|------------|
+| **Solicitação de Acesso (SA)** | Criação ou edição de contratos no SharePoint. |
+| **Fluxo de Aprovação (PA)** | Encaminhamento de aprovações no Power Automate. |
+| **Registro Completo (RC)** | Log estruturado contendo autor, timestamp e contexto. |
+| **Central de Logs Unificada (CL)** | Base integrada que armazena e sincroniza eventos de múltiplas ferramentas. |
+| **Relatórios Power BI (PB)** | Visualizações vinculadas às fontes originais de dados. |
+| **Auditoria OK (AO)** | Auditoria concluída com trilha completa e validada. |
+| **Auditoria Falha (AF)** | Auditoria sem trilha suficiente (residual). |
+
+**Matriz de Transição (TO BE)**
+
+| De \ Para | SA | PA | RC | CL | PB | AO | AF |
+|-------------|----|----|----|----|----|----|----|
+| **SA** | 0.00 | 0.75 | 0.20 | 0.00 | 0.00 | 0.00 | 0.05 |
+| **PA** | 0.00 | 0.05 | 0.55 | 0.20 | 0.15 | 0.00 | 0.05 |
+| **RC** | 0.00 | 0.00 | 0.10 | 0.55 | 0.25 | 0.10 | 0.00 |
+| **CL** | 0.00 | 0.00 | 0.00 | 0.25 | 0.50 | 0.20 | 0.05 |
+| **PB** | 0.00 | 0.00 | 0.00 | 0.25 | 0.35 | 0.35 | 0.05 |
+| **AO** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| **AF** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 |
+
+**Figura X - Convergência para o Regime Estacionário – Sistema Novo (TO BE)**  
+<img src="img/simulacao/evolucao_asis_rastreabilidade.png" width="65%">  
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+**Figura X - Modelo de Transição de Estados – Sistema TO BE**  
+<img src="img/simulacao/grafo_tobe_rastreabilidade.jpeg" width="65%">  
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+---
+
+### 7.2.3 Comparativo dos Resultados (AS IS x TO BE)
+
+| Estado | AS IS (%) | TO BE (%) | Variação |
+|---------|------------|-----------|-----------|
+| **Auditoria OK (AO)** | 9.8 | 76.2 | +66.4 |
+| **Auditoria Falha (AF)** | 63.7 | 9.3 | -54.4 |
+| **Demais estados intermediários (LP, RC, CL, etc.)** | 26.5 | 14.5 | -12.0 |
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo TO BE apresenta um salto expressivo de eficiência na rastreabilidade: o número de auditorias bem-sucedidas aumenta em mais de **66 pontos percentuais**, enquanto as falhas caem mais da metade.  
+
+&nbsp;&nbsp;&nbsp;&nbsp;A introdução das táticas **Registrar eventos** e **Centralizar logs** elimina gargalos do fluxo de informações, reduz perdas e garante trilhas de auditoria completas.  
+
+| Tática | Mudança Estrutural | Benefício Direto |
+|--------|--------------------|------------------|
+| **Registrar eventos** | Armazenamento automático de logs estruturados. | Atribuição clara de autoria e contexto de ações. |
+| **Centralizar logs** | Base de auditoria única e sincronizada. | Consolidação e recuperação rápida de registros. |
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esses resultados confirmam que a rastreabilidade passa a ser intrínseca à operação, aumentando a confiabilidade, a integridade dos dados e a transparência nos processos internos do PMO.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O comportamento probabilístico obtido por meio da simulação de Cadeias de Markov evidencia que as táticas aplicadas aumentam drasticamente a **transparência operacional** e a **eficiência da auditoria**.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O script completo de simulação encontra-se disponível no arquivo [**simulacao_rastreabilidade.ipynb**](../simulacao-markov/simulacao_rastreabilidade.ipynb).
 
 ---
 
