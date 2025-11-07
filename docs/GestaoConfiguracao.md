@@ -259,10 +259,7 @@ Essa padronização contribui para a manutenção do código, facilita a revisã
   - DB_PASS= # Senha do banco (NUNCA commitada)
   - SECRET_KEY= # Chave secreta do sistema
 
-## 9. Política de Trabalho
-&nbsp;&nbsp;&nbsp;&nbsp;Nossa política de trabalho para dailies é simples e direta. Todos os dias, das 14:00 às 14:15, cada pessoa fala primeiro o que fez no dia anterior, em seguida se há algum impedimento, e por fim o que fará no dia. Caso alguém vá faltar, deve enviar a daily por WhatsApp ou Slack antes ou durante o horário. Sempre que abrir um PR, avisar no canal para facilitar as revisões, e manter o Trello aberto durante a reunião para atualizar status e enxergar o que ainda falta. Se sobrar tempo dentro do timebox, usamos o restante para discutir pontos do projeto que dependem de alinhamento rápido.
 
-&nbsp;&nbsp;&nbsp;&nbsp;No GitHub, seguimos a mesma lógica de clareza e fluxo: commits quando a task é finalizada, com mensagens claras no padrão Conventional Commits, sempre referenciando sobre o que foi realizado no commit ou no PR. Nada vai direto para main: trabalhamos em branches nomeadas e abrimos PR para a develop, fazendo uma marcação caso ainda faltar acabamento. Todo PR deve ter descrição objetiva do que muda; ao abrir, marcar revisores, e avisar no canal. Mantemos os PRs enxutos para revisão rápida e evitamos “mega PRs”. Antes de pedir merge, garantir que o PR não está com nenhum conflito; caso surgir conflito, resolver sem force push em branches compartilhadas. Ao aprovar ou solicitar mudanças, deixar comentários objetivos; ao mergear, atualizar o status no Trello e fechar a issue vinculada.
 
 # Referências
 - Conventional Commits: https://www.conventionalcommits.org/en/v1.0.0/
