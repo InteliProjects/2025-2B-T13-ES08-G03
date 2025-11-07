@@ -1297,7 +1297,7 @@ _(Apresente a simulação comparativa entre o sistema atual e o sistema novo, ev
 
 ---
 
-## 7.2 Usabilidade _Requisito Não Funcional_
+## 7.3 Usabilidade _Requisito Não Funcional_
 
 &emsp; A usabilidade é um requisito crítico para a adoção e efetividade de qualquer sistema de gestão. No contexto do PMO do Metrô-SP, a capacidade de inserir, consultar e recuperar informações de forma eficiente impacta diretamente a produtividade das equipes e a qualidade das decisões estratégicas. O Processamento de Linguagem Natural (PLN) surge como uma tática arquitetural essencial para eliminar barreiras de acesso à informação, permitindo interações intuitivas e reduzindo significativamente o tempo gasto em tarefas operacionais.
 
@@ -1305,7 +1305,7 @@ _(Apresente a simulação comparativa entre o sistema atual e o sistema novo, ev
 
 &emsp; As simulações demonstram como a implementação dessas táticas altera a probabilidade de conclusão bem-sucedida de tarefas, reduz a frustração do usuário e aumenta a eficiência operacional, resultando em uma arquitetura centrada no usuário e orientada a resultados.
 
-### 7.2.1 Modelo de Simulação do Sistema Atual (AS IS)
+### 7.3.1 Modelo de Simulação do Sistema Atual (AS IS)
 
 &emsp; O sistema atual caracteriza-se por um fluxo de trabalho fragmentado, onde a criação de projetos exige navegação entre múltiplas ferramentas (MIRO, PDF, SharePoint, Excel, Word) e a recuperação de informações depende de conhecimento prévio sobre localização de arquivos e estrutura de pastas. A simulação de Markov representa a progressão dos estados de usabilidade durante a execução de tarefas típicas do PMO.
 
@@ -1447,7 +1447,7 @@ graph TD
 
 &emsp; Esses resultados demonstram que, no longo prazo, o sistema atual mantém uma alta propensão à obstrução e frustração, confirmando a necessidade urgente de melhorias na usabilidade.
 
-### 7.2.2 Modelo de Simulação do Sistema Novo (TO BE)
+### 7.3.2 Modelo de Simulação do Sistema Novo (TO BE)
 
 &emsp; O novo sistema propõe a integração de táticas arquiteturais de usabilidade e PLN:
 
@@ -1575,7 +1575,7 @@ graph TD
 
 &emsp; Esse comportamento confirma que as melhorias propostas aumentam dramaticamente a satisfação do usuário e a produtividade das equipes do PMO.
 
-### 7.2.3 Comparativo dos Resultados (AS IS x TO BE)
+### 7.3.3 Comparativo dos Resultados (AS IS x TO BE)
 
 <div align="center">
   <sub>Figura X - Sistema Atual</sub> <br>
@@ -1715,6 +1715,7 @@ _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 for
 
 # Referências
 _conteúdo_
+
 
 
 
