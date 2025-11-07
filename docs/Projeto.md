@@ -702,11 +702,11 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 # 4. Arquitetura do Sistema Novo: Especificação de Requisitos
 
-O presente artefato técnico visa especificar os Requisitos Não Funcionais (RNFs) da arquitetura evoluída (**TO BE**) do sistema de Gerenciamento de Portfólio e Projetos (PMO) do Metrô de São Paulo. A especificação segue as diretrizes da **ISO/IEC 25010** (Qualidade de Software) e utiliza conceitos de arquitetura distribuída da **ISO/IEC 10746** (para múltiplas visões e integração de IA).
+&nbsp;&nbsp;&nbsp;&nbsp;O presente artefato técnico visa especificar os Requisitos Não Funcionais (RNFs) da arquitetura evoluída (**TO BE**) do sistema de Gerenciamento de Portfólio e Projetos (PMO) do Metrô de São Paulo. A especificação segue as diretrizes da **ISO/IEC 25010** (Qualidade de Software) e utiliza conceitos de arquitetura distribuída da **ISO/IEC 10746** (para múltiplas visões e integração de IA).
 
 ## 4.1 Visão Arquitetural do Sistema Atual e Novo (AS IS vs. TO BE)
 
-O ambiente AS IS é baseado no ecossistema Microsoft (SharePoint, Power BI), operando com processos de controle em **Malha Aberta** devido à intervenção humana. A **Visão Tecnológica da ISO/IEC 10746** é híbrida (local/nuvem) e apresenta lacunas na automação de segurança.
+&nbsp;&nbsp;&nbsp;&nbsp;O ambiente AS IS é baseado no ecossistema Microsoft (SharePoint, Power BI), operando com processos de controle em **Malha Aberta** devido à intervenção humana. A **Visão Tecnológica da ISO/IEC 10746** é híbrida (local/nuvem) e apresenta lacunas na automação de segurança.
 
 | Categoria | Pontos Fortes (Manutenção) | Vulnerabilidades Críticas (Melhoria Necessária) | Impacto no TO BE (Visão de Processos e Segurança - ISO/IEC 10746) |
 | :--- | :--- | :--- | :--- |
@@ -716,7 +716,7 @@ O ambiente AS IS é baseado no ecossistema Microsoft (SharePoint, Power BI), ope
 
 ### 4.1.1 Diagrama Conceitual da Arquitetura TO BE (Visão Lógica)
 
-O diagrama representa a arquitetura de **Microservices** para integrar o Agente de IA, desacoplando-o da camada de dados legada (SharePoint).
+&nbsp;&nbsp;&nbsp;&nbsp;O diagrama representa a arquitetura de **Microservices** para integrar o Agente de IA, desacoplando-o da camada de dados legada (SharePoint).
 
 <img src="img/4.2 Arquitetua-SistemaNovo.png" alt="Diagrama de Arquitetura do Sistema TO BE">
 
@@ -724,7 +724,7 @@ O diagrama representa a arquitetura de **Microservices** para integrar o Agente 
 
 ## 4.2 Requisitos Não Funcionais (RNF) - Foco nos RNFs Críticos
 
-Os RNFs críticos selecionados são fundamentais para a Governança e a sustentabilidade da arquitetura, seguindo o padrão **TOGAF** (para governança da arquitetura).
+&nbsp;&nbsp;&nbsp;&nbsp;Os RNFs críticos selecionados são fundamentais para a Governança e a sustentabilidade da arquitetura, seguindo o padrão **TOGAF** (para governança da arquitetura).
 
 ### 4.2.1 Justificativa da Seleção de RNFs Críticos (Business Drivers / ISO/IEC 25010)
 
@@ -736,7 +736,7 @@ Os RNFs críticos selecionados são fundamentais para a Governança e a sustenta
 
 ### 4.2.2 Melhoria da Usabilidade e Ganhos Esperados (Visão de Desenvolvimento e Implementação)
 
-O novo sistema atua como um **controlador em Malha Fechada**, mitigando riscos por meio da automação de RNFs.
+&nbsp;&nbsp;&nbsp;&nbsp;O novo sistema atua como um **controlador em Malha Fechada**, mitigando riscos por meio da automação de RNFs.
 
 | RNF Selecionado | Componentes Arquiteturais Integrados (TO BE) | Ganhos no TO BE (Controle de Riscos e Ganhos) |
 | :--- | :--- | :--- |
@@ -753,7 +753,7 @@ O novo sistema atua como um **controlador em Malha Fechada**, mitigando riscos p
 
 ## 4.3 Plano de Validação do Sistema Novo
 
-A validação do TO BE será focada na mensuração dos RNFs críticos, provando que o sistema migrou para o controle de Malha Fechada.
+&nbsp;&nbsp;&nbsp;&nbsp;A validação do TO BE será focada na mensuração dos RNFs críticos, provando que o sistema migrou para o controle de Malha Fechada.
 
 | Métrica de Qualidade (ISO/IEC 25010) | Baseline AS IS (Inferido) | Meta TO BE (Automação/PLN) | Método de Validação |
 | :--- | :--- | :--- | :--- |
@@ -763,7 +763,7 @@ A validação do TO BE será focada na mensuração dos RNFs críticos, provando
 
 ### 4.3.1 Análise Preditiva de Riscos (Pseudocódigo Simples)
 
-A IA usaria **Machine Learning (ML)** para predição de riscos (RNF Rastreabilidade), alimentada por dados históricos (Serviço de Log Estruturado) e fontes externas (monitoramento de leis, conforme mencionado no *workshop*).
+&nbsp;&nbsp;&nbsp;&nbsp;A IA usaria **Machine Learning (ML)** para predição de riscos (RNF Rastreabilidade), alimentada por dados históricos (Serviço de Log Estruturado) e fontes externas (monitoramento de leis, conforme mencionado no *workshop*).
 
 ```
 // Fluxo Simples de Predição de Risco (Exemplo: Risco de Atraso)
@@ -790,7 +790,7 @@ END FUNCTION
 
 ## 4.4 Conclusão e Recomendações (Roadmap)
 
-A arquitetura proposta garante a transição do Metrô para um sistema **escalável, seguro e inteligente**.
+&nbsp;&nbsp;&nbsp;&nbsp;A arquitetura proposta garante a transição do Metrô para um sistema **escalável, seguro e inteligente**.
 
 | Etapa | Foco Arquitetural (ISO/IEC 10746 - Visão de Implementação) |
 | :--- | :--- |
@@ -803,29 +803,582 @@ A arquitetura proposta garante a transição do Metrô para um sistema **escalá
 
 # 5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)
 
-Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.  
-O objetivo é compreender **as causas dos defeitos** e construir a base para propor **táticas e soluções evolutivas**.
+&nbsp;&nbsp;&nbsp;&nbsp;Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.  
+&nbsp;&nbsp;&nbsp;&nbsp;O objetivo é compreender **as causas dos defeitos** e construir a base para propor **táticas e soluções evolutivas**.
 
 ---
 
 ## 5.1 Revisão do Mapa de RNFs e Vulnerabilidades
-_(Apresente a consolidação dos RNFs analisados no sistema atual, destacando vulnerabilidades e controles existentes.)_
+
+Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos identificados no sistema atual, detalhando suas vulnerabilidades, controles existentes e impactos operacionais.
+
+---
+
+### 5.1.1 Mapa Consolidado de RNFs do Sistema Atual
+
+#### RNF 1: Rastreabilidade
+
+| **Aspecto** | **Descrição** |
+|-------------|---------------|
+| **Entrada** | • Ações de usuários no SharePoint (criação, edição, exclusão de documentos)<br>• Fluxos automatizados do Power Automate (aprovações, notificações)<br>• Modificações em listas e bibliotecas de documentos<br>• Acessos e consultas a documentos de projetos |
+| **Saída Esperada** | • Log completo de todas as ações (autor, timestamp, tipo de modificação)<br>• Histórico de versões com rastreabilidade de autoria<br>• Trilha de auditoria consolidada e consultável<br>• Correlação entre eventos relacionados |
+| **Saída Real (AS IS)** | • Logs fragmentados entre SharePoint e Power Automate<br>• Histórico parcial (apenas última modificação visível)<br>• Ausência de correlação entre ações relacionadas<br>• Impossibilidade de reconstruir sequência completa de eventos |
+| **Controle Existente** | • **Manual e reativo**: verificação posterior através de consultas ao histórico do SharePoint<br>• **Limitado**: logs do Power Automate em planilhas isoladas<br>• **Não sistêmico**: dependência de investigação manual para rastrear origem de inconsistências |
+
+**Vulnerabilidades Críticas Identificadas:**
+
+1. **Perda de Contexto**: Impossibilidade de identificar se uma alteração foi manual ou automática
+2. **Ausência de Correlação**: Eventos relacionados não são vinculados, dificultando auditorias
+3. **Logs Dispersos**: Informações espalhadas entre múltiplas ferramentas sem consolidação
+4. **Versionamento Incompleto**: Apenas última versão é facilmente acessível, histórico completo exige esforço manual
+5. **Falta de Alertas Proativos**: Sistema não detecta padrões de acesso anômalos ou excessivos
+
+---
+
+#### RNF 2: Segurança
+
+| **Aspecto** | **Descrição** |
+|-------------|---------------|
+| **Entrada** | • Tentativas de acesso ao MIRO, SharePoint e Power BI<br>• Downloads de documentos (PDFs, contratos)<br>• Ações de exclusão ou modificação de dados críticos<br>• Consultas a informações sensíveis de projetos |
+| **Saída Esperada** | • Bloqueio de acessos não autorizados<br>• Detecção de comportamentos anômalos (downloads em massa)<br>• Recuperação rápida de dados excluídos acidentalmente<br>• Trilha de auditoria imutável de todas as ações de segurança |
+| **Saída Real (AS IS)** | • **MIRO**: Perda total e irreversível de dados em caso de exclusão<br>• **SharePoint**: Arquivos PDF podem ser baixados sem controle de distribuição<br>• **Acessos**: Configuração manual propensa a erros<br>• **Detecção**: Ausente - ações maliciosas só são percebidas após o dano |
+| **Controle Existente** | • **Baseado em confiança**: Segurança por obscuridade<br>• **Reativo**: Sem monitoramento ativo de comportamento<br>• **Manual**: Configuração de permissões via Power Automate<br>• **Logs básicos**: Unified Audit Log do M365 (apenas reativo, não proativo) |
+
+**Vulnerabilidades Críticas Identificadas:**
+
+1. **Ponto Único de Falha (MIRO)**: Exclusão de dados sem backup ou versionamento
+2. **Ausência de MFA**: Credenciais comprometidas permitem acesso total
+3. **Controle Binário**: Acesso "tudo ou nada", sem granularidade
+4. **Arquivos Estáticos Não Rastreáveis**: PDFs podem ser distribuídos sem controle
+5. **Sem Detecção de Anomalias**: Downloads em massa ou acessos atípicos não geram alertas
+6. **Falta de Mecanismos de Recuperação**: Dados excluídos são perdidos permanentemente
+7. **Ausência de Watermarking**: Impossível rastrear vazamentos de documentos
+
+---
+
+#### RNF 3: Usabilidade e Processamento de Linguagem Natural (PLN)
+
+| **Aspecto** | **Descrição** |
+|-------------|---------------|
+| **Entrada** | • Ideação de projetos no MIRO<br>• Dados de KPIs, impactos, engenheiros responsáveis<br>• Consultas de usuários sobre informações de projetos<br>• Necessidade de cruzamento de dados entre múltiplos projetos |
+| **Saída Esperada** | • Formalização ágil de projetos (TAP gerado automaticamente)<br>• Acesso imediato a informações via linguagem natural<br>• Cruzamento inteligente de dados de múltiplos projetos<br>• Redução drástica de tempo em tarefas administrativas |
+| **Saída Real (AS IS)** | • **Formalização**: 1-3 horas de trabalho manual (MIRO → PDF → SharePoint → TAP)<br>• **Consultas simples**: 5-10 minutos (navegar SharePoint, abrir arquivo, procurar informação)<br>• **Consultas complexas**: 2+ horas ou impossível (cruzamento manual de dezenas de arquivos)<br>• **Alto esforço cognitivo**: Usuários precisam saber onde procurar |
+| **Controle Existente** | • **Manual e fragmentado**: Cada etapa exige intervenção humana<br>• **Dependência de conhecimento**: Usuário precisa conhecer estrutura de pastas<br>• **Sem autoatendimento**: Consultas complexas dependem do PMO<br>• **Retrabalho constante**: Transcrição manual entre ferramentas |
+
+**Vulnerabilidades Críticas Identificadas:**
+
+1. **Processo Fragmentado**: MIRO → "print" → PDF → SharePoint → Excel/Word (múltiplas ferramentas desconectadas)
+2. **Transcrição Manual**: Alto risco de erros e inconsistências
+3. **Informação "Trancada"**: Dados em PDFs e documentos não são consultáveis programaticamente
+4. **Tempo Desperdiçado**: 75% do tempo do PMO em tarefas administrativas de baixo valor
+5. **Barreira de Acesso**: Gestores dependem de intermediários para obter informações
+6. **Impossibilidade de Análises Complexas**: Cruzamento de dados entre projetos é inviável
+7. **Falta de Feedback Inteligente**: Sistema não valida ou sugere melhorias em dados inseridos
+
+---
+
+### 5.1.2 Matriz de Impactos das Vulnerabilidades
+
+| **RNF** | **Impacto no Negócio** | **Impacto Operacional** | **Impacto Estratégico** |
+|---------|------------------------|-------------------------|-------------------------|
+| **Rastreabilidade** | • Impossibilidade de comprovar autoria em auditorias<br>• Risco de não-conformidade com LGPD | • Tempo elevado para investigar inconsistências<br>• Retrabalho para reconstruir histórico | • Perda de confiança na integridade dos dados<br>• Decisões baseadas em informações não verificáveis |
+| **Segurança** | • Risco de vazamento de dados estratégicos<br>• Perda irreversível de informações críticas | • Configuração manual propensa a erros<br>• Ausência de detecção proativa de ameaças | • Exposição de projetos confidenciais<br>• Impossibilidade de recuperação após ataques |
+| **Usabilidade/PLN** | • 75% do tempo do PMO em tarefas manuais<br>• Atrasos em decisões estratégicas | • Alto esforço cognitivo para acesso a informações<br>• Dependência de intermediários | • Capacidade estratégica do PMO comprometida<br>• Análises complexas inviáveis |
+
+---
+
+### 5.1.3 Controles Existentes e Suas Limitações
+
+#### Controles de Rastreabilidade
+
+**O que existe:**
+- Histórico de versões do SharePoint (última modificação)
+- Logs do Unified Audit Log do M365
+- Registros básicos do Power Automate
+
+**Limitações:**
+- Logs não consolidados em repositório central
+- Ausência de correlação entre eventos relacionados
+- Informações dispersas entre múltiplas ferramentas
+- Dependência de verificação manual posterior
+
+---
+
+#### Controles de Segurança
+
+**O que existe:**
+- Controle de acesso básico do SharePoint (permissões de pasta)
+- Power Automate para algumas automações de acesso
+- Unified Audit Log do M365 (reativo)
+
+**Limitações:**
+- Segurança baseada em confiança e obscuridade
+- Ausência de MFA obrigatório
+- Sem detecção proativa de anomalias
+- Configuração manual de permissões (propensa a erros)
+- MIRO sem controle de auditoria robusto
+- PDFs não rastreáveis após download
+
+---
+
+#### Controles de Usabilidade
+
+**O que existe:**
+- Estrutura de pastas organizada no SharePoint
+- Templates de documentos (TAP, relatórios)
+- Power BI para visualização consolidada
+
+**Limitações:**
+- Processo completamente manual e fragmentado
+- Informação não estruturada (PDFs, documentos estáticos)
+- Dependência de conhecimento prévio da estrutura
+- Impossibilidade de consultas inteligentes ou cruzamento de dados
+- Ausência de autoatendimento para usuários
+
+---
+
+### 5.1.4 Síntese das Vulnerabilidades por Tática Arquitetural
+
+| **Tática Requerida** | **Status no Sistema Atual** | **Impacto da Ausência** |
+|----------------------|------------------------------|-------------------------|
+| **Registrar Eventos** | Parcial (logs dispersos) | Auditoria incompleta, impossibilidade de reconstruir eventos |
+| **Correlacionar Ações** | Ausente | Eventos relacionados não são vinculados, dificultando análises |
+| **Versionar Dados** | Limitado (apenas última versão fácil) | Histórico incompleto, dificuldade em recuperar estados anteriores |
+| **Centralizar Logs** | Ausente | Informações fragmentadas, esforço manual para consolidação |
+| **Autenticar Usuários (MFA)** | Ausente | Vulnerabilidade a credenciais comprometidas |
+| **Detectar Anomalias** | Ausente | Ações maliciosas só descobertas após o dano |
+| **Recuperar Dados** | Limitado (MIRO: inexistente) | Perda permanente de dados críticos |
+| **Estruturar Informação** | Ausente (PDFs, docs estáticos) | Impossibilidade de consultas inteligentes |
+| **Prover Interface PLN** | Ausente | Alto esforço manual para acesso a informações |
+| **Auditar e Recuperar**                         | Parcial (histórico limitado) | Dificuldade em restaurar estados anteriores e comprovar autoria              |
+| **Resistir / Detectar / Recuperar (Segurança)** | Parcial / Ausente            | Sistema vulnerável a exclusões, vazamentos e falhas sem recuperação proativa |
+
+
 
 ---
 
 ## 5.2 Táticas Arquiteturais e Componentes Adotados
-_(Descreva os componentes e táticas arquiteturais implementadas para monitorar, atender e recuperar os RNFs.)_
+
+Esta seção descreve as **táticas arquiteturais** e componentes atualmente adotados no sistema, analisando como suas implementações (ou ausências) justificam as vulnerabilidades e limitações identificadas na seção 5.1.
+
+O objetivo é evidenciar **a origem sistêmica das limitações**, mostrando **como o desenho atual dos componentes, suas interações e omissões** conduzem às vulnerabilidades de rastreabilidade, segurança e usabilidade/PLN.
+
+Cada requisito é analisado em três dimensões:
+
+1. **Monitoramento** — como o sistema observa e mede o atendimento do requisito.
+2. **Resolução (Preventiva e Reativa)** — quais mecanismos buscam evitar ou mitigar falhas.
+3. **Recuperação e Tratamento de Impactos** — como o sistema responde após uma falha ou incidente.
+
+---
+
+### 5.2.1 RNF 1 — Rastreabilidade: Diagnóstico dos Componentes e Táticas
+
+O requisito de rastreabilidade é comprometido por **fragmentação estrutural** e **ausência de integração entre as fontes de log**. O sistema atual depende de componentes com **escopo limitado**, incapazes de correlacionar eventos de diferentes plataformas (SharePoint, Power Automate e MIRO).
+
+#### A. Monitoramento do RNF
+
+O sistema não possui um **componente unificado de observabilidade**.
+Os logs são distribuídos em diferentes camadas, com retenção curta e sem integração semântica:
+
+| **Componente**                 | **Função no Monitoramento**                | **Limitação Diagnóstica**                                                              |
+| ------------------------------ | ------------------------------------------ | -------------------------------------------------------------------------------------- |
+| **SharePoint Version History** | Registra versões e autores de modificação  | Histórico truncado (máx. 500 versões). Não identifica origem (manual ou automatizada). |
+| **Unified Audit Log (M365)**   | Armazena logs de acesso e modificação      | Retenção de 90 dias; logs dispersos por serviço; sem correlação entre eventos.         |
+| **Power Automate Run History** | Registra execuções de fluxos automatizados | Armazena apenas metadados; sem vínculo com alterações no SharePoint.                   |
+| **Monitoramento Manual**       | Consultas reativas pelo PMO                | Processo não sistemático e sujeito a erro humano.                                      |
+
+**Diagnóstico:** A ausência de um componente de centralização e correlação de logs faz com que **a rastreabilidade dependa de inspeção manual**. A arquitetura atual **não provê visão temporal consolidada de eventos**, impossibilitando auditorias confiáveis.
+
+---
+
+#### B. Resolução do RNF (Preventiva e Reativa)
+
+A rastreabilidade falha tanto em **prevenção** (não há registros contextuais nem versionamento completo) quanto em **reação** (os mecanismos de auditoria são manuais e lentos).
+
+| **Tática Arquitetural** | **Componente Existente**                      | **Diagnóstico da Limitação**                                                    |
+| ----------------------- | --------------------------------------------- | ------------------------------------------------------------------------------- |
+| **Registrar Eventos**   | SharePoint Event Receivers, Unified Audit Log | Capturam apenas metadados; não diferenciam ações humanas e automáticas.         |
+| **Versionar Dados**     | SharePoint Versioning                         | Não ativado em todas as listas; não correlaciona versões com logs de auditoria. |
+| **Padronizar Logs**     | Inexistente                                   | Falta de schema unificado impossibilita correlação entre plataformas.           |
+| **Auditar Manualmente** | PowerShell e consultas ad-hoc                 | Processo moroso (2–4h); dependente de especialistas.                            |
+| **Recuperar Versões**   | SharePoint Version Restore                    | Restauração manual item a item; sem rastreabilidade de restauração.             |
+
+**Diagnóstico:** As táticas de rastreabilidade estão **parcialmente implementadas e isoladas**, sem integração entre logs e versões. A falta de padronização entre os registros de evento **é a principal causa da vulnerabilidade de reconstrução histórica**.
+
+---
+
+#### C. Recuperação e Tratamento de Impactos
+
+A recuperação é limitada por **janelas de retenção curtas** e **ausência de automação**.
+
+| **Procedimento**           | **Componente**             | **Limitação Diagnóstica**                                                          |
+| -------------------------- | -------------------------- | ---------------------------------------------------------------------------------- |
+| Recuperação de documentos  | SharePoint Recycle Bin     | Retenção total de 186 dias; sem auditoria de restauração; recuperação item a item. |
+| Recuperação do MIRO        | Inexistente                | Exclusão é permanente; ausência de backups estruturados.                           |
+| Rastreamento de execuções  | Power Automate + Email     | Logs não estruturados e temporários (28 dias).                                     |
+| Documentação de incidentes | Registro manual em e-mails | Falta de padronização e perda de conhecimento institucional.                       |
+
+**Diagnóstico:** As táticas reativas de rastreabilidade **não garantem persistência nem integridade histórica**. O MIRO representa o **maior ponto cego**, sem mecanismos de restauração ou rastreamento.
+
+---
+
+### 5.2.2 RNF 2 — Segurança: Diagnóstico dos Componentes e Táticas
+
+O requisito de segurança sofre com **ausência de controles proativos e automação insuficiente**.
+A arquitetura atual implementa autenticação básica e controle de permissões manuais, mas **não há detecção automática de incidentes** nem **resposta estruturada a falhas**.
+
+#### A. Monitoramento do RNF
+
+O monitoramento de segurança é **reativo e fragmentado**, com ausência de correlação entre fontes de log e sem mecanismos de alerta proativo.
+
+| **Componente**               | **Função no Monitoramento**      | **Limitação Diagnóstica**                                    |
+| ---------------------------- | -------------------------------- | ------------------------------------------------------------ |
+| **Unified Audit Log (M365)** | Registra autenticações e acessos | Sem alertas configurados; requer licença avançada (E5).      |
+| **SharePoint Permissions**   | Controle granular de acesso      | Alterações manuais e não auditadas; risco de inconsistência. |
+| **Power Automate Flows**     | Automação de concessão de acesso | Falhas silenciosas e sem logs correlacionados.               |
+| **MIRO Access Logs**         | Inexistente                      | Nenhuma visibilidade sobre acessos ou modificações.          |
+
+**Diagnóstico:** A inexistência de um sistema SIEM (Security Information and Event Management) ou ferramenta de detecção comportamental impede **identificação antecipada de ameaças**. O MIRO é um **ponto cego de segurança total**.
+
+---
+
+#### B. Resolução do RNF (Preventiva e Reativa)
+
+As táticas de resistência, detecção e recuperação estão **incompletas ou ausentes**. A autenticação e a autorização são básicas e manuais, sem aplicação de políticas dinâmicas de risco.
+
+| **Tática Arquitetural**       | **Componente Existente**              | **Diagnóstico da Limitação**                                           |
+| ----------------------------- | ------------------------------------- | ---------------------------------------------------------------------- |
+| **Autenticar Usuários**       | Azure AD (SSO opcional, MFA opcional) | MFA não obrigatório; sem políticas condicionais de risco.              |
+| **Autorizar Usuários (RBAC)** | SharePoint Groups e RLS no Power BI   | Configuração manual e propensa a erros; ausência de revisão periódica. |
+| **Proteger Dados**            | TLS 1.2 / Criptografia gerenciada     | Sem Customer Key; PDFs não possuem DRM ou rastreabilidade.             |
+| **Limitar Exposição**         | Network Security Groups (Azure)       | SharePoint acessível via internet pública; sem WAF ou rate limiting.   |
+| **Detectar Ataques**          | Ausente                               | Sem SIEM, alertas ou machine learning comportamental.                  |
+| **Recuperar Dados**           | SharePoint Recycle Bin                | Retenção temporária; sem backup independente; MIRO sem recuperação.    |
+
+**Diagnóstico:** O sistema carece de **camadas de defesa em profundidade**. O controle de acesso é **manual e isolado**, e não há mecanismos de detecção nem resposta automatizada. A ausência de MFA e de DRM representa **falhas estruturais de confidencialidade e integridade**.
+
+---
+
+#### C. Recuperação e Tratamento de Impactos
+
+Os procedimentos de recuperação são **majoritariamente manuais** e **não garantem continuidade operacional** após incidentes.
+
+| **Cenário**                    | **Componente**              | **Limitação Diagnóstica**                                     |
+| ------------------------------ | --------------------------- | ------------------------------------------------------------- |
+| Comprometimento de credenciais | Azure AD Self-Service Reset | Não encerra sessões ativas nem executa análise forense.       |
+| Exclusão maliciosa no MIRO     | Ausente                     | Dados perdidos de forma irreversível; sem backup estruturado. |
+| Vazamento de PDFs              | Ausente                     | Falta de watermarking e DRM; impossível rastrear origem.      |
+| Ransomware / Corrupção         | Backups M365                | Processo dependente da Microsoft; RTO e RPO indefinidos.      |
+
+**Diagnóstico:** A arquitetura atual **não possui plano de resposta a incidentes (IRP)**, nem mecanismos de isolamento ou análise forense. A recuperação depende da boa vontade do provedor e do registro manual de eventos.
+
+---
+
+### 5.2.3 RNF 3 — Usabilidade e Processamento de Linguagem Natural (PLN): Diagnóstico dos Componentes e Táticas
+
+A usabilidade e o suporte a consultas inteligentes são limitados pela **falta de integração semântica** e pela **dependência de processos manuais**. O sistema não coleta métricas objetivas nem apoia o usuário com interfaces adaptativas ou PLN.
+
+#### A. Monitoramento do RNF
+
+O monitoramento da experiência do usuário é inexistente.
+As métricas são baseadas em percepção subjetiva e relatórios informais.
+
+| **Componente**                       | **Função no Monitoramento**                | **Limitação Diagnóstica**                                 |
+| ------------------------------------ | ------------------------------------------ | --------------------------------------------------------- |
+| **Métricas manuais**                 | Estimativas informais de tempo de execução | Sem coleta sistemática; dados subjetivos e incomparáveis. |
+| **Feedback ad-hoc**                  | Reuniões e mensagens informais             | Não estruturado nem rastreável; viés de recência.         |
+| **Taxa de erro / tempo de resposta** | Inexistente                                | Ausência total de indicadores quantitativos.              |
+
+**Diagnóstico:** O sistema **não mede a usabilidade de forma objetiva**, impossibilitando evoluções baseadas em evidência. Não há métricas de tempo, erro ou satisfação.
+
+---
+
+#### B. Resolução do RNF (Preventiva e Reativa)
+
+As táticas de usabilidade são rudimentares, com templates e formulários estáticos.
+A ausência de automação e de estruturação de dados causa **retrabalho e inconsistência**.
+
+| **Tática Arquitetural**    | **Componente Existente**               | **Diagnóstico da Limitação**                                             |
+| -------------------------- | -------------------------------------- | ------------------------------------------------------------------------ |
+| **Simplificar Interação**  | Templates Word                         | Campos livres e não validados; alta carga cognitiva.                     |
+| **Estruturar Dados**       | Listas do SharePoint e Microsoft Forms | Transcrição manual entre ferramentas; sem integração automática.         |
+| **Prover Busca Eficiente** | SharePoint Search                      | Busca textual simples; sem interpretação semântica ou linguagem natural. |
+| **Corrigir Erros**         | Revisão manual do PMO                  | Reativo e caro; sem histórico de correções.                              |
+| **Prover Suporte**         | Documentação e treinamentos            | Desatualizados e ineficientes; dependência de analistas experientes.     |
+
+**Diagnóstico:** As táticas são **manuais, não escaláveis e não orientadas por dados**. A arquitetura carece de **interfaces adaptativas** e **processos de validação automática**.
+
+---
+
+#### C. Recuperação e Tratamento de Impactos
+
+A recuperação de erros de usabilidade ocorre **após o dano**, com alto custo operacional e sem aprendizado institucional.
+
+| **Cenário**               | **Componente**                            | **Limitação Diagnóstica**                               |
+| ------------------------- | ----------------------------------------- | ------------------------------------------------------- |
+| Erro de transcrição       | Comparação manual entre MIRO e SharePoint | Correção demorada; sem registro histórico ou automação. |
+| Informação não encontrada | Suporte via email/Teams                   | Resposta lenta; conhecimento não registrado.            |
+| Relatórios incorretos     | Regeração manual                          | Retrabalho integral; ausência de validação automática.  |
+
+**Diagnóstico:** O sistema **não aprende com erros nem registra padrões de falha**. O suporte é artesanal e não escalável, impedindo evolução sistemática da experiência do usuário.
+
+---
+
+### Resultado Consolidado
+
+As táticas e componentes arquiteturais atuais **não suportam adequadamente os RNFs críticos**.
+O sistema apresenta:
+
+* **Monitoramento reativo**, sem visibilidade contínua;
+* **Mecanismos de prevenção e detecção fragmentados ou ausentes**;
+* **Processos de recuperação manuais e sujeitos a erro humano**.
+
+Essas falhas estruturais justificam as vulnerabilidades descritas na seção 5.1 e fundamentam a **necessidade de evolução arquitetural** na próxima fase do projeto, com ênfase em integração sistêmica, automação de logs e detecção proativa de falhas.
 
 ---
 
 ## 5.3 Análise de Causas e Impactos
-_(Apresente uma análise integrada das causas das vulnerabilidades encontradas e seus impactos sobre o negócio e o desempenho do sistema.)_
+
+Esta seção aprofunda o diagnóstico das vulnerabilidades apresentadas nas seções anteriores, identificando **as causas sistêmicas e arquiteturais** que originam os problemas de rastreabilidade, segurança e usabilidade/PLN.
+A análise relaciona cada causa a **suas consequências diretas e indiretas** sobre o desempenho, a governança da informação e a resiliência operacional do sistema.
+
+---
+
+### 5.3.1 Causas Sistêmicas Comuns
+
+A revisão cruzada dos três RNFs evidencia um conjunto de **padrões de causa raiz** que atravessam todo o ecossistema digital da Estação da Luz:
+
+| **Categoria de Causa**               | **Descrição Sintética**                                                                                                           | **Impactos Associados**                                                                                                                        |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Fragmentação de Ferramentas**      | Uso de plataformas heterogêneas (SharePoint, MIRO, Power Automate) sem camada unificadora de integração ou correlação de eventos. | • Perda de contexto temporal e semântico<br>• Risco de inconsistência entre registros<br>• Dificuldade de auditoria e rastreamento cruzado     |
+| **Ausência de Governança de Logs**   | Falta de padronização, retenção e centralização de registros técnicos e administrativos.                                          | • Logs incompletos ou expirados<br>• Auditorias imprecisas e lentas<br>• Investigação manual e sujeita a erro humano                           |
+| **Automação Parcial e Isolada**      | Fluxos automatizados implementados sem integração com controles de auditoria e segurança.                                         | • Falhas silenciosas não registradas<br>• Dependência de conferência manual<br>• Redução da confiabilidade dos processos                       |
+| **Segurança Reativa**                | Mecanismos de proteção limitam-se à autenticação básica; ausência de detecção e resposta a incidentes.                            | • Alta exposição a ameaças<br>• Falta de resiliência a falhas ou ataques<br>• Perda de dados irrecuperável                                     |
+| **Informação Não Estruturada**       | Armazenamento em PDFs e documentos livres, sem metadados ou indexação.                                                            | • Impossibilidade de busca inteligente<br>• Retrabalho e perda de tempo operacional<br>• Dificuldade de extração de conhecimento institucional |
+| **Ausência de Observabilidade**      | Falta de métricas, dashboards e alertas sobre o comportamento do sistema e dos usuários.                                          | • Desconhecimento sobre falhas até que causem danos<br>• Inexistência de base empírica para priorização de melhorias                           |
+| **Dependência de Processos Humanos** | Controles e auditorias manuais como último recurso de verificação.                                                                | • Elevado esforço operacional<br>• Possibilidade de erro e viés<br>• Escalabilidade comprometida                                               |
+
+Essas causas, em conjunto, explicam por que o sistema atual apresenta **baixa rastreabilidade, vulnerabilidade a falhas e baixa eficiência de uso**.
+O problema é estrutural — não apenas técnico — e decorre da **ausência de uma arquitetura orientada a eventos e integrada por design**.
+
+---
+
+### 5.3.2 Causas Específicas por RNF
+
+#### A. Rastreabilidade
+
+**Causas-raiz identificadas:**
+
+1. **Ausência de padronização de logs** entre SharePoint, Power Automate e MIRO.
+2. **Inexistência de um repositório unificado** para auditoria e correlação temporal.
+3. **Versionamento parcial e manual**, limitado a listas específicas.
+4. **Retenção curta de registros** e ausência de backup de logs.
+
+**Impactos:**
+
+* Auditorias incompletas e lentas.
+* Dificuldade de comprovar autoria e reconstruir sequência de eventos.
+* Perda de rastreabilidade em incidentes interplataforma.
+* Risco jurídico e de não conformidade (LGPD, governança de TI).
+
+**Síntese:**
+A falta de observabilidade centralizada gera um **sistema opaco**, em que as causas dos incidentes só podem ser inferidas, não comprovadas. Isso mina a confiança na integridade das informações e compromete a tomada de decisão estratégica.
+
+---
+
+#### B. Segurança
+
+**Causas-raiz identificadas:**
+
+1. **Autenticação e autorização manuais**, sem políticas dinâmicas ou MFA obrigatório.
+2. **Ausência de mecanismos de detecção automática** (SIEM, IDS, alertas).
+3. **Falta de DRM e watermarking** em documentos sensíveis.
+4. **Backups dependentes do provedor** e sem processo validado de restauração.
+
+**Impactos:**
+
+* Vulnerabilidade a credenciais comprometidas e acessos indevidos.
+* Risco elevado de perda permanente de dados.
+* Vazamentos não rastreáveis de documentos (PDFs).
+* Tempo de resposta lento a incidentes de segurança.
+
+**Síntese:**
+A arquitetura atual opera sob uma **segurança por confiança**, não por controle.
+A ausência de camadas de detecção e recuperação transforma falhas pontuais em incidentes críticos e de difícil mitigação.
+
+---
+
+#### C. Usabilidade e PLN
+
+**Causas-raiz identificadas:**
+
+1. **Ausência de estrutura semântica dos dados** (documentos não indexáveis).
+2. **Integrações inexistentes** entre ferramentas de ideação, armazenamento e consulta.
+3. **Inexistência de interface de linguagem natural** ou de automação baseada em contexto.
+4. **Processos manuais e redundantes** em tarefas administrativas e relatórios.
+
+**Impactos:**
+
+* Elevado tempo de execução de tarefas repetitivas.
+* Dependência de pessoal especializado (PMO).
+* Dificuldade de aprendizado institucional e reuso de informações.
+* Limitação da capacidade analítica do sistema e do usuário.
+
+**Síntese:**
+A falta de estruturação e automação cognitiva impede que o sistema evolua para um modelo de **assistência inteligente**. As interações continuam centradas no esforço humano, e não no apoio contextual da tecnologia.
+
+---
+
+### 5.3.3 Interdependência entre RNFs
+
+Os três RNFs apresentam **relações de causalidade mútua** — ou seja, falhas em um requisito amplificam vulnerabilidades nos demais:
+
+| **Correlação**                        | **Efeito Cruzado**                                                                    |
+| ------------------------------------- | ------------------------------------------------------------------------------------- |
+| **Rastreabilidade → Segurança**       | Sem logs consolidados, não é possível detectar ou investigar incidentes de segurança. |
+| **Segurança → Rastreabilidade**       | Falhas de autenticação comprometem a confiabilidade dos registros de autoria.         |
+| **Usabilidade → Rastreabilidade**     | Interfaces manuais e não guiadas geram registros inconsistentes e duplicados.         |
+| **Rastreabilidade → Usabilidade/PLN** | A ausência de histórico estruturado impede aprendizado e recomendações inteligentes.  |
+
+Essa interdependência mostra que **as vulnerabilidades são sistêmicas e não isoladas**.
+A mitigação deve ser arquitetural, abrangendo tanto integração técnica quanto padronização de processos e políticas de governança.
+
+---
+
+### 5.3.4 Impacto Global no Sistema
+
+| **Dimensão**                     | **Descrição do Impacto**                                                 | **Consequência Observada**                                                             |
+| -------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| **Operacional**                  | Atrasos, retrabalho e perda de tempo em tarefas de controle e auditoria. | Redução de até 75% na produtividade do PMO em processos de formalização e verificação. |
+| **Segurança da Informação**      | Falhas de detecção e rastreamento de acessos indevidos.                  | Risco de perda de dados sensíveis e impossibilidade de recuperação forense.            |
+| **Confiabilidade Institucional** | Dados inconsistentes e de difícil verificação.                           | Redução da credibilidade das informações em decisões executivas e auditorias externas. |
+| **Governança e Compliance**      | Incerteza sobre autoria e integridade documental.                        | Risco de não conformidade com normas internas e regulatórias.                          |
+| **Estratégico**                  | Dificuldade de aprendizado organizacional e replicação de boas práticas. | Comprometimento da evolução para um modelo de operação inteligente e automatizado.     |
+
+---
+
+### 5.3.5 Síntese Analítica
+
+A análise consolidada evidencia que as vulnerabilidades observadas não derivam de falhas pontuais, mas de uma **arquitetura fragmentada, sem mecanismos de observabilidade, detecção e feedback contínuo**.
+Essa condição gera um sistema **reativo e frágil**, no qual as ações humanas substituem o que deveria ser garantido por design.
+
+A próxima etapa do projeto deve, portanto, focar na **recomposição arquitetural baseada em integração de eventos, centralização de logs, autenticação robusta e automação cognitiva**, fundamentos que serão tratados na Seção 6 – *Proposta de Evolução Arquitetural*.
 
 ---
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
-A nova arquitetura técnica foi projetada para eliminar sistematicamente as vulnerabilidades identificadas no sistema AS IS (Seções 2.1, 2.2 e 3.3) e implementar melhorias de negócio mensuráveis. Ela substitui processos manuais e fragmentados (baseados em MIRO, PDF e SharePoint) por um ecossistema de serviços desacoplados e controlados, como visualizado nos diagramas C4 (Nível 1 e Nível 2). Esta especificação detalha como a nova arquitetura (TO BE) atende aos Requisitos Não Funcionais (RNFs) críticos.
+Esta seção detalha a arquitetura técnica do sistema TO BE, apresentando os componentes, suas responsabilidades e como atendem aos Requisitos Não Funcionais (RNFs) críticos: **Segurança**, **Rastreabilidade** e **Usabilidade/PLN**. Abaixo, está apresentado o diagrama de componentes da arquitetura do sistema novo:
+
+<div align="center">
+<sub>Figura X - Diagrama de Componentes do Sistema Novo </sub><br>
+<img src="img/diagrama_componentes.jpeg" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+## Componentes da Arquitetura
+
+A arquitetura proposta adota o padrão de **Microserviços**, desacoplando responsabilidades e permitindo escalabilidade, manutenibilidade e tolerância a falhas. A tabela a seguir mapeia cada componente, sua responsabilidade principal e o(s) RNF(s) que ele atende:
+
+| Componente | **Responsabilidade Chave** | **RNF Suportado** |
+| :--- | :--- | :--- |
+| `<<Frontend do Sistema>>` | Aplicação web principal (SPA). Interface para visualização de projetos, dashboards, consultas e navegação geral. | Usabilidade |
+| `<<Aplicação Modo Estúdio>>` | Aplicação web separada para edição colaborativa de projetos. Substitui o MIRO com captura de dados estruturados em campos guiados. | Usabilidade |
+| `<<API Gateway>>` | Ponto único de entrada. Roteia requisições, valida tokens, aplica rate limiting e registra logs de acesso. | Segurança, Rastreabilidade |
+| `<<Serviço de Autenticação>>` | Gerencia login, emite tokens JWT, integra com Azure AD, aplica MFA e controla sessões. | Segurança |
+| `<<Serviço de Autorização>>` | Implementa RBAC (Role-Based Access Control). Valida permissões de acesso a recursos baseado em papéis de usuário. | Segurança |
+| `<<Serviços Gerais>>` | Microsserviços de negócio para operações CRUD (Criação, Leitura, Atualização, Deleção) de projetos, portfólios e contratos. | Rastreabilidade |
+| `<<Serviço do Modo Estúdio>>` | Backend dedicado ao Modo Estúdio. Processa dados de edição, gera o TAP automaticamente via IA e persiste informações estruturadas. | Usabilidade/PLN |
+| `<<Copiloto de IA>>` | Assistente inteligente integrado ao Modo Estúdio. Oferece sugestões em tempo real baseadas em projetos similares e valida dados. | Usabilidade/PLN |
+| `<<Serviço de Geração e Envio de Relatórios>>` | Gera relatórios consolidados de portfólio e projetos específicos (exceto TAP). Envia por e-mail ou disponibiliza para download. | Usabilidade |
+| `<<Serviço de RAG e IA>>` | Implementa Retrieval-Augmented Generation. Processa perguntas em linguagem natural, busca contexto relevante e gera respostas. | Usabilidade/PLN |
+| `<<Cache>>` | Armazena logs de ações do usuário para análise de comportamento suspeito em tempo real.  | Segurança, Rastreabilidade |
+| `<<noSQL>>` | **Banco de Estado.** Fonte da verdade principal. Armazena dados estruturados de projetos, portfólios, contratos, usuários e configurações. | Rastreabilidade |
+| `<<noSQL>>` | **Banco de Logs.** Armazena histórico imutável de eventos e ações do sistema. Garante auditoria completa e não-repúdio. | Rastreabilidade, Segurança |
+| `<<Bucket>>` | Armazena documentos (PDFs, TAPs gerados, anexos). Criptografia em repouso e em trânsito. Backup automatizado. | Segurança, Rastreabilidade |
+| `<<Banco Vetorial>>` | Armazena embeddings de documentos e dados para busca semântica. Alimenta o Serviço de RAG. | Usabilidade/PLN |
+| `<<Serviço de Extração de dados via CRON JOB>>` | Função agendada para iniciar o ciclo de processamento de dados para o BI. | Rastreabilidade |
+| `<<ETL dos dados gerais>>` | Processo de Extração, Transformação e Carga para preparar dados para análise gerencial. | Rastreabilidade |
+| `<<Data Warehouse>>` | Consolida dados históricos e agregados para análises complexas e dashboards de BI. | Usabilidade |
+| `<<Serviço de BI>>` | Ferramenta de visualização de dados (Power BI). Consome dados do Data Warehouse para gerar dashboards executivos e relatórios visuais. | Usabilidade |
+
+## Fluxos de Interação entre Componentes
+
+Os fluxos a seguir descrevem as principais interações entre componentes, organizados por categoria funcional.
+
+### Fluxos de Apresentação e Autenticação
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço de Autenticação>>`:** Usuário faz login. O serviço valida credenciais (Azure AD + MFA) e retorna token JWT.
+
+* **`<<Aplicação Modo Estúdio>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço de Autenticação>>`:** Usuário acessa o Modo Estúdio. Autenticação separada garante controle de acesso específico.
+
+* **`<<API Gateway>>` $\rightarrow$ `<<Serviço de Autorização>>`:** Toda requisição autenticada passa por validação de permissões (RBAC) antes de ser roteada.
+
+### Fluxos de Serviços de Negócio
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviços Gerais>>` $\rightarrow$ `<<noSQL>>`:** Operações CRUD (criar, ler, atualizar, deletar) de projetos, portfólios e contratos.
+
+* **`<<Serviços Gerais>>` $\rightarrow$ `<<noSQL>>` (Banco de Logs):** Toda operação de escrita gera evento registrado no banco de logs para auditoria.
+
+* **`<<Serviços Gerais>>` $\rightarrow$ `<<Cache>>`:** Registro de ações do usuário para rastreamento e identificação de comportamento suspeito.
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço de Geração e Envio de Relatórios>>` $\rightarrow$ `<<Bucket>>`:** Usuário solicita relatório consolidado de portfólio. Serviço gera PDF e armazena no Bucket.
+
+### Fluxos de Edição Colaborativa (Modo Estúdio)
+
+* **`<<Aplicação Modo Estúdio>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço do Modo Estúdio>>` $\rightarrow$ `<<noSQL>>`:** Usuário edita dados de projeto em campos estruturados. Dados são persistidos em tempo real.
+
+* **`<<Aplicação Modo Estúdio>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Copiloto de IA>>`:** Durante a edição, o Copiloto oferece sugestões inteligentes baseadas em histórico de projetos similares.
+
+* **`<<Aplicação Modo Estúdio>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço do Modo Estúdio>>`:** Usuário finaliza edição e solicita geração do TAP. O **Serviço do Modo Estúdio** processa os dados estruturados, utiliza templates e IA para gerar o documento TAP automaticamente.
+
+* **`<<Serviço do Modo Estúdio>>` $\rightarrow$ `<<Bucket>>`:** TAP gerado é armazenado no Bucket como PDF.
+
+* **`<<Serviço do Modo Estúdio>>` $\rightarrow$ `<<noSQL>>` (Banco de Logs):** Ação de geração de TAP é registrada para auditoria.
+
+### Fluxos de RAG e Processamento de Linguagem Natural
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço de RAG e IA>>`:** Usuário faz pergunta em linguagem natural via chatbot.
+
+* **`<<Serviço de RAG e IA>>` $\rightarrow$ `<<Banco Vetorial>>`:** Busca semântica por contexto relevante em documentos indexados.
+
+* **`<<Serviço de RAG e IA>>` $\rightarrow$ `<<noSQL>>`:** Consulta dados estruturados (projetos, KPIs, riscos) para complementar contexto.
+
+* **`<<Serviço de RAG e IA>>` $\rightarrow$ `<<Frontend do Sistema>>`:** Retorna resposta com citações de fontes (links para documentos no Bucket).
+
+* **`<<Serviço de RAG e IA>>` $\rightarrow$ `<<Cache>>`:** Registra a consulta para análise de comportamento e detecção de anomalias.
+
+* **`<<Bucket>>` $\rightarrow$ `<<Banco Vetorial>>`:** **Migração de Conteúdo (ETL de Documentos).** Um processo de backend extrai o texto dos documentos no Bucket, cria os embeddings vetoriais e carrega esses vetores no Banco Vetorial. Esta é a fonte de conhecimento da IA.
+
+### Fluxos de Analytics e BI
+
+* **`<<Serviço de Extração de dados via CRON JOB>>` $\rightarrow$ `<<ETL dos dados gerais>>`:** Gatilho para início do processo ETL (ex: execução diária).
+
+* **`<<ETL dos dados gerais>>` $\rightarrow$ `<<noSQL>>`:** Extração (Read) dos dados de produção para cópia e transformação.
+
+* **`<<ETL dos dados gerais>>` $\rightarrow$ `<<Data Warehouse>>`:** Carga (Write) de dados transformados prontos para análise.
+
+* **`<<Serviço de BI>>` $\rightarrow$ `<<Data Warehouse>>`:** Consultas analíticas para gerar dashboards e relatórios gerenciais.
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<Serviço de BI>>`:** Usuário acessa dashboards embarcados na interface principal.
+
+
+
+
+
+A nova arquitetura elimina as vulnerabilidades do sistema AS IS (Arquitetura Fragmentada e Processos Manuais) por meio da implementação direta dos RNFs, resultando em ganhos imediatos de eficiência e segurança.
+
+* Perda de Dados Estruturados (MIRO/PDF): Eliminada pela centralização da Fonte da Verdade no `<<noSQL>>` e `<<Data Warehouse>>`. Os dados são capturados estruturados pela `<<Aplicação Modo Estúdio>>`, garantindo que sejam consultáveis e utilizáveis para Machine Learning e BI.
+
+* Processos Manuais Intensivos (Criação de TAP/Relatórios): Resolvida pela automação. O `<<Copiloto de IA>>` e o `<<Serviço do Modo Estúdio>>` na geração do TAP reduzem tarefas manuais em até 80%, liberando centenas de horas do PMO.
+
+* Ausência de Rastreabilidade (Logs Dispersos): Corrigida pela implementação completa do RNF Rastreabilidade. O `<<noSQL>>` (Banco de Logs) e o `<<Cache>>` (para rastreio de comportamento) garantem que 100% das ações tenham uma trilha de auditoria completa e centralizada, essencial para o compliance LGPD.
+
+* Segurança Frágil (Acesso Manual): Solucionada pelo Zero-Trust. O `<<Serviço de Autenticação>>` (SSO/MFA) e o `<<API Gateway>>` (RBAC) impõem controle de acesso automatizado e granular, substituindo a falha do controle manual e aumentando a detecção de ameaças.
+
+* Informação "Presa" em Arquivos (PDFs/Word): Superada pela Usabilidade/PLN. O `<<Serviço de RAG e IA>>`, consultando o `<<Banco Vetorial>>`, permite consultas complexas em segundos, transformando documentos estáticos em conhecimento acessível via linguagem natural.
+
+* Sem SLAs Definidos (Tolerância a Falhas): Mitigada pela arquitetura de Microserviços Desacoplados. A falha de um serviço não derruba a plataforma, e a separação dos bancos de produção (`noSQL`) do banco de análise (`Data Warehouse`) garante a performance e a base para o monitoramento formal de disponibilidade.
 
 ---
 
@@ -860,7 +1413,265 @@ _(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
 ---
 
 # 7. Simulação do Sistema Novo
-_(Apresente a simulação comparativa entre o sistema atual e o sistema novo, evidenciando as melhorias obtidas nos RNFs selecionados.)_
+
+## 7.1 Requisito Não Funcional: Segurança
+
+&nbsp;&nbsp;&nbsp;&nbsp;A segurança da informação é um pilar crítico na operação do PMO do Metrô-SP, especialmente considerando o caráter estratégico e confidencial dos projetos gerenciados. Documentos de alto valor, como TAPs, planos de execução e contratos, circulam entre múltiplos ambientes, como SharePoint e MIRO, que, no modelo atual, apresentam vulnerabilidades significativas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nessa seção, ocorrerá a simulação, por meio de modelos de Markov, do comportamento do sistema sob a ótica da segurança, comparando o estado AS IS, caracterizado por falhas de controle e alta exposição a riscos, com o estado TO BE, que adota táticas de segurança robustas, como Resistir, Detectar e Recuperar, como foram descritas na [seção 3.1](#31-estrutura-estática-do-modelo).
+
+&nbsp;&nbsp;&nbsp;&nbsp;As simulações evidenciam como a implementação dessas táticas altera a probabilidade de ocorrência de eventos indesejados, como vazamentos, exclusões acidentais ou acessos não autorizados, resultando em uma arquitetura mais resiliente e previsível.
+
+### 7.1.1 Modelo de Simulação do Sistema Atual (AS IS)
+
+&nbsp;&nbsp;&nbsp;&nbsp;O sistema atual baseia-se em múltiplas ferramentas desconectadas e com baixa governança. A simulação de Markov representa a progressão dos estados de segurança de um documento ou sistema durante o ciclo de vida de um projeto.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Foram definidos os seguintes estados do sistema:
+
+| Estado | Descrição |
+|--------|------------|
+| **Seguro (S)** | Dados íntegros e protegidos. |
+| **Exposto (E)** | Dados vulneráveis, sujeitos a falhas ou vazamentos. |
+| **Comprometido (C)** | Ocorrência de incidente (vazamento, exclusão ou ataque). |
+
+&nbsp;&nbsp;&nbsp;&nbsp;No modelo AS IS, a segurança é frágil: não há autenticação multifatorial, logs integrados ou backups automatizados. Assim, a transição entre os estados apresenta alta probabilidade de exposição e comprometimento.
+
+**Matriz de Transição (AS IS)**
+
+| De \ Para | S | E | C |
+|-------------|---|---|---|
+| **S** | 0.50 | 0.40 | 0.10 |
+| **E** | 0.10 | 0.60 | 0.30 |
+| **C** | 0.05 | 0.15 | 0.80 |
+
+&nbsp;&nbsp;&nbsp;&nbsp;Com essa matriz, é possível concluir que:
+- Há 40% de chance de o sistema seguro se tornar exposto.  
+- Uma vez exposto, 30% das ocorrências evoluem para um incidente real.  
+- Após o comprometimento, o sistema tende a permanecer instável (80% de persistência no estado C).
+
+
+**Resultado da Simulação (AS IS)**
+
+<div align="center">
+<sub>Figura X - Convergência para o Regime Estacionário – Sistema Atual (AS IS)</sub><br>
+<img src="img/simulacao/asis_seguranca.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;O gráfico deve apresentar a evolução percentual dos estados (Seguro, Exposto e Comprometido) ao longo das simulações. Espera-se que:
+
+- O estado “Comprometido” tenda a estabilizar próximo de 45%;  
+- O estado “Seguro” fique abaixo de 30%;  
+- O estado “Exposto” oscile entre 25–30%.
+
+<div align="center">
+<sub>Figura X - Modelo de Transição de Estados (Sistema AS IS)</sub><br>
+<img src="img/simulacao/grafo_asis.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo AS IS mostra um sistema em que, uma vez comprometido, há 80% de chance de permanecer vulnerável. O fluxo de recuperação para estados “seguros” é baixo (5%), evidenciando baixa capacidade de resiliência e alta dependência de correção manual.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esses resultados demonstram que, no longo prazo, o sistema atual mantém uma alta propensão à vulnerabilidade, confirmando a fragilidade da arquitetura vigente.
+
+### 7.1.2 Modelo de Simulação do Sistema Novo (TO BE)
+
+&nbsp;&nbsp;&nbsp;&nbsp;O novo sistema propõe a integração de táticas arquiteturais de segurança, **Resistir**, **Detectar** e **Recuperar**, com mecanismos complementares:
+
+- **Resistir:** Autenticação multifatorial (MFA), criptografia em repouso e RBAC.  
+- **Detectar:** Centralização de logs, detecção de padrões anômalos e alertas automáticos.  
+- **Recuperar:** Backup automatizado, restauração de versão e trilhas de auditoria.
+
+**Matriz de Transição (TO BE)**
+
+| De \ Para | S | E | C |
+|-------------|---|---|---|
+| **S** | 0.80 | 0.18 | 0.02 |
+| **E** | 0.25 | 0.60 | 0.15 |
+| **C** | 0.40 | 0.40 | 0.20 |
+
+&nbsp;&nbsp;&nbsp;&nbsp;A aplicação das táticas reduz significativamente as chances de exposição e acelera a recuperação após incidentes:
+
+- Apenas 2% de probabilidade de um sistema seguro ser comprometido diretamente.  
+- Caso um incidente ocorra, há 40% de chance de recuperação imediata (C → S).
+
+
+**Resultado da Simulação (TO BE)**
+
+<div align="center">
+<sub>Figura X - Convergência para o Regime Estacionário – Sistema Novo (TO BE)</sub><br>
+<img src="img/simulacao/tobe_seguranca.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;O gráfico deve demonstrar que, após algumas iterações:
+
+- O estado “Seguro” estabiliza acima de 70%;  
+- O estado “Comprometido” cai para menos de 10%;  
+- O estado “Exposto” reduz-se progressivamente.
+
+<div align="center">
+<sub>Figura X - Modelo de Transição de Estados (Sistema TO BE)</sub><br>
+<img src="img/simulacao/grafo_tobe.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo TO BE evidencia uma forte retenção no estado “Seguro” (80%) e um aumento expressivo das rotas de recuperação — especialmente de “Comprometido” para “Seguro” (40%). Isso demonstra um sistema proativo e autorrecuperável, alinhado aos princípios de confidencialidade, integridade e disponibilidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esse comportamento confirma que as melhorias propostas aumentam a resiliência do sistema, diminuindo a superfície de ataque e o tempo médio de recuperação.
+
+### 7.1.3 Comparativo dos Resultados (AS IS x TO BE)
+
+<div align="center">
+<sub>Figura X - Distribuição Estacionária Comparativa – AS IS x TO BE</sub><br>
+<img src="img/simulacao/comparacao_seguranca.png" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+| Estado | AS IS (%) | TO BE (%) | Variação |
+|---------|------------|-----------|-----------|
+| **Seguro** | 12.07 | 58.17 | +46.1 |
+| **Exposto** | 32.76 | 34.00 | 1.24 |
+| **Comprometido** | 55.17 | 7.83 | -47.34 |
+
+**Análise:**  
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo TO BE mostra uma redução de 47 pontos percentuais na probabilidade de o sistema se manter em estado comprometido e mais que dobra a segurança efetiva.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Apesar de um leve aumento na taxa de estados “Expostos” (+1,24 p.p.), esse comportamento indica um sistema mais responsivo e autocorretivo. Em vez de colapsar em estado “Comprometido”, o sistema reconhece a ameaça (estado “Exposto”) e rapidamente retorna a uma condição “Segura”. Esse ciclo de detecção e recuperação é um indicativo de resiliência operacional, não de fragilidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esses resultados comprovam o impacto positivo das táticas aplicadas, refletindo ganhos diretos em confidencialidade, integridade e disponibilidade, os três pilares da segurança da informação.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A diferença entre os regimes estacionários dos dois modelos reflete mudanças estruturais na arquitetura do sistema, não apenas em medidas pontuais de mitigação.
+
+| Tática | Mudança Estrutural | Benefício Direto |
+|--------|--------------------|------------------|
+| **Resistir** | Implementação de MFA e RBAC. | Redução de acessos não autorizados. |
+| **Detectar** | Logs centralizados e alertas de anomalias. | Identificação precoce de ataques internos e externos. |
+| **Recuperar** | Backups automáticos e auditoria contínua. | Restauração rápida e comprovação de autoria. |
+
+&nbsp;&nbsp;&nbsp;&nbsp;Essas mudanças tornam o sistema proativo e resiliente, substituindo o modelo atual, reativo e vulnerável. A simulação evidencia que, sob os mesmos cenários de ataque e operação, a probabilidade de incidentes críticos reduz-se em mais de 85% no TO BE.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A simulação baseada em Cadeias de Markov permitiu demonstrar, de forma analítica, o comportamento probabilístico do sistema de segurança do PMO do Metrô-SP.
+
+&nbsp;&nbsp;&nbsp;&nbsp;No modelo AS IS, a probabilidade de falha é sistemática e persistente, refletindo a ausência de mecanismos robustos de defesa e recuperação. Já o modelo TO BE, ao adotar táticas de segurança arquiteturais, apresenta um comportamento estável e previsível, com alta taxa de disponibilidade e baixo risco de comprometimento.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Essas evidências reforçam que a evolução proposta não apenas aumenta a segurança operacional, mas também reduz custos e tempo de resposta a incidentes, viabilizando um ambiente seguro, rastreável e confiável.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Para consulta detalhada da implementação e reprodução dos resultados apresentados, o script completo de simulação encontra-se disponível no arquivo [**simulacao_seguranca.ipynb**](../simulacao-markov/simulacao_seguranca.ipynb).
+
+
+## 7.2 Requisito Não Funcional: Rastreabilidade
+
+&nbsp;&nbsp;&nbsp;&nbsp;A rastreabilidade é um requisito não funcional essencial para garantir o registro completo das ações realizadas dentro do ecossistema do PMO do Metrô-SP, permitindo auditoria e reconstrução de eventos de forma confiável. No modelo atual (AS IS), o controle de logs é feito de forma fragmentada e manual, utilizando SharePoint, Power Automate e Power BI sem integração centralizada, o que dificulta a verificação de autoria e a comprovação de responsabilidade.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta seção, é apresentada a simulação do comportamento do sistema sob a ótica da rastreabilidade, comparando o modelo **AS IS**, caracterizado por logs difusos e baixa integridade de histórico, com o modelo **TO BE**, que adota táticas arquiteturais voltadas à **registro estruturado de eventos** e **centralização de logs**, conforme descrito na [seção 3.1](#31-estrutura-estática-do-modelo).
+
+&nbsp;&nbsp;&nbsp;&nbsp;As Cadeias de Markov utilizadas simulam a probabilidade de transição entre estados do sistema — desde a inserção de um contrato até a auditoria final —, demonstrando a evolução da rastreabilidade em função das melhorias propostas.
+
+---
+
+### 7.2.1 Modelo de Simulação do Sistema Atual (AS IS)
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo **AS IS** representa o cenário atual de operação, onde o PMO utiliza múltiplas ferramentas desconectadas (SharePoint, Power Automate, Power BI e MIRO) e mantém logs de forma dispersa e incompleta. A rastreabilidade é limitada e fortemente dependente de verificações manuais.  
+
+&nbsp;&nbsp;&nbsp;&nbsp;Foram definidos os seguintes **estados** para o sistema atual:
+
+| Estado | Descrição |
+|--------|------------|
+| **Solicitação de Acesso (SA)** | Inserção ou edição de contratos pelos usuários no SharePoint. |
+| **Fluxo de Aprovação (PA)** | Encaminhamento de aprovações via Power Automate. |
+| **Log Parcial / Difuso (LP)** | Registros incompletos armazenados em planilhas ou e-mails. |
+| **Sem Log (SF)** | Ação não registrada ou perda de rastreabilidade. |
+| **Relatórios Power BI (PB)** | Consolidação de dados para visualização, sem origem rastreável. |
+| **Auditoria OK (AO)** | Auditoria concluída com sucesso (evento raro). |
+| **Auditoria Falha (AF)** | Auditoria sem trilha suficiente para validação. |
+
+**Matriz de Transição (AS IS)**
+
+| De \ Para | SA | PA | LP | SF | PB | AO | AF |
+|-------------|----|----|----|----|----|----|----|
+| **SA** | 0.00 | 0.80 | 0.15 | 0.05 | 0.00 | 0.00 | 0.00 |
+| **PA** | 0.00 | 0.05 | 0.60 | 0.10 | 0.25 | 0.00 | 0.00 |
+| **LP** | 0.00 | 0.00 | 0.60 | 0.15 | 0.15 | 0.05 | 0.05 |
+| **SF** | 0.00 | 0.00 | 0.20 | 0.10 | 0.00 | 0.00 | 0.70 |
+| **PB** | 0.00 | 0.00 | 0.20 | 0.00 | 0.60 | 0.15 | 0.05 |
+| **AO** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| **AF** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 |
+
+**Figura X - Convergência para o Regime Estacionário – Sistema Atual (AS IS)**  
+<img src="img/simulacao/evolucao_tobe_rastreabilidade.png" width="65%">  
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+**Figura X - Modelo de Transição de Estados – Sistema AS IS**  
+<img src="img/simulacao/grafo_asis_rastreabilidade.jpeg" width="65%">  
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo AS IS demonstra um ecossistema reativo, onde a falta de integração entre ferramentas e o armazenamento manual de logs reduzem drasticamente a rastreabilidade e a confiabilidade dos registros. O processo de auditoria depende de reconstruções manuais, sujeitas a erros e perda de informações críticas.
+
+---
+
+### 7.2.2 Modelo de Simulação do Sistema Novo (TO BE)
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo **TO BE** incorpora as táticas arquiteturais de rastreabilidade:  
+
+- **Registrar eventos:** criação de logs estruturados contendo autor, timestamp e contexto.  
+- **Centralizar logs:** consolidação dos registros em uma base unificada, garantindo padronização e sincronização entre módulos.  
+
+| Estado | Descrição |
+|--------|------------|
+| **Solicitação de Acesso (SA)** | Criação ou edição de contratos no SharePoint. |
+| **Fluxo de Aprovação (PA)** | Encaminhamento de aprovações no Power Automate. |
+| **Registro Completo (RC)** | Log estruturado contendo autor, timestamp e contexto. |
+| **Central de Logs Unificada (CL)** | Base integrada que armazena e sincroniza eventos de múltiplas ferramentas. |
+| **Relatórios Power BI (PB)** | Visualizações vinculadas às fontes originais de dados. |
+| **Auditoria OK (AO)** | Auditoria concluída com trilha completa e validada. |
+| **Auditoria Falha (AF)** | Auditoria sem trilha suficiente (residual). |
+
+**Matriz de Transição (TO BE)**
+
+| De \ Para | SA | PA | RC | CL | PB | AO | AF |
+|-------------|----|----|----|----|----|----|----|
+| **SA** | 0.00 | 0.75 | 0.20 | 0.00 | 0.00 | 0.00 | 0.05 |
+| **PA** | 0.00 | 0.05 | 0.55 | 0.20 | 0.15 | 0.00 | 0.05 |
+| **RC** | 0.00 | 0.00 | 0.10 | 0.55 | 0.25 | 0.10 | 0.00 |
+| **CL** | 0.00 | 0.00 | 0.00 | 0.25 | 0.50 | 0.20 | 0.05 |
+| **PB** | 0.00 | 0.00 | 0.00 | 0.25 | 0.35 | 0.35 | 0.05 |
+| **AO** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 |
+| **AF** | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 |
+
+**Figura X - Convergência para o Regime Estacionário – Sistema Novo (TO BE)**  
+<img src="img/simulacao/evolucao_asis_rastreabilidade.png" width="65%">  
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+**Figura X - Modelo de Transição de Estados – Sistema TO BE**  
+<img src="img/simulacao/grafo_tobe_rastreabilidade.jpeg" width="65%">  
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+---
+
+### 7.2.3 Comparativo dos Resultados (AS IS x TO BE)
+
+| Estado | AS IS (%) | TO BE (%) | Variação |
+|---------|------------|-----------|-----------|
+| **Auditoria OK (AO)** | 9.8 | 76.2 | +66.4 |
+| **Auditoria Falha (AF)** | 63.7 | 9.3 | -54.4 |
+| **Demais estados intermediários (LP, RC, CL, etc.)** | 26.5 | 14.5 | -12.0 |
+
+&nbsp;&nbsp;&nbsp;&nbsp;O modelo TO BE apresenta um salto expressivo de eficiência na rastreabilidade: o número de auditorias bem-sucedidas aumenta em mais de **66 pontos percentuais**, enquanto as falhas caem mais da metade.  
+
+&nbsp;&nbsp;&nbsp;&nbsp;A introdução das táticas **Registrar eventos** e **Centralizar logs** elimina gargalos do fluxo de informações, reduz perdas e garante trilhas de auditoria completas.  
+
+| Tática | Mudança Estrutural | Benefício Direto |
+|--------|--------------------|------------------|
+| **Registrar eventos** | Armazenamento automático de logs estruturados. | Atribuição clara de autoria e contexto de ações. |
+| **Centralizar logs** | Base de auditoria única e sincronizada. | Consolidação e recuperação rápida de registros. |
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esses resultados confirmam que a rastreabilidade passa a ser intrínseca à operação, aumentando a confiabilidade, a integridade dos dados e a transparência nos processos internos do PMO.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O comportamento probabilístico obtido por meio da simulação de Cadeias de Markov evidencia que as táticas aplicadas aumentam drasticamente a **transparência operacional** e a **eficiência da auditoria**.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O script completo de simulação encontra-se disponível no arquivo [**simulacao_rastreabilidade.ipynb**](../simulacao-markov/simulacao_rastreabilidade.ipynb).
 
 ---
 
