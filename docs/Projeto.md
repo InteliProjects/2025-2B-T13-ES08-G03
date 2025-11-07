@@ -1268,7 +1268,117 @@ A próxima etapa do projeto deve, portanto, focar na **recomposição arquitetur
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
-_(Descreva como a nova arquitetura elimina as vulnerabilidades e implementa melhorias técnicas e de negócio.)_
+Esta seção detalha a arquitetura técnica do sistema TO BE, apresentando os componentes, suas responsabilidades e como atendem aos Requisitos Não Funcionais (RNFs) críticos: **Segurança**, **Rastreabilidade** e **Usabilidade/PLN**. Abaixo, está apresentado o diagrama de componentes da arquitetura do sistema novo:
+
+<div align="center">
+<sub>Figura X - Diagrama de Componentes do Sistema Novo </sub><br>
+<img src="img/diagrama_componentes.jpeg" width="65%"><br>
+<sup>Fonte: Material produzido pelos autores (2025) </sup>
+</div>
+
+## Componentes da Arquitetura
+
+A arquitetura proposta adota o padrão de **Microserviços**, desacoplando responsabilidades e permitindo escalabilidade, manutenibilidade e tolerância a falhas. A tabela a seguir mapeia cada componente, sua responsabilidade principal e o(s) RNF(s) que ele atende:
+
+| Componente | **Responsabilidade Chave** | **RNF Suportado** |
+| :--- | :--- | :--- |
+| `<<Frontend do Sistema>>` | Aplicação web principal (SPA). Interface para visualização de projetos, dashboards, consultas e navegação geral. | Usabilidade |
+| `<<Aplicação Modo Estúdio>>` | Aplicação web separada para edição colaborativa de projetos. Substitui o MIRO com captura de dados estruturados em campos guiados. | Usabilidade |
+| `<<API Gateway>>` | Ponto único de entrada. Roteia requisições, valida tokens, aplica rate limiting e registra logs de acesso. | Segurança, Rastreabilidade |
+| `<<Serviço de Autenticação>>` | Gerencia login, emite tokens JWT, integra com Azure AD, aplica MFA e controla sessões. | Segurança |
+| `<<Serviço de Autorização>>` | Implementa RBAC (Role-Based Access Control). Valida permissões de acesso a recursos baseado em papéis de usuário. | Segurança |
+| `<<Serviços Gerais>>` | Microsserviços de negócio para operações CRUD (Criação, Leitura, Atualização, Deleção) de projetos, portfólios e contratos. | Rastreabilidade |
+| `<<Serviço do Modo Estúdio>>` | Backend dedicado ao Modo Estúdio. Processa dados de edição, gera o TAP automaticamente via IA e persiste informações estruturadas. | Usabilidade/PLN |
+| `<<Copiloto de IA>>` | Assistente inteligente integrado ao Modo Estúdio. Oferece sugestões em tempo real baseadas em projetos similares e valida dados. | Usabilidade/PLN |
+| `<<Serviço de Geração e Envio de Relatórios>>` | Gera relatórios consolidados de portfólio e projetos específicos (exceto TAP). Envia por e-mail ou disponibiliza para download. | Usabilidade |
+| `<<Serviço de RAG e IA>>` | Implementa Retrieval-Augmented Generation. Processa perguntas em linguagem natural, busca contexto relevante e gera respostas. | Usabilidade/PLN |
+| `<<Cache>>` | Armazena logs de ações do usuário para análise de comportamento suspeito em tempo real.  | Segurança, Rastreabilidade |
+| `<<noSQL>>` | **Banco de Estado.** Fonte da verdade principal. Armazena dados estruturados de projetos, portfólios, contratos, usuários e configurações. | Rastreabilidade |
+| `<<noSQL>>` | **Banco de Logs.** Armazena histórico imutável de eventos e ações do sistema. Garante auditoria completa e não-repúdio. | Rastreabilidade, Segurança |
+| `<<Bucket>>` | Armazena documentos (PDFs, TAPs gerados, anexos). Criptografia em repouso e em trânsito. Backup automatizado. | Segurança, Rastreabilidade |
+| `<<Banco Vetorial>>` | Armazena embeddings de documentos e dados para busca semântica. Alimenta o Serviço de RAG. | Usabilidade/PLN |
+| `<<Serviço de Extração de dados via CRON JOB>>` | Função agendada para iniciar o ciclo de processamento de dados para o BI. | Rastreabilidade |
+| `<<ETL dos dados gerais>>` | Processo de Extração, Transformação e Carga para preparar dados para análise gerencial. | Rastreabilidade |
+| `<<Data Warehouse>>` | Consolida dados históricos e agregados para análises complexas e dashboards de BI. | Usabilidade |
+| `<<Serviço de BI>>` | Ferramenta de visualização de dados (Power BI). Consome dados do Data Warehouse para gerar dashboards executivos e relatórios visuais. | Usabilidade |
+
+## Fluxos de Interação entre Componentes
+
+Os fluxos a seguir descrevem as principais interações entre componentes, organizados por categoria funcional.
+
+### Fluxos de Apresentação e Autenticação
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço de Autenticação>>`:** Usuário faz login. O serviço valida credenciais (Azure AD + MFA) e retorna token JWT.
+
+* **`<<Aplicação Modo Estúdio>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço de Autenticação>>`:** Usuário acessa o Modo Estúdio. Autenticação separada garante controle de acesso específico.
+
+* **`<<API Gateway>>` $\rightarrow$ `<<Serviço de Autorização>>`:** Toda requisição autenticada passa por validação de permissões (RBAC) antes de ser roteada.
+
+### Fluxos de Serviços de Negócio
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviços Gerais>>` $\rightarrow$ `<<noSQL>>`:** Operações CRUD (criar, ler, atualizar, deletar) de projetos, portfólios e contratos.
+
+* **`<<Serviços Gerais>>` $\rightarrow$ `<<noSQL>>` (Banco de Logs):** Toda operação de escrita gera evento registrado no banco de logs para auditoria.
+
+* **`<<Serviços Gerais>>` $\rightarrow$ `<<Cache>>`:** Registro de ações do usuário para rastreamento e identificação de comportamento suspeito.
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço de Geração e Envio de Relatórios>>` $\rightarrow$ `<<Bucket>>`:** Usuário solicita relatório consolidado de portfólio. Serviço gera PDF e armazena no Bucket.
+
+### Fluxos de Edição Colaborativa (Modo Estúdio)
+
+* **`<<Aplicação Modo Estúdio>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço do Modo Estúdio>>` $\rightarrow$ `<<noSQL>>`:** Usuário edita dados de projeto em campos estruturados. Dados são persistidos em tempo real.
+
+* **`<<Aplicação Modo Estúdio>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Copiloto de IA>>`:** Durante a edição, o Copiloto oferece sugestões inteligentes baseadas em histórico de projetos similares.
+
+* **`<<Aplicação Modo Estúdio>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço do Modo Estúdio>>`:** Usuário finaliza edição e solicita geração do TAP. O **Serviço do Modo Estúdio** processa os dados estruturados, utiliza templates e IA para gerar o documento TAP automaticamente.
+
+* **`<<Serviço do Modo Estúdio>>` $\rightarrow$ `<<Bucket>>`:** TAP gerado é armazenado no Bucket como PDF.
+
+* **`<<Serviço do Modo Estúdio>>` $\rightarrow$ `<<noSQL>>` (Banco de Logs):** Ação de geração de TAP é registrada para auditoria.
+
+### Fluxos de RAG e Processamento de Linguagem Natural
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<API Gateway>>` $\rightarrow$ `<<Serviço de RAG e IA>>`:** Usuário faz pergunta em linguagem natural via chatbot.
+
+* **`<<Serviço de RAG e IA>>` $\rightarrow$ `<<Banco Vetorial>>`:** Busca semântica por contexto relevante em documentos indexados.
+
+* **`<<Serviço de RAG e IA>>` $\rightarrow$ `<<noSQL>>`:** Consulta dados estruturados (projetos, KPIs, riscos) para complementar contexto.
+
+* **`<<Serviço de RAG e IA>>` $\rightarrow$ `<<Frontend do Sistema>>`:** Retorna resposta com citações de fontes (links para documentos no Bucket).
+
+* **`<<Serviço de RAG e IA>>` $\rightarrow$ `<<Cache>>`:** Registra a consulta para análise de comportamento e detecção de anomalias.
+
+* **`<<Bucket>>` $\rightarrow$ `<<Banco Vetorial>>`:** **Migração de Conteúdo (ETL de Documentos).** Um processo de backend extrai o texto dos documentos no Bucket, cria os embeddings vetoriais e carrega esses vetores no Banco Vetorial. Esta é a fonte de conhecimento da IA.
+
+### Fluxos de Analytics e BI
+
+* **`<<Serviço de Extração de dados via CRON JOB>>` $\rightarrow$ `<<ETL dos dados gerais>>`:** Gatilho para início do processo ETL (ex: execução diária).
+
+* **`<<ETL dos dados gerais>>` $\rightarrow$ `<<noSQL>>`:** Extração (Read) dos dados de produção para cópia e transformação.
+
+* **`<<ETL dos dados gerais>>` $\rightarrow$ `<<Data Warehouse>>`:** Carga (Write) de dados transformados prontos para análise.
+
+* **`<<Serviço de BI>>` $\rightarrow$ `<<Data Warehouse>>`:** Consultas analíticas para gerar dashboards e relatórios gerenciais.
+
+* **`<<Frontend do Sistema>>` $\rightarrow$ `<<Serviço de BI>>`:** Usuário acessa dashboards embarcados na interface principal.
+
+
+
+
+
+A nova arquitetura elimina as vulnerabilidades do sistema AS IS (Arquitetura Fragmentada e Processos Manuais) por meio da implementação direta dos RNFs, resultando em ganhos imediatos de eficiência e segurança.
+
+* Perda de Dados Estruturados (MIRO/PDF): Eliminada pela centralização da Fonte da Verdade no `<<noSQL>>` e `<<Data Warehouse>>`. Os dados são capturados estruturados pela `<<Aplicação Modo Estúdio>>`, garantindo que sejam consultáveis e utilizáveis para Machine Learning e BI.
+
+* Processos Manuais Intensivos (Criação de TAP/Relatórios): Resolvida pela automação. O `<<Copiloto de IA>>` e o `<<Serviço do Modo Estúdio>>` na geração do TAP reduzem tarefas manuais em até 80%, liberando centenas de horas do PMO.
+
+* Ausência de Rastreabilidade (Logs Dispersos): Corrigida pela implementação completa do RNF Rastreabilidade. O `<<noSQL>>` (Banco de Logs) e o `<<Cache>>` (para rastreio de comportamento) garantem que 100% das ações tenham uma trilha de auditoria completa e centralizada, essencial para o compliance LGPD.
+
+* Segurança Frágil (Acesso Manual): Solucionada pelo Zero-Trust. O `<<Serviço de Autenticação>>` (SSO/MFA) e o `<<API Gateway>>` (RBAC) impõem controle de acesso automatizado e granular, substituindo a falha do controle manual e aumentando a detecção de ameaças.
+
+* Informação "Presa" em Arquivos (PDFs/Word): Superada pela Usabilidade/PLN. O `<<Serviço de RAG e IA>>`, consultando o `<<Banco Vetorial>>`, permite consultas complexas em segundos, transformando documentos estáticos em conhecimento acessível via linguagem natural.
+
+* Sem SLAs Definidos (Tolerância a Falhas): Mitigada pela arquitetura de Microserviços Desacoplados. A falha de um serviço não derruba a plataforma, e a separação dos bancos de produção (`noSQL`) do banco de análise (`Data Warehouse`) garante a performance e a base para o monitoramento formal de disponibilidade.
 
 ---
 
