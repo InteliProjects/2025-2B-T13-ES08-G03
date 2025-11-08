@@ -3,7 +3,7 @@
     <img src="./assets/logo_inteli_metro.png" 
          alt="Imagem com a logotipo do Metrô e do Inteli" 
          border="0" 
-         style="max-width: 600px; width: 100%; height: auto;">
+         style="max-width: 450px; width: 100%; height: auto;">
   </a>
 </div>
 
@@ -173,16 +173,16 @@ Esta seção mostra como foi a gestão de projetos em cada uma das sprints.
 
 ## 2.1 Sprint 1
 
-## Pontos Fortes
+### Pontos Fortes
 
 A equipe demonstrou boa sinergia na **tomada de decisões relacionadas às tarefas**, garantindo que todos estivessem de acordo com o que seria desenvolvido. Esse alinhamento facilitou o planejamento inicial e evitou conflitos sobre prioridades e responsabilidades. A clareza nos objetivos gerais também contribuiu para um ambiente de trabalho cooperativo, reforçando o comprometimento do grupo com as metas da sprint.
 
-## Pontos Fracos
+### Pontos Fracos
 
 &emsp;Durante o andamento da sprint, surgiram **dificuldades de comunicação e acompanhamento** das atividades dos demais membros. Parte desse problema ocorreu devido a **ferramentas que não estavam funcionando adequadamente**, comprometendo a visibilidade do progresso da equipe.
 &emsp;Além disso, a **divisão das tarefas em artefatos completos** dificultou o entendimento sobre o que cada integrante estava fazendo em tempo real, reduzindo a integração entre as partes e a possibilidade de apoio mútuo durante o desenvolvimento.
 
-## Sugestões de Melhorias
+### Sugestões de Melhorias
 
 &emsp;Para as próximas sprints, recomenda-se implementar as seguintes ações:
 
@@ -194,8 +194,33 @@ A equipe demonstrou boa sinergia na **tomada de decisões relacionadas às taref
 
 ## 2.2 Sprint 2
 
-_conteúdo_
-**Nota:** Insira informações sobre mudanças realizadas.
+### Pontos Fortes
+
+&emsp;Nesta sprint, a equipe apresentou melhor evolução na organização das atividades e na gestão do tempo, resultado direto das melhorias implementadas após a Sprint 1. As reuniões de alinhamento mais frequentes e o uso consistente das ferramentas de acompanhamento permitiram maior clareza sobre o andamento das tarefas e facilitaram a identificação de gargalos antes que se tornassem problemas críticos.
+
+&emsp;Outro ponto de destaque foi a capacidade de adaptação diante de incertezas técnicas, especialmente relacionadas ao artefato de simulação. Apesar das dificuldades iniciais de compreensão do artefato, as conversas com o professor Reginaldo foram fundamentais para esclarecer dúvidas e redirecionar o foco da equipe. Essa troca promoveu um avanço significativo no entendimento dos requisitos e consolidou uma base técnica mais sólida para o desenvolvimento.
+
+&emsp;Além disso, a equipe demonstrou maturidade na gestão de conflitos e na divisão de responsabilidades, garantindo que cada membro assumisse um papel ativo na resolução de impasses e na proposição de soluções. Essa postura proativa refletiu em maior produtividade e em entregas mais consistentes.
+
+### Pontos Fracos
+
+&emsp;Apesar dos avanços, a sprint também apresentou dificuldades no entendimento inicial do artefato de simulação, o que impactou o cronograma e gerou atrasos na execução de algumas tarefas dependentes. O tempo gasto para compreender o escopo e a lógica do artefato reduziu a janela disponível para a implementação prática, forçando ajustes no backlog e replanejamento de entregas.
+
+&emsp;Houve ainda momentos de sobrecarga em determinados membros da equipe, especialmente quando as tarefas técnicas mais complexas se concentraram em poucas pessoas. Essa distribuição desigual do esforço, embora não intencional, resultou em períodos de desequilíbrio produtivo.
+
+&emsp;Por fim, a documentação do processo de simulação ainda poderia ter sido mais detalhada. A ausência de registros claros sobre as decisões técnicas e os testes realizados dificultou o repasse de conhecimento e o acompanhamento posterior das evoluções do artefato.
+
+### Sugestões de Melhorias
+
+&emsp;Com base nos aprendizados desta sprint, recomenda-se:
+
+- **Aprofundar o entendimento técnico antes do início da execução**: reservar um período específico de estudo coletivo e esclarecimento de dúvidas, especialmente quando os artefatos forem complexos ou inéditos.
+- **Manter a comunicação direta com professores**: replicar a boa prática das conversas com o professor Reginaldo, formalizando checkpoints de acompanhamento técnico.
+- **Distribuir melhor a carga de trabalho**: identificar antecipadamente as tarefas mais exigentes e redistribuí-las entre os membros, considerando as habilidades e disponibilidades individuais.
+- **Fortalecer a documentação do processo**: criar um espaço centralizado (por exemplo, uma pasta ou quadro dedicado) para registrar decisões, hipóteses de teste e resultados obtidos. Isso aumentará a rastreabilidade e facilitará futuras manutenções.
+- **Refinar a priorização no backlog**: garantir que as atividades críticas (como o entendimento do artefato) sejam priorizadas no início da sprint, minimizando o impacto de incertezas no cronograma.
+
+&emsp;De forma geral, a Sprint 2 representou um momento de aprendizado técnico e organizacional. Apesar dos desafios enfrentados com o artefato de simulação, a equipe mostrou evolução em maturidade e autonomia, transformando as dificuldades em oportunidades de melhoria contínua. O apoio do professor Reginaldo foi um ponto de virada para o avanço do grupo, e as práticas aprimoradas de comunicação e gestão de tarefas indicam que a equipe está consolidando um modelo de trabalho mais estruturado e eficiente para as próximas sprints.
 
 ## 2.3 Sprint 3
 

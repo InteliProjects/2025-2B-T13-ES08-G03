@@ -1,0 +1,118 @@
+# =========================
+# 🚫 Sistema operacional
+# =========================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+Icon?
+*.swp
+*.swo
+*.tmp
+
+# =========================
+# 🧪 Python / Jupyter
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+*.log
+*.sqlite3
+.ipynb_checkpoints/
+.env
+.venv
+venv/
+ENV/
+env/
+*.ipynb_convert
+.mypy_cache/
+.pytest_cache/
+coverage/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.cache/
+*.pkl
+
+# =========================
+# 💻 Node / JS / Web
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+pnpm-lock.yaml
+dist/
+build/
+.cache/
+.next/
+out/
+*.tsbuildinfo
+
+# =========================
+# ⚙️ VSCode / JetBrains / Outros
+# =========================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# =========================
+# 📚 Documentação
+# =========================
+*.pdf
+*.docx
+*.odt
+*.pptx
+*.rtf
+*.bak
+*.tmp
+*.swp
+*.swo
+*.old
+~$*
+
+# =========================
+# 🖼️ Imagens geradas
+# =========================
+*.svg.tmp
+*.bak.png
+*.bak.jpg
+
+# =========================
+# 📊 Dados temporários
+# =========================
+*.csv~
+*.xlsx~
+*.json~
+*.dat
+*.log
+*.out
+
+# =========================
+# 🧩 Ambiente de Dev Containers / Docker
+# =========================
+docker-compose.override.yml
+*.env.local
+*.env.development
+*.env.production
+*.env.test
+
+# =========================
+# 🧠 Outros comuns
+# =========================
+*.bak
+*.lock
+*.orig
+*.rej
+*.DS_Store
