@@ -1266,20 +1266,13 @@ A próxima etapa do projeto deve, portanto, focar na **recomposição arquitetur
 
 ---
 
-# 6. Especificação da Solução Técnica do Sistema Novo
-
-&nbsp;&nbsp;&nbsp;&nbsp;Esta seção detalha a **arquitetura e os componentes técnicos** do sistema novo (TO-BE) que solucionam as **vulnerabilidades e limitações** identificadas no diagnóstico do sistema atual (Seção 5).  
-&nbsp;&nbsp;&nbsp;&nbsp;O objetivo é especificar **como a nova solução foi desenhada** para atender aos requisitos de Rastreabilidade, Segurança e Usabilidade/PLN de forma robusta, integrada e escalável, transformando as **causas dos defeitos** em **oportunidades de evolução arquitetural**.
-
----
-
-## 6.1 Revisão do Mapa de RNFs do Sistema Novo (TO-BE)
+## 5.4 Revisão do Mapa de RNFs do Sistema Novo (TO-BE)
 
 Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na visão do sistema futuro (TO-BE), detalhando as melhorias esperadas, os controles planejados e os benefícios operacionais e estratégicos. O objetivo é demonstrar como a nova arquitetura soluciona as vulnerabilidades identificadas no diagnóstico AS-IS.
 
 ---
 
-### 6.1.1 Mapa Consolidado de RNFs do Sistema Novo
+### 5.4.1 Mapa Consolidado de RNFs do Sistema Novo
 
 #### RNF 1: Rastreabilidade
 
@@ -1332,7 +1325,7 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 
 ---
 
-### 6.1.2 Matriz de Benefícios Esperados
+### 5.4.2 Matriz de Benefícios Esperados
 
 | **RNF** | **Benefício de Negócio** | **Benefício Operacional** | **Benefício Estratégico** |
 |---|---|---|---|
@@ -1342,7 +1335,7 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 
 ---
 
-### 6.1.3 Controles Planejados e Suas Capacidades
+### 5.4.3 Controles Planejados e Suas Capacidades
 
 #### Controles de Rastreabilidade (TO-BE)
 
@@ -1390,7 +1383,7 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 
 ---
 
-### 6.1.4 Síntese das Melhorias por Tática Arquitetural
+### 5.4.4 Síntese das Melhorias por Tática Arquitetural
 
 | **Tática Adotada (TO-BE)** | **Status no Sistema Novo** | **Benefício Direto da Implementação** |
 |---|---|---|
@@ -1409,7 +1402,7 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 
 ---
 
-## 6.2 Táticas Arquiteturais e Componentes Adotados (TO-BE)
+## 5.5 Táticas Arquiteturais e Componentes Adotados (TO-BE)
 
 Esta seção descreve as **táticas arquiteturais** e os **componentes tecnológicos** que serão adotados na arquitetura TO-BE para solucionar as vulnerabilidades identificadas no diagnóstico AS-IS. O objetivo é detalhar **como a nova solução foi desenhada** para atender aos requisitos de Rastreabilidade, Segurança e Usabilidade/PLN de forma robusta e integrada.
 
@@ -1421,7 +1414,7 @@ Cada requisito é analisado em três dimensões, agora sob a ótica da nova arqu
 
 ---
 
-### 6.2.1 RNF 1 — Rastreabilidade: Especificação dos Componentes e Táticas (TO-BE)
+### 5.5.1 RNF 1 — Rastreabilidade: Especificação dos Componentes e Táticas (TO-BE)
 
 A arquitetura TO-BE resolve a fragmentação do sistema atual ao introduzir uma **plataforma de dados unificada e um barramento de eventos**. Todas as ações, sejam de usuários ou de sistemas automatizados, são tratadas como eventos que fluem por um pipeline de observabilidade, garantindo que nenhuma informação seja perdida.
 
@@ -1467,7 +1460,7 @@ O sistema passa a ter **observabilidade completa**, permitindo que qualquer aç�
 
 ---
 
-### 6.2.2 RNF 2 — Segurança: Especificação dos Componentes e Táticas (TO-BE)
+### 5.5.2 RNF 2 — Segurança: Especificação dos Componentes e Táticas (TO-BE)
 
 A arquitetura TO-BE adota uma abordagem de **segurança por design (Secure-by-Design)**, implementando múltiplas camadas de defesa e automação de detecção e resposta a ameaças. O modelo de **Zero Trust** é aplicado em todos os níveis, garantindo que nenhum acesso seja confiável por padrão.
 
@@ -1513,7 +1506,7 @@ O sistema passa a ter **visibilidade de segurança em tempo real**, com detecç�
 
 ---
 
-### 6.2.3 RNF 3 — Usabilidade/PLN: Especificação dos Componentes e Táticas (TO-BE)
+### 5.5.3 RNF 3 — Usabilidade/PLN: Especificação dos Componentes e Táticas (TO-BE)
 
 A arquitetura TO-BE transforma a interação com o sistema através da implementação de uma **arquitetura RAG (Retrieval-Augmented Generation)**, que combina busca vetorial e modelos de linguagem para criar um assistente cognitivo que automatiza tarefas e democratiza o acesso à informação.
 
@@ -1559,13 +1552,13 @@ O sistema passa a ter **visibilidade sobre a experiência do usuário**, permiti
 
 ---
 
-## 6.3 Justificativas Arquiteturais e Racional das Decisões
+## 5.6 Justificativas Arquiteturais e Racional das Decisões
 
 Esta seção consolida as **justificativas técnicas e de negócio** para as decisões arquiteturais tomadas na solução TO-BE, relacionando cada escolha às vulnerabilidades identificadas no diagnóstico AS-IS e às metas estratégicas do Metrô.
 
 ---
 
-### 6.3.1 Síntese dos Benefícios Estruturais
+### 5.6.1 Síntese dos Benefícios Estruturais
 
 A transição da arquitetura AS-IS para a TO-BE promove uma mudança fundamental de um sistema fragmentado e reativo para uma **plataforma integrada, inteligente e proativa**. Os benefícios estruturais podem ser agrupados em três pilares principais:
 
@@ -1577,7 +1570,7 @@ A transição da arquitetura AS-IS para a TO-BE promove uma mudança fundamental
 
 ---
 
-### 6.3.2 Impactos Esperados por RNF
+### 5.6.2 Impactos Esperados por RNF
 
 O impacto da nova arquitetura pode ser medido diretamente contra os Requisitos Não Funcionais críticos, demonstrando a resolução das dores identificadas no diagnóstico.
 
@@ -1589,7 +1582,7 @@ O impacto da nova arquitetura pode ser medido diretamente contra os Requisitos N
 
 ---
 
-### 6.3.3 Relação entre Decisões Arquiteturais e Vulnerabilidades AS-IS
+### 5.6.3 Relação entre Decisões Arquiteturais e Vulnerabilidades AS-IS
 
 | **Vulnerabilidade AS-IS** | **Decisão Arquitetural TO-BE** | **Justificativa** |
 |---|---|---|
@@ -1602,11 +1595,11 @@ O impacto da nova arquitetura pode ser medido diretamente contra os Requisitos N
 
 ---
 
-### 6.3.4 Conclusão da Especificação Técnica
+### 5.6.4 Conclusão da Especificação Técnica
 
-&nbsp;&nbsp;&nbsp;&nbsp;A especificação técnica da solução TO-BE apresentada nesta Seção 6 demonstra como a nova arquitetura não apenas **corrige as vulnerabilidades críticas** identificadas no diagnóstico AS-IS (Seção 5), mas promove uma **transformação estrutural** do PMO do Metrô.
+&nbsp;&nbsp;&nbsp;&nbsp;A especificação técnica da solução TO-BE apresentada nesta Seção 5 demonstra como a nova arquitetura não apenas **corrige as vulnerabilidades críticas** identificadas no diagnóstico AS-IS (Seção 5), mas promove uma **transformação estrutural** do PMO do Metrô.
 
-&nbsp;&nbsp;&nbsp;&nbsp;As seções 6.1 a 6.3 detalharam uma arquitetura **coesa, proativa e cognitiva**, baseada em três pilares fundamentais:
+&nbsp;&nbsp;&nbsp;&nbsp;As seções 5.4 a 5.6 detalharam uma arquitetura **coesa, proativa e cognitiva**, baseada em três pilares fundamentais:
 
 1.  **Observabilidade Total**: Através da centralização de logs, rastreamento de ponta a ponta e versionamento imutável de artefatos.
 2.  **Segurança em Camadas e Automatizada**: Através de uma abordagem Zero Trust, detecção comportamental com IA e recuperação automatizada.
@@ -1615,6 +1608,27 @@ O impacto da nova arquitetura pode ser medido diretamente contra os Requisitos N
 &nbsp;&nbsp;&nbsp;&nbsp;A implementação desta arquitetura não é apenas uma melhoria incremental; é um **salto de capacidade** que transforma o PMO de um centro de custo operacional em um **centro de inteligência estratégica**, habilitando o Metrô a operar de forma mais eficiente, segura e inteligente.
 
 &nbsp;&nbsp;&nbsp;&nbsp;As táticas e componentes especificados constituem uma solução **viável tecnicamente**, baseada em componentes maduros e comprovados da plataforma Microsoft Azure, e **alinhada com as melhores práticas** da indústria em arquitetura de software, segurança da informação e inteligência artificial aplicada.
+
+---
+
+# 6. Especificação da Solução Técnica do Sistema Novo
+
+_(Descreva como a nova arquitetura elimina as vulnerabilidades e implementa melhorias técnicas e de negócio.)_
+
+---
+
+## 6.1 Revisão do Mapa de RNFs do Sistema Novo
+_(Consolide os RNFs aprimorados, detalhando entradas, saídas e controles planejados.)_
+
+---
+
+## 6.2 Táticas Arquiteturais e Componentes Adotados
+_(Apresente as táticas e os componentes técnicos que garantem o atendimento dos RNFs.)_
+
+---
+
+## 6.3 Justificativas Arquiteturais e Racional das Decisões
+_(Relacione decisões arquiteturais às vulnerabilidades anteriores e às metas de negócio.)_
 
 ---
 
