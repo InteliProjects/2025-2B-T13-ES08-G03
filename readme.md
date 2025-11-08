@@ -46,18 +46,16 @@
 
 ## 📁 Estrutura de pastas
 
-|--> documentos<br>
-  &emsp;| --> outros <br>
-  &emsp;| documento<br>
-  &emsp;| documento<br>
-|--> imagens<br>
-|--> src<br>
-  &emsp;|--> dir<br>
-  &emsp;|--> dir<br>
-  &emsp;|--> dir<br>
-  &emsp;|--> dir<br>
-  &emsp;|--> dir<br>
-  &emsp;|--> dir<br>
+|--> docs<br>
+  &emsp;| arquitetura_final.md<br>
+  &emsp;| GestaoConfiguracao.md<br>
+  &emsp;| GestaoProjeto.md<br>
+  &emsp;| GuiaPadroesDesenvolvimento.md<br>
+  &emsp;| Index.md<br>
+  &emsp;| Manual-instalacao.md<br>
+  &emsp;| Projeto.md<br>
+  &emsp;|--> img<br>
+  &emsp;&emsp;|--> dir<br>
 | readme.md<br>
 
 
@@ -83,11 +81,15 @@ Em seguida siga as instruções presentes em nosso <a href="/documentos/manual-i
 ## 🗃 Histórico de lançamentos
 
 * 0.1.0 - 24/10/2024
-    * Artefato
-    * Artefato
-* 0.2.0 - DD/MM/2024
-    * Artefato
-    * Artefato
+    * Arquitetura do Sistema Novo - Especificação de Requisitos
+    * Arquitetura do Sistema Atual - Visão Negócio (versão 1) (Visão Arquitetural - ISO 10746)
+    * Visão Modelo Comportamental (Simulação do Atual)
+    * Gestão de Projeto e Configuração
+* 0.2.0 - 07/11/2024
+    * Avaliação dos mecanismos utilizados no sistema atual (ATAM)
+    * Especificação da solução técnica do sistema novo
+    * Simulação do sistema novo
+    * Gestão de Projetos Evolutiva
 * 0.3.0 - DD/MM/2024
     * Artefato
     * Artefato
