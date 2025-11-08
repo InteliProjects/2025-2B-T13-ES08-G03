@@ -808,7 +808,7 @@ END FUNCTION
 
 ---
 
-## 5.1 Revisão do Mapa de RNFs e Vulnerabilidades
+## 5.1 Revisão do Mapa de RNFs e Vulnerabilidades (AS-IS)
 
 Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos identificados no sistema atual, detalhando suas vulnerabilidades, controles existentes e impactos operacionais.
 
@@ -957,7 +957,7 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 
 ---
 
-## 5.2 Táticas Arquiteturais e Componentes Adotados
+## 5.2 Táticas Arquiteturais e Componentes Adotados (AS-IS)
 
 Esta seção descreve as **táticas arquiteturais** e componentes atualmente adotados no sistema, analisando como suas implementações (ou ausências) justificam as vulnerabilidades e limitações identificadas na seção 5.1.
 
@@ -1137,7 +1137,7 @@ Essas falhas estruturais justificam as vulnerabilidades descritas na seção 5.1
 
 ---
 
-## 5.3 Análise de Causas e Impactos
+## 5.3 Análise de Causas e Impactos (AS-IS)
 
 Esta seção aprofunda o diagnóstico das vulnerabilidades apresentadas nas seções anteriores, identificando **as causas sistêmicas e arquiteturais** que originam os problemas de rastreabilidade, segurança e usabilidade/PLN.
 A análise relaciona cada causa a **suas consequências diretas e indiretas** sobre o desempenho, a governança da informação e a resiliência operacional do sistema.
@@ -1263,6 +1263,351 @@ A análise consolidada evidencia que as vulnerabilidades observadas não derivam
 Essa condição gera um sistema **reativo e frágil**, no qual as ações humanas substituem o que deveria ser garantido por design.
 
 A próxima etapa do projeto deve, portanto, focar na **recomposição arquitetural baseada em integração de eventos, centralização de logs, autenticação robusta e automação cognitiva**, fundamentos que serão tratados na Seção 6 – *Proposta de Evolução Arquitetural*.
+
+---
+
+## 5.4 Revisão do Mapa de RNFs do Sistema Novo (TO-BE)
+
+Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na visão do sistema futuro (TO-BE), detalhando as melhorias esperadas, os controles planejados e os benefícios operacionais e estratégicos. O objetivo é demonstrar como a nova arquitetura soluciona as vulnerabilidades identificadas no diagnóstico AS-IS.
+
+---
+
+### 5.4.1 Mapa Consolidado de RNFs do Sistema Novo
+
+#### RNF 1: Rastreabilidade
+
+| **Aspecto** | **Descrição** |
+|---|---|
+| **Entrada** | • Ações de usuários e sistemas na nova plataforma (criação, edição, exclusão)<br>• Execução de agentes de IA (geração de relatórios, consultas PLN)<br>• Modificações em configurações de segurança e acesso<br>• Todas as chamadas de API internas e externas |
+| **Saída Esperada (TO-BE)** | • Log estruturado em JSON para cada evento, com ID de correlação<br>• Trilha de auditoria centralizada e imutável em um Data Lake<br>• Versionamento automático e granular de todos os artefatos<br>• Painel de observabilidade para consulta e análise de logs em tempo real |
+| **Controle Planejado** | • **Sistêmico e Proativo**: Implementação de um barramento de eventos que captura, padroniza e centraliza todos os logs.<br>• **Automatizado**: Uso de *Azure Monitor* e *Microsoft Sentinel* para correlação de eventos e geração de alertas.<br>• **Integrado**: Vinculação automática entre a ação (ex: `documento_editado`), o autor (usuário ou serviço) e o contexto de negócio. |
+
+**Melhorias e Benefícios:**
+
+1.  **Visibilidade de Ponta a Ponta**: Capacidade de reconstruir qualquer transação de negócio, identificando o fluxo completo de eventos.
+2.  **Auditoria Simplificada**: Redução drástica do tempo de investigação de incidentes, de horas para minutos.
+3.  **Não Repúdio**: Garantia de autoria e integridade das ações, essencial para conformidade com LGPD e governança corporativa.
+4.  **Inteligência Operacional**: Logs estruturados permitem análises de padrões de uso e otimização de processos.
+
+---
+
+#### RNF 2: Segurança
+
+| **Aspecto** | **Descrição** |
+|---|---|
+| **Entrada** | • Tentativas de acesso à plataforma e APIs<br>• Ações de manipulação de dados (leitura, escrita, exclusão)<br>• Solicitações de compartilhamento e download de documentos<br>• Execução de processos automatizados com diferentes níveis de privilégio |
+| **Saída Esperada (TO-BE)** | • Aplicação de políticas de acesso dinâmicas (Zero Trust)<br>• Detecção e bloqueio proativo de atividades suspeitas em tempo real<br>• Backups automáticos e imutáveis com plano de recuperação testado<br>• Criptografia de dados em trânsito e em repouso, com controle de chaves pelo Metrô |
+| **Controle Planejado** | • **Defesa em Profundidade**: Múltiplas camadas de segurança (MFA, WAF, Criptografia, RBAC).<br>• **Detecção Comportamental**: Uso de *Microsoft Sentinel* para analisar padrões de acesso e identificar anomalias com base em Machine Learning.<br>• **Recuperação Automatizada**: *Azure Backup* para restauração de dados e runbooks de automação para isolar ambientes comprometidos.<br>• **Governança de Dados**: *Microsoft Purview* para classificação de dados e aplicação de políticas de DLP (Data Loss Prevention). |
+
+**Melhorias e Benefícios:**
+
+1.  **Resiliência a Ataques**: Redução da superfície de ataque e capacidade de resistir a tentativas de acesso não autorizado.
+2.  **Detecção Proativa**: Identificação de ameaças antes que causem impacto significativo, saindo do modelo puramente reativo.
+3.  **Continuidade do Negócio**: Garantia de RTO/RPO baixos através de backups e planos de recuperação automatizados.
+4.  **Controle sobre Dados Sensíveis**: Fim da vulnerabilidade de arquivos estáticos (PDFs) com a aplicação de DRM (Digital Rights Management) e marcas d'água dinâmicas.
+
+---
+
+#### RNF 3: Usabilidade e Processamento de Linguagem Natural (PLN)
+
+| **Aspecto** | **Descrição** |
+|---|---|
+| **Entrada** | • Necessidade de criar um novo TAP a partir de um brainstorming<br>• Dúvidas de gestores sobre o status de um projeto<br>• Solicitação de relatórios consolidados para a diretoria<br>• Necessidade de identificar riscos ou inconsistências em múltiplos projetos |
+| **Saída Esperada (TO-BE)** | • Geração automática de rascunho do TAP a partir de dados estruturados<br>• Respostas instantâneas a consultas em linguagem natural via chatbot (ex: "Quais projetos da Linha 2 estão com desvio de cronograma?")<br>• Geração de relatórios e apresentações automatizadas com um clique<br>• Sugestões proativas de melhoria na qualidade dos dados inseridos |
+| **Controle Planejado** | • **Arquitetura RAG (Retrieval-Augmented Generation)**: Combinação de busca vetorial em uma base de conhecimento (documentos do Metrô) com o poder de um LLM (Large Language Model) para gerar respostas contextuais e precisas.<br>• **API Gateway Centralizado**: Orquestração de chamadas para diferentes serviços (Busca Vetorial, LLM, APIs de dados) para responder às solicitações do usuário.<br>• **Interface Cognitiva**: Chatbot integrado ao Microsoft Teams e à plataforma web, servindo como ponto único de interação.<br>• **Automação Inteligente**: *Power Automate* e *Azure Functions* para automatizar a geração de documentos e a atualização de status a partir das interações do usuário. |
+
+**Melhorias e Benefícios:**
+
+1.  **Eficiência Operacional Radical**: Redução de até 70% do tempo gasto em tarefas administrativas e de geração de relatórios.
+2.  **Democratização do Acesso à Informação**: Gestores e equipes obtêm respostas instantâneas sem depender do PMO.
+3.  **Inteligência de Portfólio**: Capacidade de realizar análises complexas e cruzadas que antes eram inviáveis, identificando riscos e oportunidades de forma proativa.
+4.  **Qualidade de Dados Aprimorada**: O sistema passa a atuar como um assistente, validando dados e sugerindo melhorias, elevando a confiabilidade das informações.
+
+---
+
+### 5.4.2 Matriz de Benefícios Esperados
+
+| **RNF** | **Benefício de Negócio** | **Benefício Operacional** | **Benefício Estratégico** |
+|---|---|---|---|
+| **Rastreabilidade** | • Conformidade garantida com LGPD e auditorias<br>• Redução de riscos legais e financeiros | • Investigação de incidentes em minutos<br>• Eliminação de retrabalho para reconstruir histórico | • Aumento da confiança na governança de dados<br>• Base para tomada de decisão baseada em dados verificáveis |
+| **Segurança** | • Proteção da propriedade intelectual e de dados estratégicos<br>• Garantia de continuidade do negócio | • Redução de falsos positivos com detecção inteligente<br>• Automação da resposta a incidentes | • Fortalecimento da postura de segurança da empresa<br>• Habilitação de inovações sem comprometer a segurança |
+| **Usabilidade/PLN** | • Liberação de 70% do tempo do PMO para atividades de maior valor<br>• Aceleração do ciclo de tomada de decisão | • Acesso instantâneo e autoatendimento para todos os stakeholders<br>• Redução drástica de erros manuais | • Aumento da capacidade analítica e estratégica do PMO<br>• Promoção de uma cultura orientada a dados em toda a organização |
+
+---
+
+### 5.4.3 Controles Planejados e Suas Capacidades
+
+#### Controles de Rastreabilidade (TO-BE)
+
+**O que existirá:**
+- **Azure Monitor e Log Analytics**: Para centralização, armazenamento e consulta de logs estruturados.
+- **ID de Correlação Único**: Injetado em cada transação para permitir o rastreamento de ponta a ponta.
+- **Versionamento Nativo no Azure Blob Storage**: Para todos os artefatos e documentos, garantindo um histórico imutável.
+
+**Capacidades:**
+- **Observabilidade Completa**: Visão unificada do comportamento do sistema.
+- **Auditoria Contínua**: Capacidade de gerar relatórios de auditoria a qualquer momento.
+- **Reconstrução Histórica**: Habilidade de restaurar e analisar o estado do sistema em qualquer ponto do tempo.
+
+---
+
+#### Controles de Segurança (TO-BE)
+
+**O que existirá:**
+- **Microsoft Entra ID (Azure AD)**: Para gerenciamento centralizado de identidades e aplicação de MFA e Acesso Condicional.
+- **Microsoft Sentinel**: Como SIEM/SOAR para detecção e resposta automatizada a ameaças.
+- **Azure Key Vault**: Para gerenciamento seguro de chaves de criptografia e segredos.
+- **Microsoft Purview**: Para governança, classificação e proteção de dados (DLP).
+
+**Capacidades:**
+- **Autenticação Forte e Adaptativa**: Acesso baseado em risco e contexto.
+- **Detecção e Resposta em Tempo Real**: Mitigação de ameaças antes que se tornem incidentes graves.
+- **Backups Seguros e Isolados**: Proteção contra ransomware e exclusões acidentais.
+- **Controle Total sobre a Distribuição de Documentos**: Fim da vulnerabilidade de vazamento de PDFs.
+
+---
+
+#### Controles de Usabilidade e PLN (TO-BE)
+
+**O que existirá:**
+- **Azure AI Search**: Para indexação vetorial e busca semântica sobre os documentos do Metrô.
+- **Azure OpenAI Service**: Para acesso a modelos de linguagem de ponta (GPT-4) de forma segura e privada.
+- **Azure Bot Service**: Para a criação do chatbot e sua integração com o Microsoft Teams.
+- **API Gateway**: Para orquestrar a lógica de RAG e expor um endpoint único para o front-end.
+
+**Capacidades:**
+- **Interação Intuitiva**: Usuários interagem com o sistema usando linguagem natural.
+- **Automação Cognitiva**: O sistema "entende" a intenção do usuário e automatiza tarefas complexas.
+- **Respostas Contextualizadas e Confiáveis**: As respostas do LLM são sempre baseadas nos documentos e dados do Metrô, evitando alucinações.
+- **Plataforma Extensível**: A arquitetura permite a fácil adição de novas fontes de dados e habilidades ao agente de IA.
+
+---
+
+### 5.4.4 Síntese das Melhorias por Tática Arquitetural
+
+| **Tática Adotada (TO-BE)** | **Status no Sistema Novo** | **Benefício Direto da Implementação** |
+|---|---|---|
+| **Registrar Eventos Estruturados** | Implementado (JSON via Azure Monitor) | Auditoria completa e análises operacionais ricas |
+| **Correlacionar Ações** | Implementado (ID de Correlação) | Reconstrução de 100% das transações de negócio |
+| **Centralizar Logs** | Implementado (Log Analytics Workspace) | Visão unificada e fim da fragmentação de informações |
+| **Autenticar com MFA** | Implementado (Microsoft Entra ID) | Eliminação do risco de credenciais comprometidas |
+| **Detectar Anomalias com IA** | Implementado (Microsoft Sentinel) | Detecção proativa de ameaças e redução de falsos positivos |
+| **Recuperar com Automação** | Implementado (Azure Backup + Runbooks) | RTO/RPO drasticamente reduzidos e resiliência a desastres |
+| **Estruturar Informação (Vetorização)** | Implementado (Azure AI Search) | Permite buscas semânticas e acesso inteligente à informação |
+| **Prover Interface PLN (RAG)** | Implementado (Azure OpenAI + Bot Service) | Democratiza o acesso aos dados e automatiza tarefas cognitivas |
+| **Auditar e Recuperar de Forma Ágil** | Implementado (Painéis de Observabilidade) | Autonomia para equipes de auditoria e gestão |
+| **Resistir / Detectar / Recuperar (Segurança)** | Implementado (Múltiplas Camadas) | Arquitetura segura por padrão (Secure-by-Design) |
+
+
+
+---
+
+## 5.5 Táticas Arquiteturais e Componentes Adotados (TO-BE)
+
+Esta seção descreve as **táticas arquiteturais** e os **componentes tecnológicos** que serão adotados na arquitetura TO-BE para solucionar as vulnerabilidades identificadas no diagnóstico AS-IS. O objetivo é detalhar **como a nova solução foi desenhada** para atender aos requisitos de Rastreabilidade, Segurança e Usabilidade/PLN de forma robusta e integrada.
+
+Cada requisito é analisado em três dimensões, agora sob a ótica da nova arquitetura:
+
+1.  **Monitoramento**: Como o novo sistema observará e medirá o atendimento do requisito de forma contínua e automatizada.
+2.  **Resolução (Preventiva e Reativa)**: Quais mecanismos e componentes garantirão o atendimento do requisito, prevenindo falhas e respondendo a incidentes.
+3.  **Recuperação e Tratamento de Impactos**: Como o sistema foi projetado para se recuperar de falhas e mitigar seus impactos, garantindo a continuidade do negócio.
+
+---
+
+### 5.5.1 RNF 1 — Rastreabilidade: Especificação dos Componentes e Táticas (TO-BE)
+
+A arquitetura TO-BE resolve a fragmentação do sistema atual ao introduzir uma **plataforma de dados unificada e um barramento de eventos**. Todas as ações, sejam de usuários ou de sistemas automatizados, são tratadas como eventos que fluem por um pipeline de observabilidade, garantindo que nenhuma informação seja perdida.
+
+#### A. Monitoramento do RNF
+
+| **Componente** | **Função no Sistema Novo** | **Solução da Limitação Anterior** |
+|---|---|---|
+| **Azure Monitor** | Plataforma centralizada de monitoramento que coleta, agrega e analisa logs e métricas de todos os componentes da solução (aplicação, banco de dados, APIs, infraestrutura). | Substitui o monitoramento fragmentado e manual do AS-IS, oferecendo visibilidade unificada e em tempo real de toda a plataforma. |
+| **Log Analytics Workspace** | Data Lake para logs estruturados, permitindo consultas complexas (KQL - Kusto Query Language) e retenção de longo prazo para auditoria e análise histórica. | Elimina a perda de logs e a dificuldade de rastreamento ao centralizar todos os eventos em um repositório imutável e consultável. |
+| **Application Insights** | Monitoramento de desempenho e comportamento da aplicação (APM - Application Performance Monitoring), rastreando requisições de ponta a ponta com IDs de correlação. | Permite rastrear o ciclo de vida completo de uma transação, algo impossível no sistema atual devido à falta de correlação entre eventos. |
+| **Event Hub** | Barramento de eventos de alta performance que captura e distribui eventos de múltiplas fontes para destinos de processamento e armazenamento. | Garante que nenhum evento seja perdido, mesmo em cenários de alta carga, resolvendo a vulnerabilidade de perda de informações do AS-IS. |
+
+**Capacidade Adquirida:**  
+O sistema passa a ter **observabilidade completa**, permitindo que qualquer ação seja rastreada de ponta a ponta, com logs estruturados e correlacionados, eliminando a opacidade do sistema atual.
+
+---
+
+#### B. Resolução do RNF (Preventiva e Reativa)
+
+**Táticas Arquiteturais Implementadas:**
+
+| **Tática** | **Implementação no TO-BE** | **Benefício** |
+|---|---|---|
+| **Registrar Eventos Estruturados** | Todos os eventos são registrados em formato JSON com schema padronizado, incluindo metadados como timestamp, usuário, ação, contexto de negócio e ID de correlação. | Facilita a análise automatizada e a geração de relatórios de auditoria, eliminando a ambiguidade dos logs não estruturados do AS-IS. |
+| **Correlacionar Ações** | Implementação de um ID de correlação único (Correlation ID) que é propagado por todas as chamadas de serviço, permitindo rastrear o fluxo completo de uma transação. | Permite reconstruir o histórico de qualquer operação, identificando a origem de erros ou comportamentos inesperados. |
+| **Centralizar Logs** | Todos os logs são enviados para o Log Analytics Workspace, onde são indexados e disponibilizados para consulta via dashboards e alertas. | Elimina a fragmentação de logs em múltiplas ferramentas (SharePoint, MIRO, e-mail), criando uma fonte única de verdade. |
+| **Versionar Artefatos** | Implementação de versionamento automático e imutável no Azure Blob Storage para todos os documentos e artefatos do PMO. | Garante a capacidade de recuperar qualquer versão anterior de um documento, resolvendo a vulnerabilidade de perda de histórico do MIRO. |
+
+**Componentes de Resolução:**
+
+- **Azure Functions**: Para processar eventos em tempo real e acionar ações automatizadas (ex: enviar alerta quando um documento crítico é modificado).
+- **Power Automate**: Para orquestrar workflows de negócio que dependem de eventos rastreados (ex: notificar o gestor quando um TAP é aprovado).
+
+---
+
+#### C. Recuperação e Tratamento de Impactos
+
+| **Mecanismo de Recuperação** | **Implementação** | **Capacidade Adquirida** |
+|---|---|---|
+| **Painéis de Observabilidade** | Dashboards no Azure Monitor e Power BI que exibem em tempo real o status de rastreabilidade, alertas de anomalias e métricas de auditoria. | Permite que equipes de auditoria e gestão identifiquem e resolvam problemas de rastreabilidade de forma proativa, sem depender de investigações manuais. |
+| **Alertas Automatizados** | Configuração de alertas baseados em regras (ex: "Documento confidencial acessado por usuário não autorizado") que disparam notificações e workflows de resposta. | Reduz o tempo de resposta a incidentes de horas para minutos, mitigando impactos antes que se tornem críticos. |
+| **Reconstrução de Histórico** | Capacidade de consultar o Log Analytics para reconstruir o histórico completo de qualquer artefato ou transação, incluindo quem fez o quê, quando e por quê. | Transforma auditorias de um processo manual e demorado em uma consulta de minutos, aumentando a eficiência e a confiabilidade. |
+
+---
+
+### 5.5.2 RNF 2 — Segurança: Especificação dos Componentes e Táticas (TO-BE)
+
+A arquitetura TO-BE adota uma abordagem de **segurança por design (Secure-by-Design)**, implementando múltiplas camadas de defesa e automação de detecção e resposta a ameaças. O modelo de **Zero Trust** é aplicado em todos os níveis, garantindo que nenhum acesso seja confiável por padrão.
+
+#### A. Monitoramento do RNF
+
+| **Componente** | **Função no Sistema Novo** | **Solução da Limitação Anterior** |
+|---|---|---|
+| **Microsoft Sentinel** | SIEM (Security Information and Event Management) e SOAR (Security Orchestration, Automation and Response) que coleta logs de segurança de todas as fontes, correlaciona eventos e detecta ameaças usando Machine Learning. | Substitui o monitoramento reativo e manual do AS-IS, oferecendo detecção proativa de anomalias e ameaças em tempo real. |
+| **Microsoft Defender for Cloud** | Monitoramento contínuo da postura de segurança da infraestrutura Azure, identificando vulnerabilidades e configurações inseguras. | Garante que a infraestrutura esteja sempre em conformidade com as melhores práticas de segurança, algo inexistente no AS-IS. |
+| **Unified Audit Log (Microsoft 365)** | Integrado ao Sentinel para centralizar logs de atividades do Microsoft 365, incluindo SharePoint e Teams. | Mantém a rastreabilidade de ações em ferramentas de colaboração, agora com análise automatizada de segurança. |
+
+**Capacidade Adquirida:**  
+O sistema passa a ter **visibilidade de segurança em tempo real**, com detecção automatizada de comportamentos anômalos e ameaças, saindo do modelo puramente reativo.
+
+---
+
+#### B. Resolução do RNF (Preventiva e Reativa)
+
+**Táticas Arquiteturais Implementadas:**
+
+| **Tática** | **Implementação no TO-BE** | **Benefício** |
+|---|---|---|
+| **Resistir a Ataques** | • **MFA (Multi-Factor Authentication)** obrigatório via Microsoft Entra ID.<br>• **Acesso Condicional** baseado em risco (localização, dispositivo, comportamento).<br>• **WAF (Web Application Firewall)** para proteger APIs e aplicações web.<br>• **Criptografia** de dados em trânsito (TLS 1.3) e em repouso (AES-256). | Reduz drasticamente a superfície de ataque, tornando muito mais difícil para um invasor obter acesso não autorizado. |
+| **Detectar Invasões** | • **Microsoft Sentinel** analisa logs em tempo real usando regras e Machine Learning para identificar padrões de ataque (ex: brute force, privilege escalation).<br>• **Alertas de Anomalias** baseados em comportamento do usuário (UEBA - User and Entity Behavior Analytics). | Permite detectar ataques em estágios iniciais, antes que causem danos significativos, algo impossível no AS-IS. |
+| **Recuperar de Ataques** | • **Azure Backup** com backups imutáveis e isolados (proteção contra ransomware).<br>• **Runbooks de Automação** para isolar ambientes comprometidos e restaurar serviços.<br>• **Plano de Recuperação de Desastres (DRP)** testado regularmente. | Garante RTO (Recovery Time Objective) e RPO (Recovery Point Objective) baixos, minimizando o impacto de incidentes de segurança. |
+| **Governança de Dados (DLP)** | • **Microsoft Purview** para classificação automática de dados sensíveis e aplicação de políticas de DLP.<br>• **Azure Information Protection** para aplicar marcas d'água e DRM (Digital Rights Management) em documentos. | Resolve a vulnerabilidade crítica de vazamento de PDFs, garantindo que documentos confidenciais sejam protegidos mesmo fora da plataforma. |
+
+**Componentes de Resolução:**
+
+- **Microsoft Entra ID (Azure AD)**: Gerenciamento centralizado de identidades e acessos.
+- **Azure Key Vault**: Armazenamento seguro de chaves de criptografia, certificados e segredos.
+- **Azure Policy**: Aplicação automatizada de políticas de conformidade e segurança.
+
+---
+
+#### C. Recuperação e Tratamento de Impactos
+
+| **Mecanismo de Recuperação** | **Implementação** | **Capacidade Adquirida** |
+|---|---|---|
+| **Resposta Automatizada a Incidentes** | Playbooks do Sentinel que executam ações automatizadas quando uma ameaça é detectada (ex: bloquear usuário, isolar máquina, notificar equipe de segurança). | Reduz o tempo de resposta de horas para segundos, mitigando o impacto de ataques antes que se espalhem. |
+| **Backups Imutáveis** | Backups armazenados em Azure Blob Storage com política de imutabilidade (WORM - Write Once, Read Many), protegidos contra exclusão ou modificação. | Garante a capacidade de recuperar dados mesmo em caso de ransomware ou exclusão maliciosa, resolvendo a vulnerabilidade do MIRO. |
+| **Simulações de Ataque (Red Team)** | Testes regulares de penetração e simulações de ataque para validar a eficácia dos controles de segurança. | Garante que os mecanismos de detecção e resposta funcionem conforme esperado, criando uma postura de segurança proativa. |
+
+---
+
+### 5.5.3 RNF 3 — Usabilidade/PLN: Especificação dos Componentes e Táticas (TO-BE)
+
+A arquitetura TO-BE transforma a interação com o sistema através da implementação de uma **arquitetura RAG (Retrieval-Augmented Generation)**, que combina busca vetorial e modelos de linguagem para criar um assistente cognitivo que automatiza tarefas e democratiza o acesso à informação.
+
+#### A. Monitoramento do RNF
+
+| **Componente** | **Função no Sistema Novo** | **Solução da Limitação Anterior** |
+|---|---|---|
+| **Application Insights** | Monitoramento de desempenho e uso do chatbot e das funcionalidades de PLN, rastreando métricas como tempo de resposta, taxa de sucesso e satisfação do usuário. | Permite medir a eficácia da interface PLN e identificar oportunidades de melhoria, algo inexistente no AS-IS. |
+| **Feedback Loop Integrado** | Mecanismo de coleta de feedback do usuário diretamente no chatbot (ex: "Esta resposta foi útil?"), armazenado para análise e melhoria contínua. | Cria um ciclo de melhoria contínua baseado na experiência real dos usuários. |
+| **Dashboards de Uso** | Painéis que exibem métricas de adoção, tipos de consultas mais comuns, e áreas onde o sistema está gerando mais valor. | Permite que o PMO entenda como a plataforma está sendo usada e onde focar esforços de treinamento e melhoria. |
+
+**Capacidade Adquirida:**  
+O sistema passa a ter **visibilidade sobre a experiência do usuário**, permitindo otimizações baseadas em dados reais de uso.
+
+---
+
+#### B. Resolução do RNF (Preventiva e Reativa)
+
+**Táticas Arquiteturais Implementadas:**
+
+| **Tática** | **Implementação no TO-BE** | **Benefício** |
+|---|---|---|
+| **Prover Interface de Linguagem Natural** | • **Azure Bot Service** para criar um chatbot integrado ao Microsoft Teams e à plataforma web.<br>• **Azure OpenAI Service** (GPT-4) para processar consultas em linguagem natural e gerar respostas contextuais. | Permite que usuários interajam com o sistema de forma intuitiva, sem necessidade de treinamento técnico, democratizando o acesso à informação. |
+| **Estruturar Informação (RAG)** | • **Azure AI Search** para indexação vetorial de todos os documentos do PMO (TAPs, relatórios, contratos).<br>• **Embeddings** gerados para permitir busca semântica (ex: "projetos com risco de atraso" encontra documentos mesmo sem essa palavra exata). | Transforma dados não estruturados (PDFs, documentos) em conhecimento acessível e pesquisável, resolvendo a limitação de busca do AS-IS. |
+| **Automatizar Tarefas Cognitivas** | • **Power Automate** e **Azure Functions** para automatizar a geração de documentos, atualização de status e envio de notificações com base nas interações do usuário com o chatbot. | Reduz em até 70% o tempo gasto em tarefas administrativas, liberando a equipe do PMO para atividades de maior valor. |
+| **Validar e Sugerir Melhorias** | • O LLM atua como um assistente que valida dados inseridos e sugere melhorias (ex: "Este TAP está incompleto, falta a seção de riscos"). | Melhora a qualidade dos dados e documentos, reduzindo erros e retrabalho. |
+
+**Componentes de Resolução:**
+
+- **API Gateway**: Orquestra chamadas para Azure AI Search, Azure OpenAI e APIs de dados, expondo um endpoint único para o front-end.
+- **Azure Cosmos DB**: Armazena o histórico de conversas e contexto do usuário para personalizar interações.
+- **Azure Functions**: Executa lógica de negócio e integrações com sistemas legados.
+
+---
+
+#### C. Recuperação e Tratamento de Impactos
+
+| **Mecanismo de Recuperação** | **Implementação** | **Capacidade Adquirida** |
+|---|---|---|
+| **Fallback para Atendimento Humano** | Se o chatbot não consegue responder a uma consulta, ele automaticamente encaminha para um analista do PMO, registrando a interação para melhoria futura. | Garante que o usuário sempre obtenha uma resposta, mesmo que o sistema ainda esteja aprendendo. |
+| **Retreinamento Contínuo** | Análise periódica das consultas e feedbacks para identificar lacunas no conhecimento e atualizar a base de dados vetorial. | Cria um sistema que melhora continuamente, adaptando-se às necessidades reais dos usuários. |
+| **Monitoramento de Qualidade das Respostas** | Validação humana de uma amostra de respostas do LLM para garantir precisão e evitar alucinações. | Mantém a confiabilidade das respostas, essencial para um sistema que suporta decisões estratégicas. |
+
+---
+
+## 5.6 Justificativas Arquiteturais e Racional das Decisões
+
+Esta seção consolida as **justificativas técnicas e de negócio** para as decisões arquiteturais tomadas na solução TO-BE, relacionando cada escolha às vulnerabilidades identificadas no diagnóstico AS-IS e às metas estratégicas do Metrô.
+
+---
+
+### 5.6.1 Síntese dos Benefícios Estruturais
+
+A transição da arquitetura AS-IS para a TO-BE promove uma mudança fundamental de um sistema fragmentado e reativo para uma **plataforma integrada, inteligente e proativa**. Os benefícios estruturais podem ser agrupados em três pilares principais:
+
+| Pilar do Benefício | Descrição do Benefício Estrutural |
+|---|---|
+| **Plataforma de Dados Unificada** | A criação de um repositório central de logs e dados (Data Lake/Log Analytics) e a implementação de um barramento de eventos quebram os silos de informação. Isso transforma dados antes isolados em um ativo corporativo coeso, permitindo uma visão de 360 graus das operações e projetos. |
+| **Segurança por Design (Secure-by-Design)** | A segurança deixa de ser uma camada aplicada posteriormente para se tornar um princípio fundamental do design da arquitetura (Zero Trust). A automação da detecção e resposta a ameaças cria um sistema intrinsecamente mais resiliente, que protege os ativos de informação de forma proativa. |
+| **Inteligência Cognitiva Aplicada** | A implementação da arquitetura RAG representa um salto qualitativo, movendo o sistema de um simples repositório de arquivos para um assistente cognitivo. Isso não apenas automatiza tarefas, mas amplifica a capacidade intelectual da equipe, permitindo análises e insights que eram impossíveis no modelo anterior. |
+
+---
+
+### 5.6.2 Impactos Esperados por RNF
+
+O impacto da nova arquitetura pode ser medido diretamente contra os Requisitos Não Funcionais críticos, demonstrando a resolução das dores identificadas no diagnóstico.
+
+| **RNF** | **Impacto da Solução TO-BE** |
+|---|---|
+| **Rastreabilidade** | **Impacto:** Adoção de uma **governança de dados completa e auditável**. A capacidade de rastrear cada ação de ponta a ponta e de forma automatizada elimina a ambiguidade e o risco de não conformidade. As auditorias, antes um processo manual e demorado, tornam-se um exercício de consulta a dashboards, liberando a equipe para focar na análise e não na coleta de dados. O impacto direto é um aumento drástico na confiança e na integridade dos dados que suportam as decisões estratégicas. |
+| **Segurança** | **Impacto:** Evolução de uma postura de segurança reativa para uma **estratégia de ciber-resiliência**. O sistema se torna capaz não apenas de resistir a ataques, mas de detectá-los precocemente e responder de forma automatizada, minimizando o impacto. A proteção persistente dos dados (DRM) resolve uma vulnerabilidade crítica, garantindo que a confidencialidade dos projetos do Metrô seja mantida, independentemente de onde o dado esteja. |
+| **Usabilidade/PLN** | **Impacto:** Transformação do PMO de um centro de custo operacional para um **centro de inteligência estratégica**. Ao automatizar até 70% das tarefas manuais e repetitivas, a plataforma libera a capacidade intelectual da equipe para se concentrar em análises de portfólio, otimização de investimentos e planejamento estratégico. A democratização do acesso à informação via PLN acelera a tomada de decisão em todos os níveis da organização. |
+
+---
+
+### 5.6.3 Relação entre Decisões Arquiteturais e Vulnerabilidades AS-IS
+
+| **Vulnerabilidade AS-IS** | **Decisão Arquitetural TO-BE** | **Justificativa** |
+|---|---|---|
+| Fragmentação de logs em múltiplas ferramentas | Centralização em Azure Monitor e Log Analytics | Cria uma fonte única de verdade, eliminando a perda de informações e facilitando auditorias. |
+| Falta de backup no MIRO | Azure Blob Storage com versionamento imutável | Garante recuperação de dados e proteção contra exclusões acidentais ou maliciosas. |
+| Monitoramento reativo de segurança | Microsoft Sentinel com detecção baseada em ML | Permite detecção proativa de ameaças, reduzindo o tempo de resposta de horas para minutos. |
+| Vazamento de PDFs sem controle | Microsoft Purview com DRM e DLP | Aplica proteção persistente aos documentos, mesmo fora da plataforma. |
+| 75% do tempo em tarefas manuais | Arquitetura RAG com Azure OpenAI | Automatiza tarefas cognitivas, liberando a equipe para atividades estratégicas. |
+| Busca ineficiente em documentos | Azure AI Search com busca vetorial | Permite busca semântica, encontrando informações mesmo sem palavras-chave exatas. |
+
+---
+
+### 5.6.4 Conclusão da Especificação Técnica
+
+&nbsp;&nbsp;&nbsp;&nbsp;A especificação técnica da solução TO-BE apresentada nesta Seção 5 demonstra como a nova arquitetura não apenas **corrige as vulnerabilidades críticas** identificadas no diagnóstico AS-IS (Seção 5), mas promove uma **transformação estrutural** do PMO do Metrô.
+
+&nbsp;&nbsp;&nbsp;&nbsp;As seções 5.4 a 5.6 detalharam uma arquitetura **coesa, proativa e cognitiva**, baseada em três pilares fundamentais:
+
+1.  **Observabilidade Total**: Através da centralização de logs, rastreamento de ponta a ponta e versionamento imutável de artefatos.
+2.  **Segurança em Camadas e Automatizada**: Através de uma abordagem Zero Trust, detecção comportamental com IA e recuperação automatizada.
+3.  **Acesso Cognitivo à Informação**: Através de uma arquitetura RAG que une busca vetorial e modelos de linguagem de grande escala.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A implementação desta arquitetura não é apenas uma melhoria incremental; é um **salto de capacidade** que transforma o PMO de um centro de custo operacional em um **centro de inteligência estratégica**, habilitando o Metrô a operar de forma mais eficiente, segura e inteligente.
+
+&nbsp;&nbsp;&nbsp;&nbsp;As táticas e componentes especificados constituem uma solução **viável tecnicamente**, baseada em componentes maduros e comprovados da plataforma Microsoft Azure, e **alinhada com as melhores práticas** da indústria em arquitetura de software, segurança da informação e inteligência artificial aplicada.
 
 ---
 
