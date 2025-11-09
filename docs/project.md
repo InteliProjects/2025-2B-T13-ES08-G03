@@ -2928,13 +2928,13 @@ print(f"Frustrado: {historico[-1][2]*100:.2f}%")
 > Obstruído: 41.28% <br/>
 > Frustrado: 38.53%
 
-**Diagrama de Estados (AS IS) - Mermaid**
+**Diagrama de Estados (AS IS)**
 
 <div align="center">
   <sub>Figura X - Sistema Atual</sub> <br>
 
   <img
-      src="./assets/section7/usability/diagram/tobe.png" alt="Sistema Atual" 
+      src="./assets/section7/usability/diagram/asis.png" alt="Sistema Atual" 
       style="max-width: 800px; width: 100%; height: auto;">
 
   <sup>Fonte: Material produzido pelos autores (2025).</sup>
