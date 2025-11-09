@@ -3,7 +3,7 @@
     <img src="../assets/logo_inteli_metro.png" 
          alt="Imagem com a logotipo do Metrô e do Inteli" 
          border="0" 
-         style="max-width: 450px; width: 100%; height: auto;">
+         style="width: 500px; height: auto;">
   </a>
 </div>
 
@@ -214,11 +214,11 @@
 <div align="center">
   <sub>Figura X - Título Descritivo da Imagem</sub> <br>
 
-<img 
-    src="./assets/section5/5.2_sequencies_diagrams/scheduling_appointment.png" alt="Descrição da imagem" 
-    style="max-width: 600px; width: 100%; height: auto;">
+  <img 
+      src="./assets/section5/5.2_sequencies_diagrams/scheduling_appointment.png" alt="Descrição da imagem" 
+      style="width: 600px; height: auto;">
 
-<sup>Fonte: Material produzido pelos autores (2025).</sup>
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 ```
@@ -264,14 +264,12 @@ _A utilização de um `<br>` depois do fechamento do `<sub>` é para evitar a qu
 <div align="center">
   <sub>Figura 1 - Modelo das Cinco Forças de Porter</sub> <br>
 
-<img
-src="../assets/documentation/section4/4.1.1_industry_context/porters_five_forces.png"
-alt="Diagrama das cinco forças de Porter"
-style="max-width: 600px; width: 100%; height: auto;"
+  <img
+    src="../assets/documentation/section4/4.1.1_industry_context/porters_five_forces.png"
+    alt="Diagrama das cinco forças de Porter"
+    style="width: 600px; height: auto;">
 
->
-
-<sup>Fonte: Material produzido pelos autores (2024).</sup>
+  <sup>Fonte: Material produzido pelos autores (2024).</sup>
 
 </div>
 

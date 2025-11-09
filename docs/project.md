@@ -3,7 +3,7 @@
     <img src="./assets/logo_inteli_metro.png" 
          alt="Imagem com a logotipo do Metrô e do Inteli" 
          border="0" 
-         style="max-width: 450px; width: 100%; height: auto;">
+         style="width: 500px; height: auto;">
   </a>
 </div>
 
@@ -285,13 +285,13 @@ O sistema agrega valor através de cinco pilares: conecta projetos aos objetivos
 #### Processos de negócio e fluxos críticos suportados
 
 <div align="center">
-  <sub>Figura - Fluxo Macro do Processo</sub> 
+  <sub>Figura - Fluxo Macro do Processo</sub>
 
-  <img 
+<img 
       src="./assets/section2/business_drivers/macro_proccess.png" alt="Fluxo Macro do Processo" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -302,11 +302,11 @@ O processo inicia com definição estratégica e priorização através de anál
 <div align="center">
   <sub>Figura - Vulnerabilidades Críticas</sub> <br>
 
-  <img 
+<img 
       src="./assets/section2/business_drivers/critical_vulnerability.png" alt="Vulnerabilidades Críticas" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -317,11 +317,11 @@ O mapa MIRO exportado em PDF perde toda estrutura de dados, impossibilitando ML 
 <div align="center">
   <sub>Figura - Fluxo Detalhado Criação de Projeto</sub> <br>
 
-  <img 
+<img 
       src="./assets/section2/business_drivers/project_creation.png" alt="Fluxo Detalhado Criação de Projeto" 
-      style="max-width: 300px; width: 100%; height: auto;">
+      style="width: 300px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -338,7 +338,6 @@ O mapa MIRO exportado em PDF perde toda estrutura de dados, impossibilitando ML 
 | Prazo reporte mensal      | Dia 10 de cada mês                                                          |
 
 </div>
-
 
 **Vulnerabilidades:** Atrasos frequentes no preenchimento mensal (decisões com dados incompletos), processo demorado de criação de TAP, configuração manual de acessos, horas significativas consolidando relatórios. Ausência de métricas formais: sem registro de tempo de resposta, SLA de disponibilidade, integridade de dados, ou rastreamento de falhas.
 
@@ -365,11 +364,11 @@ Desafios: custos operacionais crescentes (energia), pressão por sustentabilidad
 <div align="center">
   <sub>Figura - Matriz de Risco</sub> <br>
 
-  <img 
+<img 
       src="./assets/section2/risk_matrix.png" alt="Matriz de Risco" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -472,7 +471,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 #### Elementos do Sitema Envolvidos
 
-
 <div align="center">
 
 | **Elemento**                    | **Função**                               | **Relação com Rastreabilidade**                                      |
@@ -484,7 +482,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 | **Usuários (Líderes, PMO, TI)** | Executam inserções, aprovações e uploads | Devem ser vinculados a cada ação registrada.                         |
 
 </div>
-
 
 #### Estrutura e Conexão entre os Elementos
 
@@ -505,11 +502,11 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 <div align="center">
   <sub>Figura - Modelo de Táticas Arquiteturais: Rastreabilidade</sub> <br>
 
-  <img 
+<img 
       src="./assets/section3/traceability.png" alt="Modelo de Táticas Arquiteturais: Rastreabilidade" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -575,7 +572,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 #### Elementos do Sistema Envolvidos (Modelo Atual - AS IS)
 
-
 <div align="center">
 
 | **Elemento**                     | **Função**                          | **Relação com (In)Segurança**                                                                                           |
@@ -586,7 +582,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 | **Usuários (PMO, Stakeholders)** | Criam, acessam e gerenciam dados    | O acesso é amplo e baseado em confiança. Risco de erro humano, exclusão acidental ou vazamento intencional.             |
 
 </div>
-
 
 #### Estrutura e Conexão entre os Elementos
 
@@ -606,11 +601,11 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 <div align="center">
   <sub>Figura - Modelo de Táticas Arquiteturais: Segurança</sub> <br>
 
-  <img 
+<img 
       src="./assets/section3/security.png" alt="Modelo de Táticas Arquiteturais: Segurança" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div><br>
 
@@ -650,7 +645,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 #### Elementos do Sistema Envolvidos (Modelo Atual - AS IS)
 
-
 <div align="center">
 
 | **Elemento**                     | **Função**                     | **Relação com (Baixa) Usabilidade**                                                                                                |
@@ -662,7 +656,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 | **Usuários (PMO, Stakeholders)** | Executores do processo         | Alta carga cognitiva. Precisam operar múltiplas ferramentas e realizar tarefas manuais de baixo valor (copiar e colar).            |
 
 </div>
-
 
 #### Estrutura e Conexão entre os Elementos
 
@@ -682,11 +675,11 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 <div align="center">
   <sub>Figura - Modelo de Táticas Arquiteturais: Usabilidade e PLN</sub> <br>
 
-  <img 
+<img 
       src="./assets/section3/usability.png" alt="Modelo de Táticas Arquiteturais: Usabilidade e PLN" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -728,7 +721,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 #### Cenários de Simulação
 
-
 <div align="center">
 
 | **Cenário**                             | **Descrição da Situação**                                    | **Comportamento Atual (AS IS)**                                                             | **Comportamento Desejado (TO BE)**                                                                           | **Indicadores Observados / Esperados**                                                                       |
@@ -739,7 +731,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 | **4. Falha de recuperação de contrato** | Após erro em fluxo, um contrato é substituído indevidamente. | Não há cópia automática; restauração manual e incompleta.                                   | Controle de versão ativo, restauração automatizada e vinculação ao ID do usuário.                            | % de versões recuperáveis (↑), tempo médio de restauração (↓), perda de dados (↓).                           |
 
 </div>
-
 
 **Cenário 1: Acesso simultâneo a contrato**
 
@@ -781,7 +772,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 #### Cenários de Simulação
 
-
 <div align="center">
 
 | **Cenário**                                       | **Descrição da Situação**                                                                                                                                    | **Comportamento Atual (AS IS)**                                                                              | **Comportamento Desejado (TO BE)**                                                                                                                                                                                            | **Indicadores Observados / Esperados**                                                                                              |
@@ -792,7 +782,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 | **4. Ataque ao Chatbot (PLN)**                    | Um usuário (interno ou externo) tenta usar o chatbot para extrair dados sensíveis em massa (ex: "liste todos os engenheiros", "mostre todos os orçamentos"). | N/A (Funcionalidade inexistente).                                                                            | (Tática: Resistir) O chatbot aplica regras de autorização (RBAC) às queries. (Tática: Detectar) O sistema identifica queries de alta frequência ou que tentam "forçar" o acesso (injeção de prompt) e bloqueia o usuário/IP.  | % de queries fraudulentas bloqueadas (↑), Taxa de falsos positivos (↓), % de queries sensíveis registradas para auditoria (↑ 100%). |
 
 </div>
-
 
 **Cenário 1: Exclusão de dados (Maliciosa ou Acidental)**
 
@@ -832,7 +821,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 #### Cenários de Simulação
 
-
 <div align="center">
 
 | **Cenário**                            | **Descrição da Situação**                                                                                      | **Comportamento Atual (AS IS)**                                                                                                                                                                                                     | **Comportamento Desejado (TO BE)**                                                                                                                                                                                          | **Indicadores Observados / Esperados**                                                                                        |
@@ -843,7 +831,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 | **4. Consulta Ambigua (PLN)**          | Um usuário digita no chatbot apenas: "Qual o status?"                                                          | N/A.                                                                                                                                                                                                                                | O sistema (Tática 3) não retorna um erro. Ele usa o contexto do usuário para perguntar: "Você gostaria de saber o status de qual projeto? Seus projetos mais recentes são: 1. [Linha 4], 2. [Linha 2], 3. [Linha 15]."      | Taxa de sucesso da tarefa (↑), Nível de frustração do usuário (↓), Nº de interações para completar a tarefa (minimizado).     |
 
 </div>
-
 
 **Cenário 1: Formalização de Novo Projeto**
 
@@ -929,7 +916,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 </div>
 
-
 ### 4.1.1 Diagrama Conceitual da Arquitetura TO BE (Visão Lógica)
 
 &emsp;O diagrama representa a arquitetura de **Microservices** para integrar o Agente de IA, desacoplando-o da camada de dados legada (SharePoint).
@@ -937,11 +923,11 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 <div align="center">
   <sub>Figura - Diagrama de Arquitetura do Sistema TO BE</sub> <br>
 
-  <img 
+<img 
       src="./assets/section4/new_system_architecture.png" alt="Diagrama de Arquitetura do Sistema TO BE" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -953,7 +939,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 ### 4.2.1 Justificativa da Seleção de RNFs Críticos (Business Drivers / ISO/IEC 25010)
 
-
 <div align="center">
 
 | RNF Crítico (ISO/IEC 25010)             | Justificativa Estratégica e Riscos (Workshop/TAP)                                                                                                                                                                                                                                                                                                                                        |
@@ -964,11 +949,9 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 </div>
 
-
 ### 4.2.2 Melhoria da Usabilidade e Ganhos Esperados (Visão de Desenvolvimento e Implementação)
 
 &emsp;O novo sistema atua como um **controlador em Malha Fechada**, mitigando riscos por meio da automação de RNFs.
-
 
 <div align="center">
 
@@ -980,9 +963,7 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 </div>
 
-
 ### 4.2.3 Análise de Trade-offs Arquiteturais
-
 
 <div align="center">
 
@@ -993,11 +974,9 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 
 </div>
 
-
 ## 4.3 Plano de Validação do Sistema Novo
 
 &emsp;A validação do TO BE será focada na mensuração dos RNFs críticos, provando que o sistema migrou para o controle de Malha Fechada.
-
 
 <div align="center">
 
@@ -1008,7 +987,6 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
 | **Conformidade (Taxa de Atraso)**    | Taxa de atraso de _report_ mensal de status: **\~25%** (Inferida de relatórios internos do Metrô-SP, 2024). | **Meta:** Reduzir a taxa de atraso em **70%** via alertas proativos e preenchimento _inline_ via chat (PLN).            | **Ferramentas:** Power BI (lendo o _log_ de status) e Log de atividades do Agente de IA.                      |
 
 </div>
-
 
 ### 4.3.1 Análise Preditiva de Riscos (Pseudocódigo Simples)
 
@@ -1041,7 +1019,6 @@ END FUNCTION
 
 &emsp;A arquitetura proposta garante a transição do Metrô para um sistema **escalável, seguro e inteligente**.
 
-
 <div align="center">
 
 | Etapa                                       | Foco Arquitetural (ISO/IEC 10746 - Visão de Implementação)                                                                                                                                                          |
@@ -1051,7 +1028,6 @@ END FUNCTION
 | **Fase 3 (Expansão)**                       | **Análise Preditiva e Simulação de Portfólio:** Utilizar **Machine Learning** no Agente de IA para simular portfólios e monitorar riscos externos, consolidando a arquitetura como um _hub_ de decisão estratégica. |
 
 </div>
-
 
 ---
 
@@ -1072,7 +1048,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 
 #### RNF 1: Rastreabilidade
 
-
 <div align="center">
 
 | **Aspecto**            | **Descrição**                                                                                                                                                                                                                                                    |
@@ -1083,7 +1058,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 | **Controle Existente** | • **Manual e reativo**: verificação posterior através de consultas ao histórico do SharePoint<br>• **Limitado**: logs do Power Automate em planilhas isoladas<br>• **Não sistêmico**: dependência de investigação manual para rastrear origem de inconsistências |
 
 </div>
-
 
 **Vulnerabilidades Críticas Identificadas:**
 
@@ -1097,7 +1071,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 
 #### RNF 2: Segurança
 
-
 <div align="center">
 
 | **Aspecto**            | **Descrição**                                                                                                                                                                                                                                                                            |
@@ -1108,7 +1081,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 | **Controle Existente** | • **Baseado em confiança**: Segurança por obscuridade<br>• **Reativo**: Sem monitoramento ativo de comportamento<br>• **Manual**: Configuração de permissões via Power Automate<br>• **Logs básicos**: Unified Audit Log do M365 (apenas reativo, não proativo)                          |
 
 </div>
-
 
 **Vulnerabilidades Críticas Identificadas:**
 
@@ -1124,7 +1096,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 
 #### RNF 3: Usabilidade e Processamento de Linguagem Natural (PLN)
 
-
 <div align="center">
 
 | **Aspecto**            | **Descrição**                                                                                                                                                                                                                                                                                                                                             |
@@ -1135,7 +1106,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 | **Controle Existente** | • **Manual e fragmentado**: Cada etapa exige intervenção humana<br>• **Dependência de conhecimento**: Usuário precisa conhecer estrutura de pastas<br>• **Sem autoatendimento**: Consultas complexas dependem do PMO<br>• **Retrabalho constante**: Transcrição manual entre ferramentas                                                                  |
 
 </div>
-
 
 **Vulnerabilidades Críticas Identificadas:**
 
@@ -1151,7 +1121,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 
 ### 5.1.2 Matriz de Impactos das Vulnerabilidades
 
-
 <div align="center">
 
 | **RNF**             | **Impacto no Negócio**                                                                       | **Impacto Operacional**                                                                    | **Impacto Estratégico**                                                                              |
@@ -1161,7 +1130,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 | **Usabilidade/PLN** | • 75% do tempo do PMO em tarefas manuais<br>• Atrasos em decisões estratégicas               | • Alto esforço cognitivo para acesso a informações<br>• Dependência de intermediários      | • Capacidade estratégica do PMO comprometida<br>• Análises complexas inviáveis                       |
 
 </div>
-
 
 ---
 
@@ -1223,7 +1191,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 
 ### 5.1.4 Síntese das Vulnerabilidades por Tática Arquitetural
 
-
 <div align="center">
 
 | **Tática Requerida**                            | **Status no Sistema Atual**           | **Impacto da Ausência**                                                      |
@@ -1241,7 +1208,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos iden
 | **Resistir / Detectar / Recuperar (Segurança)** | Parcial / Ausente                     | Sistema vulnerável a exclusões, vazamentos e falhas sem recuperação proativa |
 
 </div>
-
 
 ---
 
@@ -1268,7 +1234,6 @@ O requisito de rastreabilidade é comprometido por **fragmentação estrutural**
 O sistema não possui um **componente unificado de observabilidade**.
 Os logs são distribuídos em diferentes camadas, com retenção curta e sem integração semântica:
 
-
 <div align="center">
 
 | **Componente**                 | **Função no Monitoramento**                | **Limitação Diagnóstica**                                                              |
@@ -1280,7 +1245,6 @@ Os logs são distribuídos em diferentes camadas, com retenção curta e sem int
 
 </div>
 
-
 **Diagnóstico:** A ausência de um componente de centralização e correlação de logs faz com que **a rastreabilidade dependa de inspeção manual**. A arquitetura atual **não provê visão temporal consolidada de eventos**, impossibilitando auditorias confiáveis.
 
 ---
@@ -1288,7 +1252,6 @@ Os logs são distribuídos em diferentes camadas, com retenção curta e sem int
 #### B. Resolução do RNF (Preventiva e Reativa)
 
 A rastreabilidade falha tanto em **prevenção** (não há registros contextuais nem versionamento completo) quanto em **reação** (os mecanismos de auditoria são manuais e lentos).
-
 
 <div align="center">
 
@@ -1302,7 +1265,6 @@ A rastreabilidade falha tanto em **prevenção** (não há registros contextuais
 
 </div>
 
-
 **Diagnóstico:** As táticas de rastreabilidade estão **parcialmente implementadas e isoladas**, sem integração entre logs e versões. A falta de padronização entre os registros de evento **é a principal causa da vulnerabilidade de reconstrução histórica**.
 
 ---
@@ -1310,7 +1272,6 @@ A rastreabilidade falha tanto em **prevenção** (não há registros contextuais
 #### C. Recuperação e Tratamento de Impactos
 
 A recuperação é limitada por **janelas de retenção curtas** e **ausência de automação**.
-
 
 <div align="center">
 
@@ -1322,7 +1283,6 @@ A recuperação é limitada por **janelas de retenção curtas** e **ausência d
 | Documentação de incidentes | Registro manual em e-mails | Falta de padronização e perda de conhecimento institucional.                       |
 
 </div>
-
 
 **Diagnóstico:** As táticas reativas de rastreabilidade **não garantem persistência nem integridade histórica**. O MIRO representa o **maior ponto cego**, sem mecanismos de restauração ou rastreamento.
 
@@ -1337,7 +1297,6 @@ A arquitetura atual implementa autenticação básica e controle de permissões 
 
 O monitoramento de segurança é **reativo e fragmentado**, com ausência de correlação entre fontes de log e sem mecanismos de alerta proativo.
 
-
 <div align="center">
 
 | **Componente**               | **Função no Monitoramento**      | **Limitação Diagnóstica**                                    |
@@ -1349,7 +1308,6 @@ O monitoramento de segurança é **reativo e fragmentado**, com ausência de cor
 
 </div>
 
-
 **Diagnóstico:** A inexistência de um sistema SIEM (Security Information and Event Management) ou ferramenta de detecção comportamental impede **identificação antecipada de ameaças**. O MIRO é um **ponto cego de segurança total**.
 
 ---
@@ -1357,7 +1315,6 @@ O monitoramento de segurança é **reativo e fragmentado**, com ausência de cor
 #### B. Resolução do RNF (Preventiva e Reativa)
 
 As táticas de resistência, detecção e recuperação estão **incompletas ou ausentes**. A autenticação e a autorização são básicas e manuais, sem aplicação de políticas dinâmicas de risco.
-
 
 <div align="center">
 
@@ -1372,7 +1329,6 @@ As táticas de resistência, detecção e recuperação estão **incompletas ou 
 
 </div>
 
-
 **Diagnóstico:** O sistema carece de **camadas de defesa em profundidade**. O controle de acesso é **manual e isolado**, e não há mecanismos de detecção nem resposta automatizada. A ausência de MFA e de DRM representa **falhas estruturais de confidencialidade e integridade**.
 
 ---
@@ -1380,7 +1336,6 @@ As táticas de resistência, detecção e recuperação estão **incompletas ou 
 #### C. Recuperação e Tratamento de Impactos
 
 Os procedimentos de recuperação são **majoritariamente manuais** e **não garantem continuidade operacional** após incidentes.
-
 
 <div align="center">
 
@@ -1392,7 +1347,6 @@ Os procedimentos de recuperação são **majoritariamente manuais** e **não gar
 | Ransomware / Corrupção         | Backups M365                | Processo dependente da Microsoft; RTO e RPO indefinidos.      |
 
 </div>
-
 
 **Diagnóstico:** A arquitetura atual **não possui plano de resposta a incidentes (IRP)**, nem mecanismos de isolamento ou análise forense. A recuperação depende da boa vontade do provedor e do registro manual de eventos.
 
@@ -1407,7 +1361,6 @@ A usabilidade e o suporte a consultas inteligentes são limitados pela **falta d
 O monitoramento da experiência do usuário é inexistente.
 As métricas são baseadas em percepção subjetiva e relatórios informais.
 
-
 <div align="center">
 
 | **Componente**                       | **Função no Monitoramento**                | **Limitação Diagnóstica**                                 |
@@ -1418,7 +1371,6 @@ As métricas são baseadas em percepção subjetiva e relatórios informais.
 
 </div>
 
-
 **Diagnóstico:** O sistema **não mede a usabilidade de forma objetiva**, impossibilitando evoluções baseadas em evidência. Não há métricas de tempo, erro ou satisfação.
 
 ---
@@ -1427,7 +1379,6 @@ As métricas são baseadas em percepção subjetiva e relatórios informais.
 
 As táticas de usabilidade são rudimentares, com templates e formulários estáticos.
 A ausência de automação e de estruturação de dados causa **retrabalho e inconsistência**.
-
 
 <div align="center">
 
@@ -1441,7 +1392,6 @@ A ausência de automação e de estruturação de dados causa **retrabalho e inc
 
 </div>
 
-
 **Diagnóstico:** As táticas são **manuais, não escaláveis e não orientadas por dados**. A arquitetura carece de **interfaces adaptativas** e **processos de validação automática**.
 
 ---
@@ -1449,7 +1399,6 @@ A ausência de automação e de estruturação de dados causa **retrabalho e inc
 #### C. Recuperação e Tratamento de Impactos
 
 A recuperação de erros de usabilidade ocorre **após o dano**, com alto custo operacional e sem aprendizado institucional.
-
 
 <div align="center">
 
@@ -1460,7 +1409,6 @@ A recuperação de erros de usabilidade ocorre **após o dano**, com alto custo 
 | Relatórios incorretos     | Regeração manual                          | Retrabalho integral; ausência de validação automática.  |
 
 </div>
-
 
 **Diagnóstico:** O sistema **não aprende com erros nem registra padrões de falha**. O suporte é artesanal e não escalável, impedindo evolução sistemática da experiência do usuário.
 
@@ -1490,7 +1438,6 @@ A análise relaciona cada causa a **suas consequências diretas e indiretas** so
 
 A revisão cruzada dos três RNFs evidencia um conjunto de **padrões de causa raiz** que atravessam todo o ecossistema digital da Estação da Luz:
 
-
 <div align="center">
 
 | **Categoria de Causa**               | **Descrição Sintética**                                                                                                           | **Impactos Associados**                                                                                                                        |
@@ -1504,7 +1451,6 @@ A revisão cruzada dos três RNFs evidencia um conjunto de **padrões de causa r
 | **Dependência de Processos Humanos** | Controles e auditorias manuais como último recurso de verificação.                                                                | • Elevado esforço operacional<br>• Possibilidade de erro e viés<br>• Escalabilidade comprometida                                               |
 
 </div>
-
 
 Essas causas, em conjunto, explicam por que o sistema atual apresenta **baixa rastreabilidade, vulnerabilidade a falhas e baixa eficiência de uso**.
 O problema é estrutural — não apenas técnico — e decorre da **ausência de uma arquitetura orientada a eventos e integrada por design**.
@@ -1581,7 +1527,6 @@ A falta de estruturação e automação cognitiva impede que o sistema evolua pa
 
 Os três RNFs apresentam **relações de causalidade mútua** — ou seja, falhas em um requisito amplificam vulnerabilidades nos demais:
 
-
 <div align="center">
 
 | **Correlação**                        | **Efeito Cruzado**                                                                    |
@@ -1593,14 +1538,12 @@ Os três RNFs apresentam **relações de causalidade mútua** — ou seja, falha
 
 </div>
 
-
 Essa interdependência mostra que **as vulnerabilidades são sistêmicas e não isoladas**.
 A mitigação deve ser arquitetural, abrangendo tanto integração técnica quanto padronização de processos e políticas de governança.
 
 ---
 
 ### 5.3.4 Impacto Global no Sistema
-
 
 <div align="center">
 
@@ -1613,7 +1556,6 @@ A mitigação deve ser arquitetural, abrangendo tanto integração técnica quan
 | **Estratégico**                  | Dificuldade de aprendizado organizacional e replicação de boas práticas. | Comprometimento da evolução para um modelo de operação inteligente e automatizado.     |
 
 </div>
-
 
 ---
 
@@ -1636,7 +1578,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 
 #### RNF 1: Rastreabilidade
 
-
 <div align="center">
 
 | **Aspecto**                | **Descrição**                                                                                                                                                                                                                                                                                                                                                                          |
@@ -1646,7 +1587,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 | **Controle Planejado**     | • **Sistêmico e Proativo**: Implementação de um barramento de eventos que captura, padroniza e centraliza todos os logs.<br>• **Automatizado**: Uso de _Azure Monitor_ e _Microsoft Sentinel_ para correlação de eventos e geração de alertas.<br>• **Integrado**: Vinculação automática entre a ação (ex: `documento_editado`), o autor (usuário ou serviço) e o contexto de negócio. |
 
 </div>
-
 
 **Melhorias e Benefícios:**
 
@@ -1659,7 +1599,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 
 #### RNF 2: Segurança
 
-
 <div align="center">
 
 | **Aspecto**                | **Descrição**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
@@ -1669,7 +1608,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 | **Controle Planejado**     | • **Defesa em Profundidade**: Múltiplas camadas de segurança (MFA, WAF, Criptografia, RBAC).<br>• **Detecção Comportamental**: Uso de _Microsoft Sentinel_ para analisar padrões de acesso e identificar anomalias com base em Machine Learning.<br>• **Recuperação Automatizada**: _Azure Backup_ para restauração de dados e runbooks de automação para isolar ambientes comprometidos.<br>• **Governança de Dados**: _Microsoft Purview_ para classificação de dados e aplicação de políticas de DLP (Data Loss Prevention). |
 
 </div>
-
 
 **Melhorias e Benefícios:**
 
@@ -1682,7 +1620,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 
 #### RNF 3: Usabilidade e Processamento de Linguagem Natural (PLN)
 
-
 <div align="center">
 
 | **Aspecto**                | **Descrição**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
@@ -1692,7 +1629,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 | **Controle Planejado**     | • **Arquitetura RAG (Retrieval-Augmented Generation)**: Combinação de busca vetorial em uma base de conhecimento (documentos do Metrô) com o poder de um LLM (Large Language Model) para gerar respostas contextuais e precisas.<br>• **API Gateway Centralizado**: Orquestração de chamadas para diferentes serviços (Busca Vetorial, LLM, APIs de dados) para responder às solicitações do usuário.<br>• **Interface Cognitiva**: Chatbot integrado ao Microsoft Teams e à plataforma web, servindo como ponto único de interação.<br>• **Automação Inteligente**: _Power Automate_ e _Azure Functions_ para automatizar a geração de documentos e a atualização de status a partir das interações do usuário. |
 
 </div>
-
 
 **Melhorias e Benefícios:**
 
@@ -1705,7 +1641,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 
 ### 5.4.2 Matriz de Benefícios Esperados
 
-
 <div align="center">
 
 | **RNF**             | **Benefício de Negócio**                                                                                        | **Benefício Operacional**                                                                                | **Benefício Estratégico**                                                                                                   |
@@ -1715,7 +1650,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 | **Usabilidade/PLN** | • Liberação de 70% do tempo do PMO para atividades de maior valor<br>• Aceleração do ciclo de tomada de decisão | • Acesso instantâneo e autoatendimento para todos os stakeholders<br>• Redução drástica de erros manuais | • Aumento da capacidade analítica e estratégica do PMO<br>• Promoção de uma cultura orientada a dados em toda a organização |
 
 </div>
-
 
 ---
 
@@ -1775,7 +1709,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 
 ### 5.4.4 Síntese das Melhorias por Tática Arquitetural
 
-
 <div align="center">
 
 | **Tática Adotada (TO-BE)**                      | **Status no Sistema Novo**                | **Benefício Direto da Implementação**                          |
@@ -1792,7 +1725,6 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 | **Resistir / Detectar / Recuperar (Segurança)** | Implementado (Múltiplas Camadas)          | Arquitetura segura por padrão (Secure-by-Design)               |
 
 </div>
-
 
 ---
 
@@ -1814,7 +1746,6 @@ A arquitetura TO-BE resolve a fragmentação do sistema atual ao introduzir uma 
 
 #### A. Monitoramento do RNF
 
-
 <div align="center">
 
 | **Componente**              | **Função no Sistema Novo**                                                                                                                                                  | **Solução da Limitação Anterior**                                                                                                        |
@@ -1826,7 +1757,6 @@ A arquitetura TO-BE resolve a fragmentação do sistema atual ao introduzir uma 
 
 </div>
 
-
 **Capacidade Adquirida:**  
 O sistema passa a ter **observabilidade completa**, permitindo que qualquer ação seja rastreada de ponta a ponta, com logs estruturados e correlacionados, eliminando a opacidade do sistema atual.
 
@@ -1835,7 +1765,6 @@ O sistema passa a ter **observabilidade completa**, permitindo que qualquer aç�
 #### B. Resolução do RNF (Preventiva e Reativa)
 
 **Táticas Arquiteturais Implementadas:**
-
 
 <div align="center">
 
@@ -1848,7 +1777,6 @@ O sistema passa a ter **observabilidade completa**, permitindo que qualquer aç�
 
 </div>
 
-
 **Componentes de Resolução:**
 
 - **Azure Functions**: Para processar eventos em tempo real e acionar ações automatizadas (ex: enviar alerta quando um documento crítico é modificado).
@@ -1857,7 +1785,6 @@ O sistema passa a ter **observabilidade completa**, permitindo que qualquer aç�
 ---
 
 #### C. Recuperação e Tratamento de Impactos
-
 
 <div align="center">
 
@@ -1869,7 +1796,6 @@ O sistema passa a ter **observabilidade completa**, permitindo que qualquer aç�
 
 </div>
 
-
 ---
 
 ### 5.5.2 RNF 2 — Segurança: Especificação dos Componentes e Táticas (TO-BE)
@@ -1877,7 +1803,6 @@ O sistema passa a ter **observabilidade completa**, permitindo que qualquer aç�
 A arquitetura TO-BE adota uma abordagem de **segurança por design (Secure-by-Design)**, implementando múltiplas camadas de defesa e automação de detecção e resposta a ameaças. O modelo de **Zero Trust** é aplicado em todos os níveis, garantindo que nenhum acesso seja confiável por padrão.
 
 #### A. Monitoramento do RNF
-
 
 <div align="center">
 
@@ -1889,7 +1814,6 @@ A arquitetura TO-BE adota uma abordagem de **segurança por design (Secure-by-De
 
 </div>
 
-
 **Capacidade Adquirida:**  
 O sistema passa a ter **visibilidade de segurança em tempo real**, com detecção automatizada de comportamentos anômalos e ameaças, saindo do modelo puramente reativo.
 
@@ -1898,7 +1822,6 @@ O sistema passa a ter **visibilidade de segurança em tempo real**, com detecç�
 #### B. Resolução do RNF (Preventiva e Reativa)
 
 **Táticas Arquiteturais Implementadas:**
-
 
 <div align="center">
 
@@ -1911,7 +1834,6 @@ O sistema passa a ter **visibilidade de segurança em tempo real**, com detecç�
 
 </div>
 
-
 **Componentes de Resolução:**
 
 - **Microsoft Entra ID (Azure AD)**: Gerenciamento centralizado de identidades e acessos.
@@ -1921,7 +1843,6 @@ O sistema passa a ter **visibilidade de segurança em tempo real**, com detecç�
 ---
 
 #### C. Recuperação e Tratamento de Impactos
-
 
 <div align="center">
 
@@ -1933,7 +1854,6 @@ O sistema passa a ter **visibilidade de segurança em tempo real**, com detecç�
 
 </div>
 
-
 ---
 
 ### 5.5.3 RNF 3 — Usabilidade/PLN: Especificação dos Componentes e Táticas (TO-BE)
@@ -1941,7 +1861,6 @@ O sistema passa a ter **visibilidade de segurança em tempo real**, com detecç�
 A arquitetura TO-BE transforma a interação com o sistema através da implementação de uma **arquitetura RAG (Retrieval-Augmented Generation)**, que combina busca vetorial e modelos de linguagem para criar um assistente cognitivo que automatiza tarefas e democratiza o acesso à informação.
 
 #### A. Monitoramento do RNF
-
 
 <div align="center">
 
@@ -1953,7 +1872,6 @@ A arquitetura TO-BE transforma a interação com o sistema através da implement
 
 </div>
 
-
 **Capacidade Adquirida:**  
 O sistema passa a ter **visibilidade sobre a experiência do usuário**, permitindo otimizações baseadas em dados reais de uso.
 
@@ -1962,7 +1880,6 @@ O sistema passa a ter **visibilidade sobre a experiência do usuário**, permiti
 #### B. Resolução do RNF (Preventiva e Reativa)
 
 **Táticas Arquiteturais Implementadas:**
-
 
 <div align="center">
 
@@ -1975,7 +1892,6 @@ O sistema passa a ter **visibilidade sobre a experiência do usuário**, permiti
 
 </div>
 
-
 **Componentes de Resolução:**
 
 - **API Gateway**: Orquestra chamadas para Azure AI Search, Azure OpenAI e APIs de dados, expondo um endpoint único para o front-end.
@@ -1986,7 +1902,6 @@ O sistema passa a ter **visibilidade sobre a experiência do usuário**, permiti
 
 #### C. Recuperação e Tratamento de Impactos
 
-
 <div align="center">
 
 | **Mecanismo de Recuperação**                 | **Implementação**                                                                                                                                        | **Capacidade Adquirida**                                                                            |
@@ -1996,7 +1911,6 @@ O sistema passa a ter **visibilidade sobre a experiência do usuário**, permiti
 | **Monitoramento de Qualidade das Respostas** | Validação humana de uma amostra de respostas do LLM para garantir precisão e evitar alucinações.                                                         | Mantém a confiabilidade das respostas, essencial para um sistema que suporta decisões estratégicas. |
 
 </div>
-
 
 ---
 
@@ -2010,7 +1924,6 @@ Esta seção consolida as **justificativas técnicas e de negócio** para as dec
 
 A transição da arquitetura AS-IS para a TO-BE promove uma mudança fundamental de um sistema fragmentado e reativo para uma **plataforma integrada, inteligente e proativa**. Os benefícios estruturais podem ser agrupados em três pilares principais:
 
-
 <div align="center">
 
 | Pilar do Benefício                          | Descrição do Benefício Estrutural                                                                                                                                                                                                                                                                                       |
@@ -2021,13 +1934,11 @@ A transição da arquitetura AS-IS para a TO-BE promove uma mudança fundamental
 
 </div>
 
-
 ---
 
 ### 5.6.2 Impactos Esperados por RNF
 
 O impacto da nova arquitetura pode ser medido diretamente contra os Requisitos Não Funcionais críticos, demonstrando a resolução das dores identificadas no diagnóstico.
-
 
 <div align="center">
 
@@ -2039,11 +1950,9 @@ O impacto da nova arquitetura pode ser medido diretamente contra os Requisitos N
 
 </div>
 
-
 ---
 
 ### 5.6.3 Relação entre Decisões Arquiteturais e Vulnerabilidades AS-IS
-
 
 <div align="center">
 
@@ -2057,7 +1966,6 @@ O impacto da nova arquitetura pode ser medido diretamente contra os Requisitos N
 | Busca ineficiente em documentos               | Azure AI Search com busca vetorial             | Permite busca semântica, encontrando informações mesmo sem palavras-chave exatas.            |
 
 </div>
-
 
 ---
 
@@ -2084,18 +1992,17 @@ Esta seção detalha a arquitetura técnica do sistema TO BE, apresentando os co
 <div align="center">
   <sub>Figura - Diagrama de Componentes do Sistema Novo</sub> <br>
 
-  <img 
+<img 
       src="./assets/section6/components_diagram.jpeg" alt="Diagrama de Componentes do Sistema Novo" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div><br>
 
 ## Componentes da Arquitetura
 
 A arquitetura proposta adota o padrão de **Microserviços**, desacoplando responsabilidades e permitindo escalabilidade, manutenibilidade e tolerância a falhas. A tabela a seguir mapeia cada componente, sua responsabilidade principal e o(s) RNF(s) que ele atende:
-
 
 <div align="center">
 
@@ -2213,6 +2120,7 @@ O mapa a seguir detalha os principais Requisitos Não Funcionais (RNFs) aprimora
 | **2. Segurança (Proteção)**                           | Tentativa de acesso não autorizado a dados ou funcionalidades.<br>Tentativa de consulta fraudulenta ou exfiltração de dados em massa (ex: Cenário 3 e 4).                                                                                               | Acesso não autorizado bloqueado por MFA ou RBAC.<br>Alertas em tempo real para o time de TI sobre comportamentos anômalos (ex: "Detecção de ataque").                                                                                                            | **Controle:** A arquitetura implementa as táticas "Resistir, Detectar e Recuperar".<br>• **Resistir:** O API Principal (Server) (via seu componente interno de Autenticação) força MFA e aplica RBAC.<br>• **Detectar:** O Banco de Dados de Logs monitora padrões de acesso para "Detecção de ataque".<br>• **Recuperar:** Backups automatizados do Banco de Dados Principal e Bucket de Artefatos permitem a "Recuperação de estado".                                                  |
 | **3. Usabilidade e Eficiência (via PLN)**             | **Inserção:** Usuário do PMO formalizando um projeto, substituindo o fluxo manual MIRO $\rightarrow$ PDF $\rightarrow$ SharePoint.<br>**Consulta:** Gestor fazendo uma pergunta em linguagem natural (ex: "Quem são os engenheiros da Linha 2-Verde?"). | **Inserção:** Um projeto criado de forma estruturada (não um PDF "morto"), sem necessidade de transcrição manual.<br>**Consulta:** Uma resposta direta em linguagem natural, com citação de fontes.                                                              | **Controle:** A arquitetura C4 Nível 2 controla ambos os fluxos:<br>• **Inserção:** O Front Modo Estúdio e o Copiloto de Projetos (IA) implementam as táticas "Simplificar e Guiar a Interação" e "Automatizar Geração de Documentos".<br>• **Consulta:** O Front Principal e o Chatbot (Motor IA) implementam a "Interface de Linguagem Natural".<br>• **Backend (IA):** O Pipeline de BI (ETL/Cron) e o Banco de Dados Vetorial implementam a tática "Indexar e Recuperar Informação". |
 | **4. Desempenho e Resiliência (Tolerância a Falhas)** | Uma ação "pesada" e de longa duração (ex: "Geração de relatórios automatizados") que não pode travar a interface.<br>Pico de uso do sistema (ex: fechamento de mês, "picos no dia 10").                                                                 | A interface do usuário (Front Principal / Front Estúdio) permanece responsiva (meta "Rápido"). O usuário recebe uma notificação (ex: "Seu relatório está sendo processado"). O sistema absorve picos de demanda sem falhar (meta "Alta disponibilidade (24x7)"). | **Controle:** A arquitetura C4 Nível 2 mitiga a vulnerabilidade de "lentidão em relatórios". A API Principal (Server) não executa o trabalho; ela o publica na Fila de Mensagens (Jobs). O Microsserviço de Geração (TAP) consome da fila de forma assíncrona. Isso implementa a tática de "processamento assíncrono", garantindo alta disponibilidade e tolerância a falhas.                                                                                                            |
+
 </div>
 
 ## 6.2 Táticas Arquiteturais e Componentes Adotados
@@ -2401,7 +2309,6 @@ A estratégia de segurança muda de "confiança" (AS IS) para "verificação con
 
 </div>
 
-
 ### Racional para o RNF Usabilidade e PLN
 
 A nova arquitetura reduz o esforço manual e introduz assistência inteligente em pontos críticos do fluxo de trabalho.
@@ -2413,6 +2320,7 @@ A nova arquitetura reduz o esforço manual e introduz assistência inteligente e
 | **Processo Fragmentado e Transcrição Manual**     | **`<<Aplicação Modo Estúdio>>`** e **`<<Serviço do Modo Estúdio>>`** | Substitui a transcrição MIRO $\rightarrow$ PDF $\rightarrow$ SharePoint. O `<<Serviço do Modo Estúdio>>` captura dados estruturados e, via **PLN/IA**, gera o TAP automaticamente, reduzindo o tempo de formalização em 80% e eliminando erros de inconsistência.                         |
 | **Informação Não Estruturada** (Trancada em PDFs) | **`<<noSQL>>` (Banco de Estado)** e **`<<Banco Vetorial>>`**         | O Banco de Estado garante que dados estratégicos (KPIs, riscos) sejam **consultáveis**. O `<<Banco Vetorial>>`, alimentado pelo `<<Bucket>>` (ETL de Documentos), permite que o **`<<Serviço de RAG e IA>>`** realize a **Busca Semântica**, respondendo perguntas complexas em segundos. |
 | **Ausência de Suporte Cognitivo**                 | **`<<Copiloto de IA>>`**                                             | Integra a inteligência na interface de edição, oferecendo sugestões em tempo real. Isso transforma a experiência do usuário de um processo manual e passivo em um fluxo **guiado e produtivo**.                                                                                           |
+
 </div>
 
 ## 6.4 – Consolidação Técnica da Solução
@@ -2497,11 +2405,11 @@ A solução técnica proposta vai além da substituição de tecnologia: reestru
 <div align="center">
   <sub>Figura - Convergência para o Regime Estacionário – Sistema Atual (AS IS)</sub> <br>
 
-  <img 
+<img 
       src="./assets/section7/security/chart/asis.png" alt="Convergência para o Regime Estacionário – Sistema Atual (AS IS)" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -2514,11 +2422,11 @@ A solução técnica proposta vai além da substituição de tecnologia: reestru
 <div align="center">
   <sub>Figura - Modelo de Transição de Estados (Sistema AS IS)</sub> <br>
 
-  <img 
+<img 
       src="./assets/section7/security/diagram/asis.png" alt="Modelo de Transição de Estados (Sistema AS IS)" 
-      style="max-width: 500px; width: 100%; height: auto;">
+      style="width: 500px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -2556,11 +2464,11 @@ A solução técnica proposta vai além da substituição de tecnologia: reestru
 <div align="center">
   <sub>Figura - Convergência para o Regime Estacionário – Sistema Novo (TO BE)</sub> <br>
 
-  <img 
+<img 
       src="./assets/section7/security/chart/tobe.png" alt="Convergência para o Regime Estacionário – Sistema Novo (TO BE)" 
-      style="max-width: 500px; width: 100%; height: auto;">
+      style="width: 500px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -2573,11 +2481,11 @@ A solução técnica proposta vai além da substituição de tecnologia: reestru
 <div align="center">
   <sub>Figura - Modelo de Transição de Estados (Sistema TO BE)</sub> <br>
 
-  <img 
+<img 
       src="./assets/section7/security/diagram/tobe.png" alt="Modelo de Transição de Estados (Sistema TO BE)" 
-      style="max-width: 500px; width: 100%; height: auto;">
+      style="width: 500px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -2590,11 +2498,11 @@ A solução técnica proposta vai além da substituição de tecnologia: reestru
 <div align="center">
   <sub>Figura - Distribuição Estacionária Comparativa – AS IS x TO BE</sub> <br>
 
-  <img 
+<img 
       src="./assets/section7/security/comparison.png" alt="Distribuição Estacionária Comparativa – AS IS x TO BE" 
-      style="max-width: 400px; width: 100%; height: auto;">
+      style="width: 400px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -2653,7 +2561,6 @@ A solução técnica proposta vai além da substituição de tecnologia: reestru
 
 &emsp;Foram definidos os seguintes **estados** para o sistema atual:
 
-
 <div align="center">
 
 | Estado                         | Descrição                                                       |
@@ -2668,9 +2575,7 @@ A solução técnica proposta vai além da substituição de tecnologia: reestru
 
 </div>
 
-
 **Matriz de Transição (AS IS)**
-
 
 <div align="center">
 
@@ -2686,32 +2591,31 @@ A solução técnica proposta vai além da substituição de tecnologia: reestru
 
 </div>
 
-
 **Figura X - Convergência para o Regime Estacionário – Sistema Atual (AS IS)**
 
 <div align="center">
   <sub>Figura - Convergência para o Regime Estacionário</sub> <br>
 
-  <img 
+<img 
       src="./assets/section7/traceability/chart/asis.png" alt="Convergência para o Regime Estacionário" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
-</div>  
+</div>
 
-**Figura X - Modelo de Transição de Estados – Sistema AS IS**  
+**Figura X - Modelo de Transição de Estados – Sistema AS IS**
 
 <div align="center">
   <sub>Figura - asis</sub> <br>
 
-  <img 
+<img 
       src="./assets/section7/traceability/diagram/asis.jpeg" alt="asis" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
-</div>  
+</div>
 
 &emsp;O modelo AS IS demonstra um ecossistema reativo, onde a falta de integração entre ferramentas e o armazenamento manual de logs reduzem drasticamente a rastreabilidade e a confiabilidade dos registros. O processo de auditoria depende de reconstruções manuais, sujeitas a erros e perda de informações críticas.
 
@@ -2754,34 +2658,35 @@ A solução técnica proposta vai além da substituição de tecnologia: reestru
 
 </div>
 
-**Figura X - Convergência para o Regime Estacionário – Sistema Novo (TO BE)**  
+**Figura X - Convergência para o Regime Estacionário – Sistema Novo (TO BE)**
+
 <div align="center">
   <sub>Figura - Convergência para o Regime Estacionário – Sistema Novo (TO BE)</sub> <br>
 
-  <img 
+<img 
       src="./assets/section7/traceability/chart/tobe.png" alt="Convergência para o Regime Estacionário – Sistema Novo (TO BE)" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
-</div>  
+</div>
 
-**Figura X - Modelo de Transição de Estados – Sistema TO BE**  
+**Figura X - Modelo de Transição de Estados – Sistema TO BE**
+
 <div align="center">
   <sub>Figura - asis</sub> <br>
 
-  <img 
+<img 
       src="./assets/section7/traceability/diagram/tobe.jpeg" alt="asis" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
-</div>  
+</div>
 
 ---
 
 ### 7.2.3 Comparativo dos Resultados (AS IS x TO BE)
-
 
 <div align="center">
 
@@ -2793,11 +2698,9 @@ A solução técnica proposta vai além da substituição de tecnologia: reestru
 
 </div>
 
-
 &emsp;O modelo TO BE apresenta um salto expressivo de eficiência na rastreabilidade: o número de auditorias bem-sucedidas aumenta em mais de **66 pontos percentuais**, enquanto as falhas caem mais da metade.
 
 &emsp;A introdução das táticas **Registrar eventos** e **Centralizar logs** elimina gargalos do fluxo de informações, reduz perdas e garante trilhas de auditoria completas.
-
 
 <div align="center">
 
@@ -2807,7 +2710,6 @@ A solução técnica proposta vai além da substituição de tecnologia: reestru
 | **Centralizar logs**  | Base de auditoria única e sincronizada.        | Consolidação e recuperação rápida de registros.  |
 
 </div>
-
 
 &emsp;Esses resultados confirmam que a rastreabilidade passa a ser intrínseca à operação, aumentando a confiabilidade, a integridade dos dados e a transparência nos processos internos do PMO.
 
@@ -2866,11 +2768,11 @@ A solução técnica proposta vai além da substituição de tecnologia: reestru
 <div align="center">
   <sub>Figura X - Sistema Atual</sub> <br>
 
-  <img
+<img
       src="./assets/section7/usability/chart/asis.png" alt="Sistema Atual" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -2933,11 +2835,11 @@ print(f"Frustrado: {historico[-1][2]*100:.2f}%")
 <div align="center">
   <sub>Figura X - Sistema Atual</sub> <br>
 
-  <img
+<img
       src="./assets/section7/usability/diagram/asis.png" alt="Sistema Atual" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -3001,11 +2903,11 @@ graph TD
 <div align="center">
   <sub>Figura X - Sistema Novo</sub> <br>
 
-  <img 
+<img 
       src="./assets/section7/usability/chart/tobe.png" alt="Sistema Novo" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -3061,11 +2963,11 @@ print(f"Frustrado: {historico_tobe[-1][2]*100:.2f}%")
 <div align="center">
   <sub>Figura X - Sistema Atual</sub> <br>
 
-  <img
+<img
       src="./assets/section7/usability/diagram/tobe.png" alt="Sistema Atual" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
@@ -3101,11 +3003,11 @@ graph TD
 <div align="center">
   <sub>Figura X - Comparação Entre AS IS e TO BE</sub> <br>
 
-  <img 
+<img 
       src="./assets/section7/usability/chart/comparison.png" alt="Comparação Entre AS IS e TO BE" 
-      style="max-width: 800px; width: 100%; height: auto;">
+      style="width: 800px; height: auto;">
 
-  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
 
 </div>
 
