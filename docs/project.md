@@ -683,7 +683,7 @@ A transformação digital propõe migrar de uma arquitetura fragmentada (Forms, 
   <sub>Figura - Modelo de Táticas Arquiteturais: Usabilidade e PLN</sub> <br>
 
   <img 
-      src="./assets/section4/new_system_architecture.png" alt="Modelo de Táticas Arquiteturais: Usabilidade e PLN" 
+      src="./assets/section3/usability.png" alt="Modelo de Táticas Arquiteturais: Usabilidade e PLN" 
       style="max-width: 800px; width: 100%; height: auto;">
 
   <sup>Fonte: Material produzido pelos autores (2025).</sup>
