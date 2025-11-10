@@ -1,0 +1,75 @@
+name: Validação de Arquivos Proibidos
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+  push:
+    branches:
+      - main
+      - develop
+
+jobs:
+  check-forbidden-files:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar o repositório
+        uses: actions/checkout@v4
+
+      - name: Verificar arquivos e diretórios proibidos
+        run: |
+          FORBIDDEN_PATTERNS=(
+            # Dependências
+            "node_modules"
+            "vendor"
+            "venv"
+            ".venv"
+            "env"
+            
+            # Arquivos de Ambiente e Segredos (CRÍTICO)
+            ".env"
+            ".env.*"
+            "*.pem"
+            "*.key"
+            "id_rsa"
+            ".aws"
+            "secrets.json"
+            "credentials.yml"
+            
+            # Arquivos de Build e Logs
+            "dist"
+            "build"
+            "target"
+            "*.log"
+            
+            # Arquivos de IDE e Editor
+            ".idea"
+            ".vscode"
+            
+            # Arquivos de Sistema Operacional
+            ".DS_Store"
+            "Thumbs.db"
+          )
+
+          echo "🔎 Procurando por arquivos e diretórios proibidos..."
+          FOUND_FILES=""
+
+          for PATTERN in "${FORBIDDEN_PATTERNS[@]}"; do
+            # Usando -path para diretórios e -name para arquivos
+            RESULT=$(find . -path "*/$PATTERN" -o -name "$PATTERN" 2>/dev/null)
+            
+            if [[ -n "$RESULT" ]]; then
+              FOUND_FILES+="$RESULT\n"
+            fi
+          done
+
+          if [[ -n "$FOUND_FILES" ]]; then
+            echo "🚨 Arquivos ou diretórios proibidos foram encontrados no repositório:"
+            echo -e "$FOUND_FILES"
+            echo "👉 Certifique-se de que estes itens estão no seu arquivo .gitignore e foram removidos do histórico do Git."
+            exit 1
+          else
+            echo "✅ Nenhum arquivo ou diretório proibido encontrado. Ótimo trabalho!"
+          fi
