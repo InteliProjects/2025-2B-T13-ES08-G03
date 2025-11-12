@@ -3136,8 +3136,8 @@ _(Descreva brevemente a implementação prática das táticas e componentes arqu
 5. Simular downloads em massa de arquivos confidenciais e verificar se o sistema detecta e alerta tentativa de exfiltração.
 6. Confirmar que arquivos armazenados em repouso estão criptografados e que cópias fora do sistema permanecem inacessíveis por falta de chave.
 7. Testar o bloqueio e registro de tentativas de exclusão de dados sensíveis, incluindo ações realizadas por automações.
-8. Avaliar o tempo e a eficácia do processo de recuperação de dados segundo as políticas de backup (RPO/RTO definidos).
-9. Verificar que o mecanismo de autorização (RBAC/ABAC) é aplicado em consultas do chatbot e em APIs de integração.
+8. Avaliar o tempo e a eficácia do processo de recuperação de dados segundo as políticas de backup.
+9. Verificar que o mecanismo de autorização é aplicado em consultas do chatbot e em APIs de integração.
 10. Simular ataques ao chatbot (ex.: injeção de prompt, queries massivas) e validar mecanismos de *rate limiting*, detecção e bloqueio.
 
 #### **Usabilidade e PLN**
