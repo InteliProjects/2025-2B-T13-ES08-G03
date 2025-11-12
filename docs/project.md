@@ -3110,9 +3110,52 @@ _(Descreva brevemente a implementação prática das táticas e componentes arqu
 
 ## 8.1 Testes e Validação dos Mecanismos
 
-_(Resuma os testes automatizados criados para validar os mecanismos implementados e indique onde estão localizados no repositório.)_
+### A. Definição de Cenários de Teste para Avaliar o Comportamento dos Mecanismos/Componentes
+
+ Os cenários a seguir foram elaborados com o objetivo de validar o comportamento dos componentes responsáveis por rastreabilidade, segurança e usabilidade/PLN. Cada conjunto de testes será automatizado e integrado aos pipelines de validação contínua do sistema, permitindo mensuração de desempenho, consistência e resiliência.
+
+#### **Rastreabilidade**
+
+1. Verificar que cada ação realizada por um usuário ou automação é registrada com identificador único, autor, data e hora.
+2. Validar que edições simultâneas no mesmo contrato geram logs distintos e que o mecanismo de controle de concorrência evita perda de versão.
+3. Confirmar que alterações disparadas por fluxos automatizados (ex.: Power Automate) são gravadas com origem e contexto identificáveis.
+4. Testar que exclusões lógicas e restaurações de versões preservam histórico e relações entre entidades associadas.
+5. Avaliar se todos os logs provenientes de diferentes fontes (SharePoint, Power Automate, módulos internos) são consolidados em um repositório unificado.
+6. Verificar a consistência e integridade dos registros de auditoria após falhas de rede, reinícios ou crashes do serviço.
+7. Testar a capacidade de consulta, filtragem e correlação de eventos por usuário, período, tipo de evento e entidade relacionada.
+8. Confirmar que a restauração de uma versão anterior mantém dependências referenciadas (metadados, vínculos e identificadores relacionais).
+9. Verificar que alertas de auditoria são gerados quando padrões de acesso ou modificação fogem do comportamento esperado.
+10. Validar a imutabilidade dos registros de log após sua criação, respeitando políticas de retenção e compliance.
+
+#### **Segurança**
+
+1. Testar autenticação multifator (MFA) para os diferentes perfis de usuário e fluxos de autenticação SSO.
+2. Verificar o bloqueio de conta e mecanismos de proteção após tentativas de login inválidas consecutivas.
+3. Validar a detecção e revogação de credenciais comprometidas, incluindo o encerramento de sessões ativas.
+4. Avaliar o comportamento do sistema diante de acessos simultâneos originados de localidades/IPs distintos e atípicos.
+5. Simular downloads em massa de arquivos confidenciais e verificar se o sistema detecta e alerta tentativa de exfiltração.
+6. Confirmar que arquivos armazenados em repouso estão criptografados e que cópias fora do sistema permanecem inacessíveis por falta de chave.
+7. Testar o bloqueio e registro de tentativas de exclusão de dados sensíveis, incluindo ações realizadas por automações.
+8. Avaliar o tempo e a eficácia do processo de recuperação de dados segundo as políticas de backup (RPO/RTO definidos).
+9. Verificar que o mecanismo de autorização (RBAC/ABAC) é aplicado em consultas do chatbot e em APIs de integração.
+10. Simular ataques ao chatbot (ex.: injeção de prompt, queries massivas) e validar mecanismos de *rate limiting*, detecção e bloqueio.
+
+#### **Usabilidade e PLN**
+
+1. Medir o tempo médio necessário para formalizar um novo projeto usando o fluxo guiado (*wizard*) da interface.
+2. Verificar a presença de feedbacks visuais e validações em tempo real durante o preenchimento de formulários dinâmicos.
+3. Avaliar a precisão e coerência da geração automática de documentos (TAP) a partir dos dados estruturados fornecidos.
+4. Medir o tempo de resposta do chatbot para consultas simples e para consultas que exigem agregação de dados.
+5. Confirmar que o chatbot informa as fontes ou documentos utilizados para gerar a resposta (citação de referências).
+6. Testar se o sistema lida adequadamente com consultas ambíguas, solicitando contexto adicional quando necessário.
+7. Avaliar a qualidade da busca semântica e o ranqueamento dos resultados frente a consultas com termos equivalentes.
+8. Verificar o comportamento da interface e do chatbot sob alta carga de consultas simultâneas e em situações de degradação graciosa.
+9. Medir satisfação do usuário por meio de métricas objetivas (tempo de tarefa, taxa de sucesso) e pesquisa qualitativa controlada.
+10. Confirmar que o chatbot respeita o contexto do usuário e as limitações de acesso por perfil ao apresentar respostas.
+
 
 ---
+
 
 # 9. Revisão do Modelo de Simulação do Sistema Novo
 
