@@ -25,6 +25,77 @@ class ProjectController extends BaseController {
   /**
    * POST /api/projects
    * Criar novo projeto
+   * @swagger
+   * /api/projects:
+   *   post:
+   *     tags: [Projects]
+   *     summary: Criar novo projeto
+   *     security:
+   *       - bearerAuth: []
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             required:
+   *               - name
+   *               - portfolioId
+   *             properties:
+   *               name:
+   *                 type: string
+   *                 description: Nome do projeto
+   *               portfolioId:
+   *                 type: string
+   *                 description: ID do portfólio ao qual pertence
+   *               managerId:
+   *                 type: string
+   *                 description: ID do gerente do projeto (opcional, usa usuário autenticado)
+   *               status:
+   *                 type: string
+   *                 enum: [Planejamento, Execução, Concluído, Cancelado]
+   *                 default: Planejamento
+   *               tapData:
+   *                 type: object
+   *                 description: Dados TAP flexíveis (Modo Estúdio)
+   *               accessControl:
+   *                 type: object
+   *                 properties:
+   *                   team:
+   *                     type: array
+   *                     items:
+   *                       type: string
+   *                     description: IDs dos membros da equipe
+   *                   isPublic:
+   *                     type: boolean
+   *                     default: false
+   *             example:
+   *               name: "Sistema de Gestão PMO"
+   *               portfolioId: "6914f23104ef277a57b28b80"
+   *               status: "Planejamento"
+   *               tapData:
+   *                 objetivo: "Desenvolver sistema de gestão"
+   *                 escopo: "Frontend + Backend + BD"
+   *               accessControl:
+   *                 isPublic: false
+   *     responses:
+   *       201:
+   *         description: Projeto criado com sucesso
+   *         content:
+   *           application/json:
+   *             schema:
+   *               allOf:
+   *                 - $ref: '#/components/schemas/Success'
+   *                 - type: object
+   *                   properties:
+   *                     data:
+   *                       $ref: '#/components/schemas/Project'
+   *       400:
+   *         description: Dados inválidos
+   *       401:
+   *         description: Não autorizado
+   *       403:
+   *         description: Sem permissão
    */
   async createProject(req, res) {
     try {
@@ -58,6 +129,74 @@ class ProjectController extends BaseController {
   /**
    * GET /api/projects
    * Buscar projetos acessíveis pelo usuário com filtros
+   * @swagger
+   * /api/projects:
+   *   get:
+   *     tags: [Projects]
+   *     summary: Listar projetos acessíveis
+   *     security:
+   *       - bearerAuth: []
+   *     parameters:
+   *       - in: query
+   *         name: page
+   *         schema:
+   *           type: integer
+   *           default: 1
+   *         description: Número da página
+   *       - in: query
+   *         name: limit
+   *         schema:
+   *           type: integer
+   *           default: 10
+   *         description: Itens por página
+   *       - in: query
+   *         name: search
+   *         schema:
+   *           type: string
+   *         description: Buscar por nome
+   *       - in: query
+   *         name: status
+   *         schema:
+   *           type: string
+   *           enum: [Planejamento, Execução, Concluído, Cancelado]
+   *         description: Filtrar por status
+   *       - in: query
+   *         name: portfolioId
+   *         schema:
+   *           type: string
+   *         description: Filtrar por portfólio
+   *       - in: query
+   *         name: managerId
+   *         schema:
+   *           type: string
+   *         description: Filtrar por gerente
+   *     responses:
+   *       200:
+   *         description: Lista de projetos
+   *         content:
+   *           application/json:
+   *             schema:
+   *               allOf:
+   *                 - $ref: '#/components/schemas/Success'
+   *                 - type: object
+   *                   properties:
+   *                     data:
+   *                       type: array
+   *                       items:
+   *                         $ref: '#/components/schemas/Project'
+   *                     pagination:
+   *                       type: object
+   *                       properties:
+   *                         current:
+   *                           type: integer
+   *                         pages:
+   *                           type: integer
+   *                         total:
+   *                           type: integer
+   *                         limit:
+   *                           type: integer
+   *       401:
+   *         description: Não autorizado
    */
   async getProjects(req, res) {
     try {
@@ -205,6 +344,65 @@ class ProjectController extends BaseController {
   /**
    * PUT /api/projects/:id/tapdata
    * Atualizar tapData do projeto (Modo Estúdio)
+   * @swagger
+   * /api/projects/{id}/tapdata:
+   *   put:
+   *     tags: [Projects]
+   *     summary: Atualizar dados TAP do projeto (Modo Estúdio)
+   *     security:
+   *       - bearerAuth: []
+   *     parameters:
+   *       - in: path
+   *         name: id
+   *         required: true
+   *         schema:
+   *           type: string
+   *         description: ID do projeto
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             description: Dados TAP flexíveis
+   *             example:
+   *               objetivo: "Desenvolver sistema de gestão PMO"
+   *               escopo: "Frontend + Backend + Database"
+   *               premissas: ["Equipe dedicada", "Prazo de 6 meses"]
+   *               restricoes: ["Orçamento limitado", "Tecnologia Node.js"]
+   *               stakeholders:
+   *                 - nome: "João Silva"
+   *                   papel: "Product Owner"
+   *                 - nome: "Maria Santos"
+   *                   papel: "Tech Lead"
+   *               cronograma:
+   *                 inicio: "2025-01-01"
+   *                 fim: "2025-06-30"
+   *                 fases:
+   *                   - nome: "Análise"
+   *                     duracao: "1 mês"
+   *                   - nome: "Desenvolvimento"
+   *                     duracao: "4 meses"
+   *                   - nome: "Testes"
+   *                     duracao: "1 mês"
+   *     responses:
+   *       200:
+   *         description: TAP Data atualizado com sucesso
+   *         content:
+   *           application/json:
+   *             schema:
+   *               allOf:
+   *                 - $ref: '#/components/schemas/Success'
+   *                 - type: object
+   *                   properties:
+   *                     data:
+   *                       $ref: '#/components/schemas/Project'
+   *       401:
+   *         description: Não autorizado
+   *       403:
+   *         description: Sem permissão para editar este projeto
+   *       404:
+   *         description: Projeto não encontrado
    */
   async updateTapData(req, res) {
     try {

@@ -21,7 +21,56 @@ class PortfolioController extends BaseController {
   /**
    * POST /api/portfolios
    * Criar novo portfólio
-   * Requer autenticação e role adequado
+   * @swagger
+   * /api/portfolios:
+   *   post:
+   *     tags: [Portfolios]
+   *     summary: Criar novo portfólio
+   *     security:
+   *       - bearerAuth: []
+   *     requestBody:
+   *       required: true
+   *       content:
+   *         application/json:
+   *           schema:
+   *             type: object
+   *             required:
+   *               - name
+   *             properties:
+   *               name:
+   *                 type: string
+   *                 description: Nome do portfólio
+   *               description:
+   *                 type: string
+   *                 description: Descrição do portfólio
+   *               ownerId:
+   *                 type: string
+   *                 description: ID do proprietário (opcional, usa usuário autenticado se não fornecido)
+   *             example:
+   *               name: "Portfolio Estratégico 2025"
+   *               description: "Portfolio de projetos estratégicos para 2025"
+   *     responses:
+   *       201:
+   *         description: Portfólio criado com sucesso
+   *         content:
+   *           application/json:
+   *             schema:
+   *               allOf:
+   *                 - $ref: '#/components/schemas/Success'
+   *                 - type: object
+   *                   properties:
+   *                     data:
+   *                       $ref: '#/components/schemas/Portfolio'
+   *       400:
+   *         description: Dados inválidos
+   *         content:
+   *           application/json:
+   *             schema:
+   *               $ref: '#/components/schemas/Error'
+   *       401:
+   *         description: Não autorizado
+   *       403:
+   *         description: Sem permissão
    */
   async createPortfolio(req, res) {
     try {
@@ -62,6 +111,63 @@ class PortfolioController extends BaseController {
   /**
    * GET /api/portfolios
    * Buscar portfólios acessíveis pelo usuário
+   * @swagger
+   * /api/portfolios:
+   *   get:
+   *     tags: [Portfolios]
+   *     summary: Listar portfólios acessíveis
+   *     security:
+   *       - bearerAuth: []
+   *     parameters:
+   *       - in: query
+   *         name: page
+   *         schema:
+   *           type: integer
+   *           default: 1
+   *         description: Número da página
+   *       - in: query
+   *         name: limit
+   *         schema:
+   *           type: integer
+   *           default: 10
+   *         description: Itens por página
+   *       - in: query
+   *         name: search
+   *         schema:
+   *           type: string
+   *         description: Buscar por nome
+   *       - in: query
+   *         name: ownerId
+   *         schema:
+   *           type: string
+   *         description: Filtrar por proprietário
+   *     responses:
+   *       200:
+   *         description: Lista de portfólios
+   *         content:
+   *           application/json:
+   *             schema:
+   *               allOf:
+   *                 - $ref: '#/components/schemas/Success'
+   *                 - type: object
+   *                   properties:
+   *                     data:
+   *                       type: array
+   *                       items:
+   *                         $ref: '#/components/schemas/Portfolio'
+   *                     pagination:
+   *                       type: object
+   *                       properties:
+   *                         current:
+   *                           type: integer
+   *                         pages:
+   *                           type: integer
+   *                         total:
+   *                           type: integer
+   *                         limit:
+   *                           type: integer
+   *       401:
+   *         description: Não autorizado
    */
   async getPortfolios(req, res) {
     try {
