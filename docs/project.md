@@ -3116,9 +3116,189 @@ _(Resuma os testes automatizados criados para validar os mecanismos implementado
 
 # 9. Revisão do Modelo de Simulação do Sistema Novo
 
-_(Apresente a revisão do modelo de simulação e a comparação entre os resultados do sistema atual e do novo, incluindo condições normais, de exceção e de limite.)_
+## 9.1  Simulação das Melhorias
+
+## 9.2 Simulação das Condições de Exceção
+
+&emsp;A simulação das condições de exceção tem como objetivo avaliar o comportamento do sistema novo (TO BE) diante de situações anormais, como falhas ou quedas de serviços internos. Enquanto as simulações da Seção 7 demonstraram o funcionamento do sistema em condições normais de operação, esta seção analisa cenários de exceção que podem comprometer a disponibilidade, segurança ou usabilidade da plataforma.
+
+&emsp;A identificação e simulação desses cenários permite:
+
+- Avaliar a resiliência da arquitetura proposta
+- Identificar pontos únicos de falha (Single Points of Failure - SPOF)
+- Validar mecanismos de degradação graciosa (graceful degradation)
+- Dimensionar estratégias de recuperação e contingência
+
+&emsp;Os cenários de exceção foram selecionados com base nos componentes críticos da arquitetura TO BE, priorizando aqueles que, em caso de falha, impactam diretamente os Requisitos Não Funcionais (RNFs) de Rastreabilidade, Segurança e Usabilidade/PLN.
+
+
+
+
+
+&emsp;A partir da análise da arquitetura TO BE (Seção 6), foram identificados três cenários de exceção críticos, cada um relacionado a um dos RNFs prioritários do projeto:
+
+### Cenário 1: Falha do Banco de Logs (Rastreabilidade)
+
+**Componente Afetado:** `<<noSQL>>` (Banco de Logs)
+
+**Descrição:**
+&emsp;O Banco de Logs é o componente responsável por armazenar de forma imutável e centralizada todos os eventos de auditoria do sistema (quem, o quê, quando, contexto). Ele recebe eventos de forma assíncrona dos `<<Serviços Gerais>>`, `<<Serviço do Modo Estúdio>>`, `<<API Gateway>>` e demais componentes que executam operações de escrita ou leitura sensível.
+
+&emsp;Uma falha neste componente pode ocorrer devido a:
+
+- Sobrecarga de escrita (volume de eventos excede a capacidade de processamento)
+- Falha de infraestrutura (indisponibilidade do serviço de banco de dados)
+- Corrupção de dados (falha de disco, erro de replicação)
+- Esgotamento de espaço de armazenamento
+
+**Impacto Esperado:**
+
+- **Perda temporária da capacidade de rastreamento:** Novos eventos não são registrados durante o período de indisponibilidade
+- **Impossibilidade de auditoria em tempo real:** Consultas ao histórico de ações recentes falham
+- **Risco de não-conformidade:** Violação temporária dos requisitos de auditoria e LGPD
+- **Degradação da detecção de anomalias:** O `<<Cache>>` pode compensar parcialmente, mas não substitui o registro permanente
+
+**Dependências Afetadas:**
+
+- `<<Serviços Gerais>>`: Operações de escrita podem falhar ou ficar bloqueadas aguardando confirmação de log
+- `<<Serviço de Autorização>>`: Consultas de auditoria para validação de permissões podem falhar
+- `<<API Gateway>>`: Registro de requisições sensíveis é interrompido
+- Dashboards de monitoramento e compliance ficam desatualizados
+
+
+
+### Cenário 2: Falha do Banco Vetorial (Usabilidade/PLN)
+
+**Componente Afetado:** `<<Banco Vetorial>>`
+
+**Descrição:**
+&emsp;O Banco Vetorial armazena embeddings (representações vetoriais) de documentos e dados não-estruturados, permitindo a busca semântica que alimenta o `<<Serviço de RAG e IA>>`. Este componente é alimentado por um processo ETL que extrai texto dos documentos no `<<Bucket>>`, gera embeddings via modelos de linguagem e os indexa para consulta rápida.
+
+&emsp;Uma falha neste componente pode ocorrer devido a:
+
+- Indisponibilidade do serviço de banco vetorial
+- Corrupção do índice vetorial
+- Falha no processo de sincronização entre `<<Bucket>>` e `<<Banco Vetorial>>`
+- Esgotamento de recursos computacionais para processamento de embeddings
+
+**Impacto Esperado:**
+
+- **Perda da funcionalidade de busca semântica:** O chatbot não consegue responder perguntas que dependem de busca em documentos
+- **Degradação da experiência de PLN:** Usuários não conseguem fazer consultas em linguagem natural sobre conteúdo não-estruturado
+- **Retorno ao modelo AS IS:** Usuários são forçados a buscar informações manualmente em arquivos PDF e documentos
+- **Funcionalidade parcial do RAG:** Consultas a dados estruturados no `<<noSQL>>` (Banco de Estado) continuam funcionando, mas sem contexto documental
+
+**Dependências Afetadas:**
+
+- `<<Serviço de RAG e IA>>`: Perde a capacidade de busca semântica, mantendo apenas consultas estruturadas
+- `<<Frontend do Sistema>>`: Chatbot exibe mensagens de erro ou respostas incompletas
+- Usuários do PMO perdem acesso rápido a informações históricas em TAPs e relatórios
+
+
+
+### Cenário 3: Falha do Serviço de Autenticação (Segurança)
+
+**Componente Afetado:** `<<Serviço de Autenticação>>`
+
+**Descrição:**
+&emsp;O Serviço de Autenticação é o ponto de entrada do modelo Zero-Trust, responsável por validar credenciais de usuários, integrar com o provedor de identidade  e impor Multi-Factor Authentication (MFA). Ele emite tokens JWT que são validados pelo `<<API Gateway>>` em todas as requisições subsequentes.
+
+&emsp;Uma falha neste componente pode ocorrer devido a:
+
+- Indisponibilidade do provedor de identidade
+- Falha na integração com o provedor de MFA (SMS, aplicativo autenticador)
+- Sobrecarga de requisições de autenticação (ataque DDoS, pico de acessos simultâneos)
+- Expiração ou revogação de certificados de integração
+
+**Impacto Esperado:**
+
+- **Bloqueio de novos logins:** Usuários não conseguem autenticar-se no sistema
+- **Sessões ativas continuam funcionando:** Usuários já autenticados podem continuar operando até a expiração de seus tokens JWT (tempo de vida configurável, tipicamente 1-4 horas)
+- **Risco de segurança em cenários de degradação:** Se a organização optar por desativar temporariamente o MFA para manter operações críticas, a superfície de ataque aumenta significativamente
+- **Impossibilidade de acesso ao Modo Estúdio:** Novos acessos à `<<Aplicação Modo Estúdio>>` são bloqueados
+
+**Dependências Afetadas:**
+
+- `<<API Gateway>>`: Não consegue validar novos tokens, mas continua validando tokens existentes
+- `<<Frontend do Sistema>>` e `<<Aplicação Modo Estúdio>>`: Tela de login fica indisponível
+- `<<Serviço de Autorização>>`: Continua funcionando para usuários já autenticados
+- Operações críticas do PMO podem ser interrompidas se a falha ocorrer durante horário de pico
 
 ---
+
+###  Matriz de Cenários de Exceção
+
+&emsp;A tabela a seguir consolida os cenários identificados, relacionando-os aos RNFs afetados, componentes críticos e impacto operacional:
+
+<div align="center">
+
+| Cenário de Exceção                          | RNF Afetado     | Componente Crítico            | Impacto Operacional                                        | Severidade |
+| ------------------------------------------- | --------------- | ----------------------------- | ---------------------------------------------------------- | ---------- |
+| **Falha do Banco de Logs**                  | Rastreabilidade | `<<noSQL>>` (Banco de Logs)   | Perda de auditoria, risco de não-conformidade LGPD         | Alta       |
+| **Falha do Banco Vetorial**                 | Usabilidade/PLN | `<<Banco Vetorial>>`          | Perda de busca semântica, degradação do chatbot            | Média      |
+| **Falha do Serviço de Autenticação (MFA)**  | Segurança       | `<<Serviço de Autenticação>>` | Bloqueio de novos logins, risco de segurança em degradação | Crítica    |
+
+</div>
+
+&emsp;A severidade foi classificada considerando:
+
+- **Crítica:** Impede operações essenciais do sistema ou cria risco de segurança grave
+- **Alta:** Compromete requisitos de compliance ou funcionalidades prioritárias
+- **Média:** Degrada experiência do usuário, mas permite operação com funcionalidade reduzida
+
+---
+
+###  Estratégias de Mitigação e Degradação Graciosa
+
+&emsp;Para cada cenário de exceção, a arquitetura TO BE deve prever mecanismos de mitigação e degradação graciosa que minimizem o impacto operacional:
+
+#### Mitigação - Cenário 1 (Falha do Banco de Logs)
+
+**Estratégias Preventivas:**
+
+- Implementar fila de mensagens entre os serviços e o Banco de Logs, permitindo buffer temporário de eventos
+- Configurar replicação geográfica do banco NoSQL para alta disponibilidade
+- Estabelecer alertas de monitoramento para capacidade de armazenamento e throughput de escrita
+
+**Degradação Graciosa:**
+
+- Em caso de falha, os serviços continuam operando, mas armazenam eventos localmente em cache ou arquivo temporário
+- Após recuperação do Banco de Logs, um processo de reconciliação sincroniza os eventos pendentes
+- Operações críticas de escrita podem ser temporariamente bloqueadas se a auditoria for obrigatória por política de compliance
+
+#### Mitigação - Cenário 2 (Falha do Banco Vetorial)
+
+**Estratégias Preventivas:**
+
+- Manter réplicas do índice vetorial em múltiplas regiões
+- Implementar cache de consultas frequentes no `<<Serviço de RAG e IA>>`
+- Estabelecer processo de backup e restauração do índice vetorial
+
+**Degradação Graciosa:**
+
+- O `<<Serviço de RAG e IA>>` detecta a indisponibilidade do Banco Vetorial e passa a operar em "modo estruturado"
+- Consultas são redirecionadas exclusivamente para o `<<noSQL>>` (Banco de Estado), respondendo apenas perguntas sobre dados estruturados
+- O chatbot exibe mensagem informativa: "Busca em documentos temporariamente indisponível. Consultas sobre dados de projetos continuam funcionando."
+
+#### Mitigação - Cenário 3 (Falha do Serviço de Autenticação)
+
+**Estratégias Preventivas:**
+
+- Configurar alta disponibilidade do provedor de identidade
+- Implementar múltiplos provedores de MFA (SMS, aplicativo autenticador, biometria)
+- Estabelecer tokens JWT com tempo de vida configurável baseado em criticidade da operação
+
+**Degradação Graciosa:**
+
+- Usuários já autenticados continuam operando até expiração de seus tokens
+- Implementar mecanismo de "break-glass" (acesso de emergência) para administradores, com auditoria reforçada
+- Em caso de falha prolongada, avaliar ativação de autenticação de backup (sem MFA) apenas para operações críticas, com registro obrigatório no Banco de Logs
+
+---
+
+
+
+
 
 # 10. Ajustes na Implementação
 
