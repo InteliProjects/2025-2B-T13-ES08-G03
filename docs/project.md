@@ -3133,8 +3133,6 @@ _(Resuma os testes automatizados criados para validar os mecanismos implementado
 
 
 
-
-
 &emsp;A partir da análise da arquitetura TO BE (Seção 6), foram identificados três cenários de exceção críticos, cada um relacionado a um dos RNFs prioritários do projeto:
 
 ### Cenário 1: Falha do Banco de Logs (Rastreabilidade)
@@ -3248,51 +3246,119 @@ _(Resuma os testes automatizados criados para validar os mecanismos implementado
 
 ---
 
-###  Estratégias de Mitigação e Degradação Graciosa
+## 9.3 Simulação das Condições Limites do Sistema com as Melhorias
 
-&emsp;Para cada cenário de exceção, a arquitetura TO BE deve prever mecanismos de mitigação e degradação graciosa que minimizem o impacto operacional:
+&emsp;A simulação das condições limites avalia o comportamento do sistema TO BE quando submetido a cargas extremas de utilização. Enquanto a Seção 7 demonstrou o funcionamento em condições normais e a Seção 9.2 analisou falhas de componentes, esta seção explora os **limites de capacidade** da arquitetura proposta.
 
-#### Mitigação - Cenário 1 (Falha do Banco de Logs)
+&emsp;A identificação e simulação desses cenários permite:
 
-**Estratégias Preventivas:**
+- Identificar gargalos de desempenho antes da implantação
+- Dimensionar adequadamente a infraestrutura
+- Validar mecanismos de proteção contra sobrecarga
+- Planejar estratégias de crescimento do sistema
 
-- Implementar fila de mensagens entre os serviços e o Banco de Logs, permitindo buffer temporário de eventos
-- Configurar replicação geográfica do banco NoSQL para alta disponibilidade
-- Estabelecer alertas de monitoramento para capacidade de armazenamento e throughput de escrita
+&emsp;Os cenários limites foram selecionados com base nos componentes críticos da arquitetura TO BE e nos três RNFs prioritários. Foram identificados três cenários limites críticos, cada um relacionado a um dos RNFs do projeto:
 
-**Degradação Graciosa:**
+### Cenário 1: Tentativas Massivas de Autenticação 
 
-- Em caso de falha, os serviços continuam operando, mas armazenam eventos localmente em cache ou arquivo temporário
-- Após recuperação do Banco de Logs, um processo de reconciliação sincroniza os eventos pendentes
-- Operações críticas de escrita podem ser temporariamente bloqueadas se a auditoria for obrigatória por política de compliance
+**Componente Afetado:** `<<Serviço de Autenticação>>`
 
-#### Mitigação - Cenário 2 (Falha do Banco Vetorial)
+**Descrição:**
+&emsp;Simula um volume massivo de tentativas de login em curto período de tempo. Pode ocorrer devido a:
 
-**Estratégias Preventivas:**
+- Tentativas automatizadas de descobrir senhas (ataque de força bruta)
+- Uso de senhas vazadas de outros sistemas
+- Pico legítimo de acessos (início de trimestre, treinamentos)
+- Sobrecarga intencional do serviço (ataque de negação de serviço)
 
-- Manter réplicas do índice vetorial em múltiplas regiões
-- Implementar cache de consultas frequentes no `<<Serviço de RAG e IA>>`
-- Estabelecer processo de backup e restauração do índice vetorial
+**Limite Crítico:**
+- 500+ tentativas de login por minuto
+- Duração: 10-30 minutos
 
-**Degradação Graciosa:**
+**Impacto Esperado:**
+- Aumento do tempo de resposta (de 200ms para 1-2s)
+- Bloqueio temporário de endereços suspeitos
+- Possível bloqueio de usuários legítimos se o sistema não distinguir corretamente
 
-- O `<<Serviço de RAG e IA>>` detecta a indisponibilidade do Banco Vetorial e passa a operar em "modo estruturado"
-- Consultas são redirecionadas exclusivamente para o `<<noSQL>>` (Banco de Estado), respondendo apenas perguntas sobre dados estruturados
-- O chatbot exibe mensagem informativa: "Busca em documentos temporariamente indisponível. Consultas sobre dados de projetos continuam funcionando."
+**Objetivo da Simulação:**
+- Verificar se o sistema mantém tempo de resposta < 2s para usuários legítimos
+- Avaliar capacidade de detectar e bloquear ataques
+- Garantir que usuários válidos não sejam bloqueados indevidamente
 
-#### Mitigação - Cenário 3 (Falha do Serviço de Autenticação)
 
-**Estratégias Preventivas:**
 
-- Configurar alta disponibilidade do provedor de identidade
-- Implementar múltiplos provedores de MFA (SMS, aplicativo autenticador, biometria)
-- Estabelecer tokens JWT com tempo de vida configurável baseado em criticidade da operação
+### Cenário 2: Volume Massivo de Logs 
 
-**Degradação Graciosa:**
+**Componente Afetado:** `<<noSQL>>` (Banco de Logs)
 
-- Usuários já autenticados continuam operando até expiração de seus tokens
-- Implementar mecanismo de "break-glass" (acesso de emergência) para administradores, com auditoria reforçada
-- Em caso de falha prolongada, avaliar ativação de autenticação de backup (sem MFA) apenas para operações críticas, com registro obrigatório no Banco de Logs
+**Descrição:**
+&emsp;Simula geração massiva de eventos de auditoria quando múltiplas operações ocorrem simultaneamente. Pode ocorrer devido a:
+
+- Fechamento de trimestre com aprovação de múltiplos projetos
+- Importação de projetos históricos
+- Consultas complexas ao histórico
+- Tentativas de acesso não autorizado
+
+**Limite Crítico:**
+- 5.000+ eventos de auditoria por minuto
+- Duração: 30-60 minutos
+
+**Impacto Esperado:**
+- Aumento do tempo de escrita de logs (de 50ms para 200-500ms)
+- Acúmulo temporário de eventos aguardando processamento
+- Consultas ao histórico podem demorar mais tempo
+- Possível limitação temporária de operações não-críticas
+
+**Objetivo da Simulação:**
+- Verificar se o sistema processa 5.000 eventos/minuto sem perda de dados
+- Avaliar tempo de escrita de logs durante sobrecarga
+- Garantir que consultas ao histórico continuem funcionando
+
+
+### Cenário 3: Consultas Complexas ao Chatbot
+
+**Componente Afetado:** `<<Banco Vetorial>>` + `<<Serviço de RAG e IA>>`
+
+**Descrição:**
+&emsp;Simula uso intensivo do chatbot com múltiplos usuários fazendo consultas simultâneas sobre grande volume de documentos. Pode ocorrer devido a:
+
+- Treinamentos com dezenas de pessoas testando o chatbot
+- Preparação de reuniões estratégicas e relatórios
+- Sistema com 10.000+ documentos indexados
+- Perguntas complexas que exigem busca em múltiplos documentos
+
+**Limite Crítico:**
+- 100+ consultas simultâneas ao chatbot
+- Base de 10.000+ documentos indexados
+- Duração: 15-30 minutos
+
+**Impacto Esperado:**
+- Aumento do tempo de resposta (de 2-3s para 10-15s)
+- Possível redução da qualidade das respostas
+- Consultas aguardando processamento em fila
+- Necessidade de usar respostas armazenadas para perguntas frequentes
+
+**Objetivo da Simulação:**
+- Verificar se o sistema processa 100 consultas simultâneas sem falhar
+- Avaliar tempo de resposta durante sobrecarga
+- Garantir que a qualidade das respostas não degrade significativamente
+
+
+### Matriz de Cenários Limites
+
+&emsp;A tabela consolida os cenários limites identificados:
+
+<div align="center">
+
+| Cenário Limite                          | RNF Relacionado | Componente Crítico                    | Limite Crítico             |
+| --------------------------------------- | --------------- | ------------------------------------- | -------------------------- |
+| **Tentativas Massivas de Autenticação** | Segurança       | `<<Serviço de Autenticação>>`         | 500+ tentativas/min      |
+| **Volume Massivo de Logs**              | Rastreabilidade | `<<noSQL>>` (Banco de Logs)           | 5.000+ eventos/min        |
+| **Consultas Complexas ao Chatbot**      | Usabilidade/PLN | `<<Banco Vetorial>>` + `<<RAG e IA>>` | 100+ consultas simultâneas |
+
+</div>
+
+&emsp;Os limites críticos foram definidos considerando o perfil de utilização do PMO, crescimento projetado do sistema e margem de segurança para picos de uso.
 
 ---
 
