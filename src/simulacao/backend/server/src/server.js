@@ -1,6 +1,7 @@
 require('dotenv').config();
 const app = require('./app');
 const connectDB = require('./Infrastructure/database');
+const { initializeMinIO } = require('./Infrastructure/minio');
 
 const PORT = process.env.PORT || 3000;
 let server;
@@ -35,6 +36,9 @@ const startServer = async () => {
     console.log('🔄 Starting server...');
     await connectDB();
     console.log('📄 MongoDB connected successfully');
+
+    // Initialize MinIO
+    await initializeMinIO();
 
     // Start HTTP server
     server = app.listen(PORT, '0.0.0.0', () => {
