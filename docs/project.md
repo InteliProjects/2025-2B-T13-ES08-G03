@@ -3114,44 +3114,20 @@ _(Descreva brevemente a implementação prática das táticas e componentes arqu
 
  Os cenários a seguir foram elaborados com o objetivo de validar o comportamento dos componentes responsáveis por rastreabilidade, segurança e usabilidade/PLN. Cada conjunto de testes será automatizado e integrado aos pipelines de validação contínua do sistema, permitindo mensuração de desempenho, consistência e resiliência.
 
-#### **Rastreabilidade**
-
-1. Verificar que cada ação realizada por um usuário ou automação é registrada com identificador único, autor, data e hora.
-2. Validar que edições simultâneas no mesmo contrato geram logs distintos e que o mecanismo de controle de concorrência evita perda de versão.
-3. Confirmar que alterações disparadas por fluxos automatizados (ex.: Power Automate) são gravadas com origem e contexto identificáveis.
-4. Testar que exclusões lógicas e restaurações de versões preservam histórico e relações entre entidades associadas.
-5. Avaliar se todos os logs provenientes de diferentes fontes (SharePoint, Power Automate, módulos internos) são consolidados em um repositório unificado.
-6. Verificar a consistência e integridade dos registros de auditoria após falhas de rede, reinícios ou crashes do serviço.
-7. Testar a capacidade de consulta, filtragem e correlação de eventos por usuário, período, tipo de evento e entidade relacionada.
-8. Confirmar que a restauração de uma versão anterior mantém dependências referenciadas (metadados, vínculos e identificadores relacionais).
-9. Verificar que alertas de auditoria são gerados quando padrões de acesso ou modificação fogem do comportamento esperado.
-10. Validar a imutabilidade dos registros de log após sua criação, respeitando políticas de retenção e compliance.
-
 #### **Segurança**
 
-1. Testar autenticação multifator (MFA) para os diferentes perfis de usuário e fluxos de autenticação SSO.
-2. Verificar o bloqueio de conta e mecanismos de proteção após tentativas de login inválidas consecutivas.
-3. Validar a detecção e revogação de credenciais comprometidas, incluindo o encerramento de sessões ativas.
-4. Avaliar o comportamento do sistema diante de acessos simultâneos originados de localidades/IPs distintos e atípicos.
-5. Simular downloads em massa de arquivos confidenciais e verificar se o sistema detecta e alerta tentativa de exfiltração.
-6. Confirmar que arquivos armazenados em repouso estão criptografados e que cópias fora do sistema permanecem inacessíveis por falta de chave.
-7. Testar o bloqueio e registro de tentativas de exclusão de dados sensíveis, incluindo ações realizadas por automações.
-8. Avaliar o tempo e a eficácia do processo de recuperação de dados segundo as políticas de backup.
-9. Verificar que o mecanismo de autorização é aplicado em consultas do chatbot e em APIs de integração.
-10. Simular ataques ao chatbot (ex.: injeção de prompt, queries massivas) e validar mecanismos de *rate limiting*, detecção e bloqueio.
-
-#### **Usabilidade e PLN**
-
-1. Medir o tempo médio necessário para formalizar um novo projeto usando o fluxo guiado (*wizard*) da interface.
-2. Verificar a presença de feedbacks visuais e validações em tempo real durante o preenchimento de formulários dinâmicos.
-3. Avaliar a precisão e coerência da geração automática de documentos (TAP) a partir dos dados estruturados fornecidos.
-4. Medir o tempo de resposta do chatbot para consultas simples e para consultas que exigem agregação de dados.
-5. Confirmar que o chatbot informa as fontes ou documentos utilizados para gerar a resposta (citação de referências).
-6. Testar se o sistema lida adequadamente com consultas ambíguas, solicitando contexto adicional quando necessário.
-7. Avaliar a qualidade da busca semântica e o ranqueamento dos resultados frente a consultas com termos equivalentes.
-8. Verificar o comportamento da interface e do chatbot sob alta carga de consultas simultâneas e em situações de degradação graciosa.
-9. Medir satisfação do usuário por meio de métricas objetivas (tempo de tarefa, taxa de sucesso) e pesquisa qualitativa controlada.
-10. Confirmar que o chatbot respeita o contexto do usuário e as limitações de acesso por perfil ao apresentar respostas.
+| Mecanismo / Componente                                     | Cenário de Teste (A)                                                | Como o Teste Será Executado (Procedimento TDD)                                                                           | Parâmetros de Entrada                                                          | Saída Esperada / Critérios de Aceitação (B)                                                                     | Alinhamento com Cenários de Simulação                                |
+| ---------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **Autenticação e MFA**                                     | 1. Validação da MFA para diferentes perfis e fluxos SSO             | Criar teste que envia requisição de login → capturar desafio de MFA → validar segundo fator → verificar emissão de token | Credenciais válidas; método MFA (token, app, FIDO2, SMS); fluxo SSO habilitado | Login somente após segundo fator; rejeição de tentativas sem MFA; logs completos da tentativa                   | Simulação de login por perfis administrativos, operadores e externos |
+| **Proteção contra tentativas inválidas (Account Lockout)** | 2. Bloqueio após tentativas consecutivas fracassadas                | Executar loop de tentativas → submeter credenciais inválidas → medir tempo e resposta → validar evento de bloqueio       | Número de tentativas (N); credenciais incorretas                               | Conta bloqueada após N tentativas; mensagem genérica; desbloqueio somente por fluxo autorizado; registro em log | Cenário de simulação de ataque de força bruta                        |
+| **Credenciais comprometidas e revogação**                  | 3. Revogação de credenciais comprometidas e encerramento de sessões | Gerar token ativo → iniciar sessão → revogar credenciais → enviar requisição protegida → verificar status                | Token ativo; evento de revogação; sessão iniciada                              | Sessões encerradas ≤ 5s; novos tokens não podem ser emitidos; logs completos                                    | Simulação de credencial vazada em uso por atacante                   |
+| **Acessos simultâneos suspeitos**                          | 4. Acessos simultâneos de IP/localidade divergente                  | Iniciar login legítimo → abrir segunda sessão de outra localidade simulada → comparar comportamento                      | IP 1 (legítimo); IP 2 (suspeito); sessão concorrente                           | Alerta de risco; possível bloqueio; encerramento de sessões; registro correlacionado                            | Cenário de acesso anômalo detectado após vazamento                   |
+| **Detecção de exfiltração**                                | 5. Downloads em massa de arquivos confidenciais                     | Script automatizado solicita N downloads em segundos → validar disparo de alerta                                         | N downloads (acima do limiar); usuário autenticado                             | Alerta ≤ 2s; interrupção automática; log com metadados; rejeição de novas solicitações                          | Simulação de exfiltração por agente interno ou malware               |
+| **Criptografia em repouso**                                | 6. Tentativa de abrir arquivo fora da plataforma                    | Gerar arquivo criptografado → exportar → tentar abrir com e sem chave → medir comportamento                              | Arquivo criptografado; ausência de chave                                       | Acesso negado; validação de AES-256 ou similar; logs de tentativas                                              | Simulação de perda de mídia ou vazamento físico                      |
+| **Proteção contra exclusão de dados sensíveis**            | 7. Tentativa de exclusão de dados altamente sensíveis               | Enviar requisição DELETE com permissões insuficientes ou automação → verificar resposta                                  | Requisição DELETE; credenciais comuns; chamadas automatizadas                  | Exclusão bloqueada; log obrigatório; alerta para administradores                                                | Simulação de sabotagem interna ou falha automatizada                 |
+| **Backup e recuperação**                                   | 8. Teste de restauração e conformidade RPO/RTO                      | Acionar rotina de backup → simular falha → restaurar estado anterior → comparar hashes                                   | Snapshot; horário do backup; conjunto de arquivos                              | Restauração íntegra; RPO/RTO cumpridos; dados verificáveis por hash                                             | Simulação de falha grave, indisponibilidade ou corrupção             |
+| **Autorização no chatbot e APIs**                          | 9. Verificação de permissões em consultas                           | Usuário autenticado → enviar pergunta ao chatbot → realizar chamada de API → validar filtros                             | Perfil do usuário; consulta/plano de escopo                                    | Chatbot retorna somente dados autorizados; APIs filtram resultados; logs de negação                             | Simulação de tentativa de acessar dados privados via chatbot         |
+| **Resiliência a ataques ao chatbot**                       | 10. Testes de injeção de prompt e *rate limiting*                   | Enviar prompts maliciosos e grande volume de requisições → analisar respostas e bloqueio                                 | Prompt malicioso; volume: 1000 req/min                                         | *Rate limiting* ativo; bloqueio seguro; nenhuma divulgação de instruções internas; log de abuso                 | Simulação de ataque automatizado ou exploração                       |
 
 
 ---
