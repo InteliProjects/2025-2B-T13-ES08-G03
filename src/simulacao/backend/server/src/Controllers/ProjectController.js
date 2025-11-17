@@ -3,8 +3,9 @@ const { ProjectService } = require('../Services');
 
 class ProjectController extends BaseController {
   constructor() {
-    super();
-    this.projectService = new ProjectService();
+    const projectService = new ProjectService();
+    super(projectService);
+    this.projectService = projectService;
     
     // Bind methods para usar como middlewares
     this.createProject = this.createProject.bind(this);

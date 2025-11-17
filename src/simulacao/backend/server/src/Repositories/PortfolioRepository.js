@@ -32,6 +32,44 @@ class PortfolioRepository extends BaseRepository {
   }
 
   /**
+   * Buscar portfólio por ID
+   * @param {string} id - ID do portfólio
+   * @returns {Promise<Object|null>} - Portfólio encontrado
+   */
+  async findById(id) {
+    try {
+      const portfolio = await this.model
+        .findById(id)
+        .notDeleted()
+        .populate('ownerId', 'name username email')
+        .exec();
+
+      return portfolio ? portfolio.toSafeObject() : null;
+    } catch (error) {
+      throw new Error(`Erro ao buscar portfólio: ${error.message}`);
+    }
+  }
+
+  /**
+   * Buscar todos os portfólios
+   * @param {Object} filter - Filtros de busca
+   * @returns {Promise<Array>} - Lista de portfólios
+   */
+  async findAll(filter = {}) {
+    try {
+      return await this.model
+        .find(filter)
+        .notDeleted()
+        .populate('ownerId', 'name username email')
+        .sort({ createdAt: -1 })
+        .lean()
+        .exec();
+    } catch (error) {
+      throw new Error(`Erro ao buscar portfólios: ${error.message}`);
+    }
+  }
+
+  /**
    * Buscar portfólio com contagem de projetos
    * @param {string} id - ID do portfólio
    * @returns {Promise<Object|null>} - Portfólio com metadados

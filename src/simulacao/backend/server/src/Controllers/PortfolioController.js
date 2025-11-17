@@ -3,8 +3,9 @@ const { PortfolioService } = require('../Services');
 
 class PortfolioController extends BaseController {
   constructor() {
-    super();
-    this.portfolioService = new PortfolioService();
+    const portfolioService = new PortfolioService();
+    super(portfolioService);
+    this.portfolioService = portfolioService;
     
     // Bind methods para usar como middlewares
     this.createPortfolio = this.createPortfolio.bind(this);
@@ -16,6 +17,7 @@ class PortfolioController extends BaseController {
     this.getPortfoliosByOwner = this.getPortfoliosByOwner.bind(this);
     this.transferOwnership = this.transferOwnership.bind(this);
     this.validatePortfolioData = this.validatePortfolioData.bind(this);
+    this.getPortfolioDashboard = this.getPortfolioDashboard.bind(this);
   }
 
   /**

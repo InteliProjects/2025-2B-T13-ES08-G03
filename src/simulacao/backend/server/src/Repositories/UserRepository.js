@@ -7,6 +7,43 @@ class UserRepository extends BaseRepository {
   }
 
   /**
+   * Buscar usuário por ID
+   * @param {string} id - ID do usuário
+   * @returns {Promise<Object|null>} - Usuário encontrado
+   */
+  async findById(id) {
+    try {
+      const user = await this.model
+        .findById(id)
+        .notDeleted()
+        .lean()
+        .exec();
+
+      return user ? user : null;
+    } catch (error) {
+      throw new Error(`Erro ao buscar usuário por ID: ${error.message}`);
+    }
+  }
+
+  /**
+   * Buscar todos os usuários
+   * @param {Object} filter - Filtros de busca
+   * @returns {Promise<Array>} - Lista de usuários
+   */
+  async findAll(filter = {}) {
+    try {
+      return await this.model
+        .find(filter)
+        .notDeleted()
+        .sort({ createdAt: -1 })
+        .lean()
+        .exec();
+    } catch (error) {
+      throw new Error(`Erro ao buscar usuários: ${error.message}`);
+    }
+  }
+
+  /**
    * Buscar usuário por username
    * @param {string} username - Username do usuário
    * @returns {Promise<Object|null>} - Usuário encontrado ou null

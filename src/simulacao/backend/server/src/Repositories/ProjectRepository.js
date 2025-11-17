@@ -8,6 +8,47 @@ class ProjectRepository extends BaseRepository {
   }
 
   /**
+   * Buscar projeto por ID
+   * @param {string} id - ID do projeto
+   * @returns {Promise<Object|null>} - Projeto encontrado
+   */
+  async findById(id) {
+    try {
+      const project = await this.model
+        .findById(id)
+        .notDeleted()
+        .populate('managerId', 'name username email')
+        .populate('portfolioId', 'name')
+        .populate('accessControl.team', 'name username email')
+        .exec();
+
+      return project ? project.toSafeObject() : null;
+    } catch (error) {
+      throw new Error(`Erro ao buscar projeto: ${error.message}`);
+    }
+  }
+
+  /**
+   * Buscar todos os projetos
+   * @param {Object} filter - Filtros de busca
+   * @returns {Promise<Array>} - Lista de projetos
+   */
+  async findAll(filter = {}) {
+    try {
+      return await this.model
+        .find(filter)
+        .notDeleted()
+        .populate('managerId', 'name username email')
+        .populate('portfolioId', 'name')
+        .sort({ createdAt: -1 })
+        .lean()
+        .exec();
+    } catch (error) {
+      throw new Error(`Erro ao buscar projetos: ${error.message}`);
+    }
+  }
+
+  /**
    * Buscar projetos acessíveis por usuário (RBAC)
    * @param {string} userId - ID do usuário
    * @param {string} userRole - Role do usuário

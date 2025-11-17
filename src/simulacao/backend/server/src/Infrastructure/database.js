@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const connectDB = async () => {
+const connectDB = async (retries = 5) => {
   try {
     const mongoUri = process.env.MONGODB_URI || 'mongodb://admin:password@backend-mongodb:27017/pmo_estacao_luz?authSource=admin';
     
@@ -9,8 +9,9 @@ const connectDB = async () => {
     
     const options = {
       maxPoolSize: 10, // Maximum number of connections
-      serverSelectionTimeoutMS: 10000, // Increase timeout to 10 seconds
+      serverSelectionTimeoutMS: 15000, // Increase timeout to 15 seconds
       socketTimeoutMS: 45000, // Close sockets after 45 seconds of inactivity
+      connectTimeoutMS: 15000, // Connection timeout
     };
 
     const conn = await mongoose.connect(mongoUri, options);
@@ -33,7 +34,14 @@ const connectDB = async () => {
 
     return conn;
   } catch (error) {
-    console.error('❌ MongoDB connection failed:', error);
+    console.error(`❌ MongoDB connection failed (attempt ${6 - retries}/${6}):`, error.message);
+    
+    if (retries > 0) {
+      console.log(`⏳ Retrying in 5 seconds... (${retries} attempts left)`);
+      await new Promise(resolve => setTimeout(resolve, 5000));
+      return connectDB(retries - 1);
+    }
+    
     throw error;
   }
 };
