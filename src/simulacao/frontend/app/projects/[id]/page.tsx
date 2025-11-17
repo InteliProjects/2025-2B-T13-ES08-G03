@@ -1,10 +1,11 @@
 "use client"
 
-import { useState, useEffect, use } from "react"
+import { useState, useEffect, use, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { Header } from "@/components/layout/header"
 import { getApiClient } from "@/lib/api"
-import type { Project, ProjectDetailResponse, UpdateProjectRequest } from "@/types/api"
+import { listProjectDocuments, uploadDocument, downloadDocument, deleteDocument, downloadFileFromBlob } from "@/lib/documents"
+import type { Project, ProjectDetailResponse, UpdateProjectRequest, Document } from "@/types/api"
 
 export default function ProjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter()
@@ -15,9 +16,15 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
   const [editing, setEditing] = useState(false)
   const [saving, setSaving] = useState(false)
   const [data, setData] = useState<UpdateProjectRequest>({})
+  const [documents, setDocuments] = useState<Document[]>([])
+  const [loadingDocuments, setLoadingDocuments] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     loadProject()
+    loadDocuments()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resolvedParams.id])
 
   const loadProject = async () => {
@@ -49,6 +56,87 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
     } finally {
       setSaving(false)
     }
+  }
+
+  const loadDocuments = async () => {
+    try {
+      setLoadingDocuments(true)
+      const response = await listProjectDocuments(resolvedParams.id)
+      setDocuments(response.data)
+    } catch (err: any) {
+      console.error("Erro ao carregar documentos:", err)
+    } finally {
+      setLoadingDocuments(false)
+    }
+  }
+
+  const handleFileSelect = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+
+    // Validar tipo de arquivo
+    const allowedTypes = [
+      "application/pdf",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "application/vnd.ms-excel",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/msword",
+    ]
+
+    if (!allowedTypes.includes(file.type)) {
+      setError("Tipo de arquivo não permitido. Use PDF, XLSX ou DOCX")
+      return
+    }
+
+    // Validar tamanho (10MB)
+    if (file.size > 10 * 1024 * 1024) {
+      setError("Arquivo muito grande. Tamanho máximo: 10MB")
+      return
+    }
+
+    try {
+      setUploading(true)
+      setError("")
+      await uploadDocument(resolvedParams.id, file)
+      await loadDocuments() // Recarregar lista
+    } catch (err: any) {
+      setError(err.response?.data?.message || "Erro ao fazer upload do arquivo")
+    } finally {
+      setUploading(false)
+      if (fileInputRef.current) {
+        fileInputRef.current.value = ""
+      }
+    }
+  }
+
+  const handleDownload = async (fileName: string) => {
+    try {
+      const blob = await downloadDocument(resolvedParams.id, fileName)
+      downloadFileFromBlob(blob, fileName)
+    } catch (err: any) {
+      setError("Erro ao fazer download do arquivo")
+    }
+  }
+
+  const handleDelete = async (fileName: string) => {
+    if (!confirm(`Tem certeza que deseja deletar o arquivo "${fileName}"?`)) {
+      return
+    }
+
+    try {
+      await deleteDocument(resolvedParams.id, fileName)
+      await loadDocuments() // Recarregar lista
+    } catch (err: any) {
+      setError("Erro ao deletar arquivo")
+    }
+  }
+
+  const formatFileSize = (bytes: number): string => {
+    if (bytes === 0) return "0 Bytes"
+    const k = 1024
+    const sizes = ["Bytes", "KB", "MB", "GB"]
+    const i = Math.floor(Math.log(bytes) / Math.log(k))
+    return Math.round(bytes / Math.pow(k, i) * 100) / 100 + " " + sizes[i]
   }
 
   const getStatusColor = (status: string): string => {
@@ -149,6 +237,72 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
                 </div>
               </div>
             )}
+
+            {/* Seção de Documentos */}
+            <div className="border-t pt-6 mt-6">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-xl font-bold" style={{ color: "#012c4e" }}>
+                  Documentos
+                </h2>
+                <div>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".pdf,.xlsx,.xls,.docx,.doc"
+                    onChange={handleFileSelect}
+                    className="hidden"
+                    id="file-upload"
+                  />
+                  <button
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={uploading}
+                    className="px-4 py-2 rounded-lg font-medium text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                    style={{ backgroundColor: "#012c4e" }}
+                  >
+                    {uploading ? "Enviando..." : "+ Adicionar Documento"}
+                  </button>
+                </div>
+              </div>
+
+              {loadingDocuments ? (
+                <p className="text-gray-600 text-center py-4">Carregando documentos...</p>
+              ) : documents.length === 0 ? (
+                <p className="text-gray-500 text-center py-4">Nenhum documento adicionado ainda.</p>
+              ) : (
+                <div className="space-y-2">
+                  {documents.map((doc) => (
+                    <div
+                      key={doc.name}
+                      className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                    >
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-gray-900 truncate">
+                          {doc.name.replace(/^\d+_/, "")}
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          {formatFileSize(doc.size)} •{" "}
+                          {new Date(doc.lastModified).toLocaleDateString("pt-BR")}
+                        </p>
+                      </div>
+                      <div className="flex gap-2 ml-4">
+                        <button
+                          onClick={() => handleDownload(doc.name)}
+                          className="px-3 py-1 text-sm rounded text-blue-600 hover:bg-blue-50 transition-colors"
+                        >
+                          Download
+                        </button>
+                        <button
+                          onClick={() => handleDelete(doc.name)}
+                          className="px-3 py-1 text-sm rounded text-red-600 hover:bg-red-50 transition-colors"
+                        >
+                          Deletar
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
       </main>
