@@ -1,6 +1,7 @@
 const express = require('express');
 const { ProjectController } = require('../Controllers');
 const { authenticateToken, requireManagerOrAdmin, requirePMOAdmin } = require('../Middleware/auth');
+const documentRoutes = require('./documentRoutes');
 const { trackUserAction, checkUserBlocked } = require('../Middleware/tracking');
 
 const router = express.Router();
@@ -23,5 +24,8 @@ router.get('/:id/dashboard', authenticateToken, checkUserBlocked, trackUserActio
 // Gerenciamento de team - Requer PMO Admin ou Project Manager
 router.post('/:id/team', authenticateToken, requireManagerOrAdmin, projectController.addTeamMember);
 router.delete('/:id/team/:memberId', authenticateToken, requireManagerOrAdmin, projectController.removeTeamMember);
+
+// Rotas de documentos (upload, list, download, delete)
+router.use('/', documentRoutes);
 
 module.exports = router;

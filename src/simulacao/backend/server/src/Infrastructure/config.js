@@ -9,8 +9,11 @@ const config = {
   },
 
   // Database Configuration
+  // Se rodando localmente (fora do Docker), usar localhost. Se dentro do Docker, usar backend-mongodb
   database: {
-    mongoUri: process.env.MONGODB_URI || 'mongodb://admin:password@backend-mongodb:27017/pmo_estacao_luz?authSource=admin',
+    mongoUri: process.env.MONGODB_URI || (process.env.NODE_ENV === 'production' 
+      ? 'mongodb://admin:password@backend-mongodb:27017/pmo_estacao_luz?authSource=admin'
+      : 'mongodb://admin:password@localhost:27017/pmo_estacao_luz?authSource=admin'),
     username: process.env.MONGO_ROOT_USERNAME || 'admin',
     password: process.env.MONGO_ROOT_PASSWORD || 'password',
     databaseName: process.env.MONGO_DATABASE || 'pmo_estacao_luz'
@@ -34,6 +37,16 @@ const config = {
   logging: {
     level: process.env.LOG_LEVEL || 'info',
     file: process.env.LOG_FILE || 'logs/app.log'
+  },
+
+  // MinIO Configuration
+  minio: {
+    endpoint: process.env.MINIO_ENDPOINT || 'localhost',
+    port: parseInt(process.env.MINIO_PORT) || 9000,
+    accessKey: process.env.MINIO_ACCESS_KEY || 'admin',
+    secretKey: process.env.MINIO_SECRET_KEY || 'admin123',
+    useSSL: process.env.MINIO_USE_SSL === 'true' || false,
+    bucketName: process.env.MINIO_BUCKET_NAME || 'pmo-documents'
   }
 };
 

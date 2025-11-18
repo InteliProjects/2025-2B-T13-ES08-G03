@@ -85,3 +85,31 @@ export interface UpdateProjectRequest {
   status?: "Planejamento" | "Execução" | "Concluído" | "Cancelado"
   tapData?: Record<string, any>
 }
+
+export interface Document {
+  name: string
+  size: number
+  lastModified: string
+  etag: string
+}
+
+export interface DocumentsResponse {
+  success: boolean
+  message: string
+  data: Document[]
+  timestamp: string
+}
+
+export interface UploadDocumentResponse {
+  success: boolean
+  message: string
+  data: {
+    fileName: string
+    originalName: string
+    size: number
+    mimeType: string
+    path: string
+    uploadedAt: string
+  }
+  timestamp: string
+}
