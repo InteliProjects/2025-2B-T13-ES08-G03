@@ -18,6 +18,6 @@ module.exports = {
   UserService,
   PortfolioService,
   ProjectService,
-  FileService
+  FileService,
   RedisService
 };
