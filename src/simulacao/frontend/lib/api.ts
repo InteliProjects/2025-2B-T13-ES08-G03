@@ -27,6 +27,22 @@ export function getApiClient(): AxiosInstance {
         if (error.response?.status === 401) {
           localStorage.removeItem("auth-token")
           if (typeof window !== "undefined") window.location.href = "/login"
+        } else if (error.response?.status === 429) {
+          // Comportamento suspeito detectado - usuário bloqueado temporariamente
+          const message = error.response.data?.message || "Acesso temporariamente bloqueado devido a atividade suspeita"
+          
+          // Exibir notificação de bloqueio
+          if (typeof window !== "undefined") {
+            // Usar toast se disponível, senão alert
+            if (window.dispatchEvent) {
+              const event = new CustomEvent('show-blocked-notification', { 
+                detail: { message, blockedUntil: error.response.data?.blockedUntil } 
+              })
+              window.dispatchEvent(event)
+            } else {
+              alert(message)
+            }
+          }
         }
         return Promise.reject(error)
       },

@@ -26,6 +26,23 @@ services:
       retries: 3
       start_period: 40s
 
+  # Redis Service for User Tracking
+  backend-redis:
+    image: redis:7-alpine
+    container_name: backend-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    networks:
+      - backend_network
+    healthcheck:
+      test: redis-cli ping
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    command: redis-server --appendonly yes
+
   # Node.js Server Service  
   backend-server:
     build:
