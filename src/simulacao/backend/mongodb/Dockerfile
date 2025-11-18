@@ -1,5 +1,5 @@
 # Dockerfile MongoDB customizado para o projeto
-FROM mongo:7.0
+FROM mongo:7.0                                                                      
 
 # Definir variáveis de ambiente padrão
 ENV MONGO_INITDB_ROOT_USERNAME=admin

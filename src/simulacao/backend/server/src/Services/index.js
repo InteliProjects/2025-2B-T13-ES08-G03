@@ -10,10 +10,12 @@ const BaseService = require('./BaseService');
 const UserService = require('./UserService');
 const PortfolioService = require('./PortfolioService');
 const ProjectService = require('./ProjectService');
+const RedisService = require('./RedisService');
 
 module.exports = {
   BaseService,
   UserService,
   PortfolioService,
-  ProjectService
+  ProjectService,
+  RedisService
 };
