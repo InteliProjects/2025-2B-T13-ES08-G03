@@ -12,6 +12,7 @@ const PortfolioService = require('./PortfolioService');
 const ProjectService = require('./ProjectService');
 const FileService = require('./FileService');
 const RedisService = require('./RedisService');
+const AuditService = require('./AuditService');
 
 module.exports = {
   BaseService,
@@ -19,5 +20,6 @@ module.exports = {
   PortfolioService,
   ProjectService,
   FileService,
-  RedisService
+  RedisService,
+  AuditService
 };

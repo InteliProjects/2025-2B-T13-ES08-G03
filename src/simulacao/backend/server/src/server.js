@@ -2,13 +2,35 @@ require('dotenv').config();
 const app = require('./app');
 const connectDB = require('./Infrastructure/database');
 const { initializeMinIO } = require('./Infrastructure/minio');
+const CronJobService = require('./Services/CronJobService');
+const MonitoringService = require('./Services/MonitoringService');
 
 const PORT = process.env.PORT || 3000;
 let server;
+let cronJobService;
+let monitoringService;
 
 // Graceful shutdown handler
-const gracefulShutdown = () => {
-  console.log('\n🛑 Received shutdown signal. Closing HTTP server gracefully...');
+const gracefulShutdown = async () => {
+  console.log('\n🛑 Received shutdown signal. Closing services gracefully...');
+  
+  try {
+    // Stop cronjob service
+    if (cronJobService) {
+      await cronJobService.stopAllJobs();
+      console.log('✅ CronJob service stopped.');
+    }
+    
+    // Save monitoring metrics
+    if (monitoringService) {
+      await monitoringService.saveMetricsToStorage();
+      console.log('✅ Monitoring metrics saved.');
+    }
+    
+  } catch (error) {
+    console.error('⚠️ Error during graceful shutdown:', error.message);
+  }
+  
   if (server) {
     server.close(() => {
       console.log('✅ HTTP server closed.');
@@ -39,6 +61,21 @@ const startServer = async () => {
 
     // Initialize MinIO
     await initializeMinIO();
+
+    // Initialize audit datalake services
+    console.log('🔧 Initializing audit datalake services...');
+    
+    // Initialize monitoring service
+    monitoringService = new MonitoringService();
+    await monitoringService.initializeMetrics();
+    console.log('✅ Monitoring service initialized');
+    
+    // Initialize and start cronjob service
+    cronJobService = new CronJobService();
+    await cronJobService.startAllJobs();
+    console.log('✅ CronJob service started');
+    
+    console.log('🎉 Audit datalake system ready!');
 
     // Start HTTP server
     server = app.listen(PORT, '0.0.0.0', () => {
