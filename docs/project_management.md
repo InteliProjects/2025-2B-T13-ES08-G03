@@ -1,9 +1,9 @@
 <div align="center">
   <a href="https://www.inteli.edu.br/">
-    <img src="./assets/logo_inteli_metro.png" 
-         alt="Imagem com a logotipo do Metrô e do Inteli" 
-         border="0" 
-         style="width: 500px; height: auto;">
+        <img src="./assets/logo_inteli_metro.png" 
+          alt="Imagem com a logotipo do Metrô e do Inteli" 
+          border="0" 
+          style="width: 100px; height: auto;">
   </a>
 </div>
 
@@ -171,6 +171,46 @@
 
 Esta seção mostra como foi a gestão de projetos em cada uma das sprints.
 
+**Métricas de Acompanhamento (avaliadas Sprint a Sprint)**
+
+Para permitir rastreabilidade e acompanhamento da evolução da equipe ao longo das sprints, definimos abaixo um conjunto reduzido de métricas observáveis. Cada métrica deve ser avaliada ao final de cada sprint usando a escala de 1 a 5 (1 = muito insatisfatório, 5 = excelente). Comentários curtos (1–2 frases) ajudam a contextualizar o valor numérico.
+
+- **Escala (1–5):**
+  - 1 — Muito fraco / comportamento crítico que precisa de ação imediata
+  - 2 — Insatisfatório / várias oportunidades de melhoria
+  - 3 — Regular / aceitável, mas com pontos a melhorar
+  - 4 — Bom / poucas melhorias recomendadas
+  - 5 — Excelente / atende ou supera expectativas
+
+- **Métricas sugeridas:**
+  - **Comunicação:** clareza e frequência das trocas entre membros (reuniões, alinhamentos, respostas) 
+  - **Granularidade das tarefas:** se as tasks/artefatos estão divididos em partes que permitem acompanhamento incremental
+  - **Compreensão do artefato técnico:** nível de entendimento coletivo sobre artefatos complexos (ex.: simulação)
+  - **Gestão de tempo / pontualidade:** cumprimento de prazos e entregas planejadas
+  - **Qualidade da entrega:** aderência aos critérios de aceitação e estabilidade do que foi entregue
+  - **Revisão de PR / qualidade de código:** correções encontradas em revisão (quanto menor, melhor)
+  - **Documentação:** completude e utilidade das anotações / registros técnicos
+  - **Balanceamento de carga:** distribuição do esforço entre integrantes
+
+Preencha a tabela abaixo ao final de cada sprint. Valores atuais: Sprints 1–3 preenchidos com avaliações baseadas no conteúdo deste documento; Sprints 4 e 5 deixadas em branco para medição futura.
+
+| Métrica / Sprint | Sprint 1 | Sprint 2 | Sprint 3 (estimado) | Sprint 4 | Sprint 5 |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Comunicação | 2 | 4 | 5 |  |  |
+| Granularidade das tarefas | 2 | 3 | 3 |  |  |
+| Compreensão do artefato técnico | 2 | 3 | 3 |  |  |
+| Gestão de tempo / pontualidade | 2 | 4 | 3 |  |  |
+| Qualidade da entrega | 3 | 4 | 4 |  |  |
+| Revisão de PR / qualidade de código | 2 | 3 | 3 |  |  |
+| Documentação | 2 | 2 | 3 |  |  |
+| Balanceamento de carga | 2 | 3 | 3 |  |  |
+
+Observações breves sobre preenchimento das notas acima:
+
+- Sprint 1: houve bom alinhamento inicial nas decisões, mas problemas de comunicação, ferramentas e tarefas muito grandes reduziram a capacidade de acompanhamento (por isso notas baixas em Comunicação, Granularidade e Gestão de carga).
+- Sprint 2: melhorias claras em organização e gestão do tempo (notas melhores), ainda com documentação insuficiente e sobrecarga em membros específicos.
+- Sprint 3: realizada. Nesta sprint a equipe consolidou diversas melhorias iniciadas na Sprint 2: a comunicação ficou mais estável, houve sessões técnicas para esclarecer o artefato de simulação (o que elevou a compreensão coletiva) e a divisão de tarefas apresentou melhor equilíbrio. A pontualidade e a qualidade das entregas mantiveram níveis aceitáveis, embora a documentação ainda precise de maior atenção. As notas da tabela refletem essa evolução (Comunicação: 3; Granularidade: 3; Compreensão do artefato: 3; Gestão de tempo: 3; Qualidade: 3–4; Revisão de PR: 3; Documentação: 3; Balanceamento de carga: 3).
+
 ## 2.1 Sprint 1
 
 ### Pontos Fortes
@@ -224,8 +264,38 @@ A equipe demonstrou boa sinergia na **tomada de decisões relacionadas às taref
 
 ## 2.3 Sprint 3
 
-_conteúdo_
-**Nota:** Insira informações sobre mudanças realizadas.
+### Pontos Fortes
+
+&emsp;Durante a Sprint 3 a equipe consolidou avanços importantes iniciados na Sprint 2. A comunicação se tornou mais estável, com reuniões de alinhamento mais objetivas e trocas mais frequentes entre os membros, o que melhorou a coordenação das atividades. Foram realizadas sessões técnicas focadas no artefato de simulação, aumentando o nível de compreensão coletiva e reduzindo dúvidas que atrasavam a implementação. A divisão das tarefas mostrou-se mais equilibrada, com entregas mais pontuais e qualidade de entrega consistente.
+
+### Pontos Fracos
+
+&emsp;Apesar das melhorias, a documentação do processo ainda ficou aquém do desejado: registros técnicos e decisões não foram sistematicamente centralizados, dificultando a rastreabilidade de algumas escolhas. Em alguns momentos persistiu concentração de tarefas mais complexas em poucos membros, gerando picos de sobrecarga. As revisões de PRs melhoraram em número, mas ainda revelaram problemas recorrentes que consomem tempo na fase de integração.
+
+### Sugestões de Melhorias
+
+&emsp;Com base nos resultados da Sprint 3, recomendamos: 
+
+- Acrescentar um checklist mínimo de decisões por entrega.
+- Padronizar um checklist rápido para PRs (estilo, testes mínimos e descrição) para reduzir retrabalho na revisão.
+- Continuar com sessões técnicas de alinhamento antes de iniciar tarefas complexas (ex.: 1h de estudo coletivo por artefato importante).
+- Fracionar tarefas grandes em sub-tarefas menores e reavaliar o balanceamento de carga no planejamento diário/semanais.
+
+&emsp;Essas ações têm por objetivo manter o progresso observado na Sprint 3 (comunicação, pontualidade e qualidade) e resolver os pontos fracos que ainda impactam a produtividade e rastreabilidade.
+
+### Análise de Riscos
+
+Para registrar de forma rastreável os riscos observados durante a Sprint 3, a tabela abaixo consolida os principais riscos identificados, sua probabilidade e impacto estimados, ações de mitigação, indicadores para monitoramento e plano de contingência.
+
+| Risco | Probabilidade | Impacto | Ação de Mitigação | Indicadores | Plano de Contingência |
+|---|---:|---:|---|---|---|
+| Documentação inconsistente / ausência de registro de decisões | Média | Médio | Centralizar documentação (pasta única/README técnico); exigir checklist mínimo por entrega| PRs sem documentação, decisões apenas em chat | Sprint 5 de correção de documentação |
+| Sobrecarga em membros-chave (tasks concentradas) | Média | Alto | Fracionar tarefas grandes em sub-tarefas; revisar alocação durante planning; promover pair-programming | Tarefas com muita estimativa, relatos de horas extras | Redistribuir subtarefas; realocar recursos temporariamente; adiar itens não prioritários |
+| Qualidade de PRs (falta de testes) | Média | Médio | Padronizar checklist de PR (estilo, testes mínimos, descrição); adicionar pre-commit/checks básicos | Nº de comentários por PR | Bloquear merge até correções; dedicar tempo em sprint para ajustar infra/testes |
+| Lacunas residuais na compreensão do artefato de simulação | Baixa–Média | Médio | Continuar sessões técnicas e preparar resumo técnico do artefato | Blocos técnicos em tarefas dependentes para gestão de conhecimento | Agendar sessão com professor/mentor para remover dúvidas |
+| Incapacidade de automatizar testes para todos os Requisitos Não Funcionais (RNFs) | Média–Alta | Alto | Priorizar RNFs críticos; elaborar plano de testes que defina cobertura automatizada vs. verificação manual | % de RNFs cobertos por testes automatizados; número de casos manuais pendentes; tempo gasto em verificação manual | Definir aceitação parcial (testes manuais documentados) para RNFs que não puderem ser automatizados no curto prazo; documentar critérios de aceitação manual |
+
+&emsp;Os riscos acima foram priorizados com foco em impactos que podem comprometer continuidade e qualidade das entregas. As ações de mitigação são práticas e de baixa barreira de implementação; recomenda-se monitorar os indicadores listados e atualizar esta tabela ao final da próxima sprint.
 
 ## 2.4 Sprint 4
 
@@ -237,7 +307,7 @@ _conteúdo_
 _conteúdo_
 **Nota:** Insira informações sobre mudanças realizadas.
 
-# 3. Análise de Riscos
+# 3. Análise de Riscos Geral
 
 &emsp;A análise de riscos abaixo foi adaptada ao novo projeto **"Estação da Luz"** cujo objetivo é **Arquitetura digital segura e tolerante a falhas**. O escopo é de **planejamento arquitetural** (layout da solução, integrações, contratos e padrões) para um parceiro que depende de ferramentas como **SharePoint**, **MIRO** e **chatbot** — aproveitando o conhecimento do contexto prévio (ecossistema Microsoft, uso de SharePoint, Power Automate, Power BI e MIRO).
 
