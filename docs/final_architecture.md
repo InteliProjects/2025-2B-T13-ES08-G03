@@ -3,7 +3,7 @@
         <img src="./assets/logo_inteli_metro.png" 
           alt="Imagem com a logotipo do Metrô e do Inteli" 
           border="0" 
-          style="width: 200px; height: auto;">
+          style="width: 300px; height: auto;">
   </a>
 </div>
 
@@ -224,3 +224,4 @@ _(Reflita sobre os resultados alcançados e o impacto geral da evolução arquit
 - **Síntese dos resultados:** _(Resumo dos ganhos e aprendizados obtidos ao longo das sprints.)_
 - **Tradeoffs e lições aprendidas:** _(Descreva as principais concessões e como elas foram gerenciadas.)_
 - **Pitch final:** _(Mensagem de encerramento destacando o valor do sistema evoluído e os próximos passos sugeridos.)_
+
