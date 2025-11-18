@@ -3,7 +3,7 @@
         <img src="../assets/logo_inteli_metro.png" 
           alt="Imagem com a logotipo do Metrô e do Inteli" 
           border="0" 
-          style="width: 200px; height: auto;">
+          style="width: 300px; height: auto;">
   </a>
 </div>
 
