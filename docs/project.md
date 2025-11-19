@@ -3132,6 +3132,8 @@ A implementação segue o padrão de **camadas de abstração**, separando a inf
 
 </div>
 
+> **Proteção Criptográfica:** o `FileService` chama o `EncryptionService` para cifrar cada arquivo (AES-256-GCM) antes de enviá-lo ao MinIO, armazenando IV/AuthTag/nome original em metadados. Durante o download o backend usa esses dados para decifrar e devolver o arquivo em texto claro ao usuário. A variável `FILE_ENCRYPTION_KEY`, definida apenas nos `.env` privados, é obrigatória; sem ela o backend não inicia, garantindo que só quem possui a chave consiga processar documentos.
+
 ### 8.0.1.3 Estrutura de Armazenamento
 
 Os documentos são organizados em uma hierarquia de pastas por projeto, garantindo isolamento e organização:
