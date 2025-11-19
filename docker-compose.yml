@@ -4,7 +4,7 @@ services:
   # MongoDB Service
   backend-mongodb:
     build: 
-      context: ./mongodb
+      context: ./src/simulacao/backend/mongodb
       dockerfile: Dockerfile
     container_name: backend-mongodb
     restart: unless-stopped
@@ -18,7 +18,7 @@ services:
     ports:
       - "${MONGO_PORT:-27017}:27017"
     networks:
-      - backend_network
+      - app_network
     healthcheck:
       test: echo 'db.adminCommand("ping").ok' | mongosh localhost:27017/test --quiet
       interval: 30s
@@ -34,7 +34,7 @@ services:
     ports:
       - "${REDIS_PORT:-6379}:6379"
     networks:
-      - backend_network
+      - app_network
     healthcheck:
       test: redis-cli ping
       interval: 30s
@@ -43,10 +43,10 @@ services:
       start_period: 20s
     command: redis-server --appendonly yes
 
-  # Node.js Server Service  
+  # Node.js Backend Server Service  
   backend-server:
     build:
-      context: ./server
+      context: ./src/simulacao/backend/server
       dockerfile: Dockerfile
       target: development
     container_name: backend-server
@@ -74,18 +74,39 @@ services:
       MINIO_USE_SSL: false
       MINIO_BUCKET_NAME: pmo-documents
     volumes:
-      - ./server:/app
+      - ./src/simulacao/backend/server:/app
       - /app/node_modules
     ports:
       - "${SERVER_PORT:-3000}:3000"
     networks:
-      - backend_network
+      - app_network
     healthcheck:
       test: curl -f http://localhost:3000/health || exit 1
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 30s
+    command: npm run dev
+
+  # Next.js Frontend Service
+  frontend-app:
+    build:
+      context: ./src/simulacao/frontend
+      dockerfile: Dockerfile
+      target: development
+    container_name: frontend-app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3000}
+    volumes:
+      - ./src/simulacao/frontend:/app
+      - /app/node_modules
+      - /app/.next
+    ports:
+      - "${FRONTEND_PORT:-8000}:8000"
+    networks:
+      - app_network
     command: npm run dev
 
   # MinIO Service for Audit Data Lake
@@ -104,7 +125,7 @@ services:
     volumes:
       - minio_data:/data
     networks:
-      - backend_network
+      - app_network
     healthcheck:
       test: curl -f http://localhost:9000/minio/health/live || exit 1
       interval: 30s
@@ -132,7 +153,7 @@ services:
       minio-server:
         condition: service_healthy
     networks:
-      - backend_network
+      - app_network
 
 # Named volumes para persistência
 volumes:
@@ -143,8 +164,9 @@ volumes:
   minio_data:
     name: minio_data
 
-# Network isolada para comunicação interna
+# Network compartilhada para comunicação entre serviços
 networks:
-  backend_network:
-    name: backend_network
+  app_network:
+    name: app_network
     driver: bridge
+

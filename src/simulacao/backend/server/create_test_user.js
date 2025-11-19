@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-const bcrypt = require('bcrypt');
 const { User } = require('./src/Models');
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/pmo-database';
@@ -15,21 +14,19 @@ async function createTestUser() {
       process.exit(0);
     }
 
-    const passwordHash = await bcrypt.hash('testpassword', 10);
-
     const testUser = new User({
       username: 'testuser',
       email: 'testuser@test.com',
       name: 'Test User',
-      passwordHash: passwordHash,
-      role: 'manager',
+      passwordHash: 'testpassword',
+      role: 'project_manager',
     });
 
     await testUser.save();
     console.log('✅ Usuário de teste criado com sucesso!');
     console.log('Username: testuser');
     console.log('Password: testpassword');
-    console.log('Role: manager');
+    console.log('Role: project_manager');
 
     process.exit(0);
   } catch (error) {
