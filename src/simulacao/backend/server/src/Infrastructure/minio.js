@@ -59,10 +59,16 @@ const createProjectPath = async (projectId) => {
 };
 
 // Upload de arquivo
-const uploadFile = async (projectId, fileName, fileBuffer, contentType) => {
+const uploadFile = async (projectId, fileName, fileBuffer, contentType, metadata = {}) => {
   try {
     const projectPath = `projects/${projectId}/`;
     const objectName = `${projectPath}${fileName}`;
+    const normalizedMetadata = Object.entries(metadata || {}).reduce((acc, [key, value]) => {
+      if (value !== undefined && value !== null) {
+        acc[key] = value;
+      }
+      return acc;
+    }, {});
     
     await minioClient.putObject(
       config.minio.bucketName,
@@ -70,7 +76,8 @@ const uploadFile = async (projectId, fileName, fileBuffer, contentType) => {
       fileBuffer,
       fileBuffer.length,
       {
-        'Content-Type': contentType
+        'Content-Type': contentType,
+        ...normalizedMetadata
       }
     );
     
@@ -90,9 +97,16 @@ const uploadFile = async (projectId, fileName, fileBuffer, contentType) => {
 const downloadFile = async (projectId, fileName) => {
   try {
     const objectName = `projects/${projectId}/${fileName}`;
-    const dataStream = await minioClient.getObject(config.minio.bucketName, objectName);
+    const [stat, dataStream] = await Promise.all([
+      minioClient.statObject(config.minio.bucketName, objectName),
+      minioClient.getObject(config.minio.bucketName, objectName)
+    ]);
     
-    return dataStream;
+    return {
+      stream: dataStream,
+      metaData: stat.metaData || {},
+      contentType: stat.metaData?.['content-type'] || stat.metaData?.['Content-Type'] || stat?.contentType
+    };
   } catch (error) {
     console.error(`❌ Erro ao fazer download do arquivo ${fileName}:`, error);
     throw error;
@@ -189,4 +203,3 @@ module.exports = {
   deleteFile,
   getPresignedUrl
 };
-

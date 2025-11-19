@@ -5,6 +5,7 @@ const {
   deleteFile,
   createProjectPath 
 } = require('../Infrastructure/minio');
+const EncryptionService = require('./EncryptionService');
 
 class FileService {
   constructor() {
@@ -19,6 +20,7 @@ class FileService {
 
     // Tamanho máximo: 10MB
     this.maxFileSize = 10 * 1024 * 1024; // 10MB em bytes
+    this.encryptionService = new EncryptionService();
   }
 
   /**
@@ -76,8 +78,23 @@ class FileService {
       const extension = this.getFileExtension(mimeType);
       const finalFileName = `${timestamp}_${sanitizedFileName}${extension}`;
 
+      const { encrypted, iv, authTag } = this.encryptionService.encryptBuffer(fileBuffer);
+
+      const encryptionMetadata = {
+        'X-Amz-Meta-Iv': iv,
+        'X-Amz-Meta-Auth-Tag': authTag,
+        'X-Amz-Meta-Encrypted': 'true',
+        'X-Amz-Meta-Original-Name': Buffer.from(fileName).toString('base64')
+      };
+
       // Fazer upload
-      const result = await uploadFile(projectId, finalFileName, fileBuffer, mimeType);
+      const result = await uploadFile(
+        projectId,
+        finalFileName,
+        encrypted,
+        mimeType,
+        encryptionMetadata
+      );
 
       return {
         success: true,
@@ -136,11 +153,33 @@ class FileService {
    */
   async downloadProjectFile(projectId, fileName) {
     try {
-      const stream = await downloadFile(projectId, fileName);
+      const { stream, metaData, contentType } = await downloadFile(projectId, fileName);
+      const fileBuffer = await this.streamToBuffer(stream);
+      const normalizedMetadata = this.normalizeMetadata(metaData);
+
+      let finalBuffer = fileBuffer;
+      if (this.getMetaValue(normalizedMetadata, 'encrypted') === 'true') {
+        const iv = this.getMetaValue(normalizedMetadata, 'iv');
+        const authTag = this.getMetaValue(normalizedMetadata, 'auth-tag');
+
+        if (!iv || !authTag) {
+          throw new Error('Metadados de criptografia ausentes para este arquivo');
+        }
+
+        finalBuffer = this.encryptionService.decryptBuffer(fileBuffer, iv, authTag);
+      }
+
+      const originalName = this.decodeOriginalName(
+        this.getMetaValue(normalizedMetadata, 'original-name'),
+        fileName
+      );
+
       return {
         success: true,
-        stream,
-        fileName
+        data: finalBuffer,
+        fileName,
+        originalName,
+        contentType: contentType || 'application/octet-stream'
       };
     } catch (error) {
       return {
@@ -212,7 +251,47 @@ class FileService {
 
     return sanitized || 'arquivo';
   }
+
+  normalizeMetadata(metaData = {}) {
+    return Object.entries(metaData).reduce((acc, [key, value]) => {
+      const lowerKey = key.toLowerCase();
+      acc[lowerKey] = value;
+
+      if (lowerKey.startsWith('x-amz-meta-')) {
+        const shortKey = lowerKey.replace('x-amz-meta-', '');
+        acc[shortKey] = value;
+      } else {
+        acc[`x-amz-meta-${lowerKey}`] = value;
+      }
+
+      return acc;
+    }, {});
+  }
+
+  getMetaValue(metaData, key) {
+    return metaData[key] || metaData[`x-amz-meta-${key}`];
+  }
+
+  decodeOriginalName(encodedName, fallback) {
+    if (!encodedName) {
+      return fallback;
+    }
+
+    try {
+      return Buffer.from(encodedName, 'base64').toString('utf8') || fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  async streamToBuffer(stream) {
+    return new Promise((resolve, reject) => {
+      const chunks = [];
+      stream.on('data', chunk => chunks.push(chunk));
+      stream.on('end', () => resolve(Buffer.concat(chunks)));
+      stream.on('error', reject);
+    });
+  }
 }
 
 module.exports = FileService;
-

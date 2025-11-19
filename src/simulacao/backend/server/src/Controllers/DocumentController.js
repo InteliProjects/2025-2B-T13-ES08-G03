@@ -128,12 +128,11 @@ class DocumentController extends BaseController {
         return this.notFound(res, downloadResult.message || 'Arquivo não encontrado');
       }
 
-      // Configurar headers para download
-      res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
-      res.setHeader('Content-Type', 'application/octet-stream');
-
-      // Enviar stream
-      downloadResult.stream.pipe(res);
+      const safeName = downloadResult.originalName || fileName;
+      res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+      res.setHeader('Content-Type', downloadResult.contentType || 'application/octet-stream');
+      res.setHeader('Content-Length', downloadResult.data.length);
+      res.send(downloadResult.data);
     } catch (error) {
       console.error('Erro ao fazer download:', error);
       return this.internalError(res, 'Erro interno ao fazer download do arquivo');
@@ -184,4 +183,3 @@ class DocumentController extends BaseController {
 }
 
 module.exports = DocumentController;
-

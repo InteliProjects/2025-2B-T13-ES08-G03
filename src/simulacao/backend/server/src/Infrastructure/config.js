@@ -26,6 +26,13 @@ const config = {
     jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h'
   },
 
+  // File encryption configuration
+  encryption: {
+    algorithm: process.env.FILE_ENCRYPTION_ALGORITHM || 'aes-256-gcm',
+    ivLength: parseInt(process.env.FILE_ENCRYPTION_IV_LENGTH) || 12,
+    keyMaterial: process.env.FILE_ENCRYPTION_KEY
+  },
+
   // API Configuration
   api: {
     version: process.env.API_VERSION || 'v1',

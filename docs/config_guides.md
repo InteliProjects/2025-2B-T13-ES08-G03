@@ -198,9 +198,14 @@ Crie um arquivo `.env` (ou configure variáveis no shell) com as chaves mínimas
 API_URL="https://iuz1kzj7z5.execute-api.us-east-1.amazonaws.com"
 API_KEY=""         # opcional, preencha se sua API exigir autenticação
 AWS_REGION="us-east-1"
+FILE_ENCRYPTION_KEY="$(openssl rand -base64 32)"  # usado pelo backend para criptografar documentos
 ```
 
 > Segurança: nunca exponha segredos reais em commits. Se necessário, use um gerenciador de segredos ou variáveis de ambiente do seu sistema operacional.
+
+`FILE_ENCRYPTION_KEY` é obrigatório para o backend cifrar automaticamente os anexos enviados nos projetos. Gere-o com `openssl rand -base64 32` (como no exemplo) e mantenha o mesmo valor em todas as instâncias que precisam ler os documentos.
+
+> **Backend Node:** o `docker compose` localizado em `src/simulacao/backend/` lê variáveis do arquivo `.env` dentro do mesmo diretório. Garanta que esse arquivo (gitignored) contenha `FILE_ENCRYPTION_KEY`; se ele não existir, o servidor não inicializa.
 
 Para carregar automaticamente variáveis definidas em `.env`, utilize ferramentas como [`python-dotenv`](https://pypi.org/project/python-dotenv/) (já presente em `requirements.txt`) ou carregue manualmente:
 
