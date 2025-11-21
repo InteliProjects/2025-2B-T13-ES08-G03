@@ -3104,7 +3104,21 @@ print("="*60)
 
 # 8. Implementação dos Mecanismos Arquiteturais
 
-_(Descreva brevemente a implementação prática das táticas e componentes arquiteturais definidos.)_
+&emsp;A aplicação segue uma arquitetura centrada em um servidor único que atende requisições do front-end e persiste a maior parte dos dados estruturados no MongoDB, banco orientado a documentos rápido e flexível para operações de leitura e escrita em tempo real. Para caching e registro imediato de alterações, utiliza-se Redis como estrutura em memória que armazena um log ordenado de todas as mutações realizadas. Esse log é consumido periodicamente por um cronjob que persiste os eventos de forma durável e imutável no lakehouse.
+
+&emsp;O componente denominado “Lakehouse” no diagrama é implementado com MinIO sobre um bucket S3-compatível. Essa escolha foi deliberada: MinIO roda nativamente em Docker, permitindo que o mesmo seja executado tanto em ambiente local de desenvolvimento quanto em clusters Kubernetes ou servidores remotos sem alteração de código ou configuração. Além disso, oferece desempenho próximo ao de sistemas de arquivos locais para uploads e downloads, eliminando a complexidade de gerenciar múltiplos storages.
+
+<div align="center">
+  <sub>Figura X - Diagrama da Imeplementação dos Mecanismos Arquiteturais</sub>
+<img src="./assets/section8/diagrama_mecanismos_arquiteturais.png" alt="Diagrama Mecanismos Arquiteturais" style="width: 800px; height: auto;">
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+&emsp;O resultado prático é uma separação clara de responsabilidades: MongoDB cuida do estado atual e operacional da aplicação, Redis garante registro instantâneo e recuperação rápida de eventos recentes, o cronjob transforma esses eventos em appends imutáveis no bucket, e o lakehouse passa a ser o repositório único de longo prazo tanto para arquivos brutos enviados pelo servidor quanto para o histórico completo de alterações do banco principal. Essa estrutura permite reconstruir o estado do MongoDB a qualquer momento (event sourcing), realizar auditorias forenses, treinar modelos sobre dados históricos ou migrar para outro banco sem perda de informação, tudo com custo operacional baixo e portabilidade total do storage.
+
+&emsp;Em resumo, a combinação de MongoDB para operação, Redis para log em memória, cronjob para persistência assíncrona e MinIO como lakehouse oferece simplicidade de implantação, resiliência a falhas e capacidade de evolução futura sem acoplar a aplicação a nenhum provedor cloud específico.
 
 ---
 
