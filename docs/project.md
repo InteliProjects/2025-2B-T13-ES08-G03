@@ -3120,6 +3120,20 @@ print("="*60)
 
 &emsp;Em resumo, a combinação de MongoDB para operação, Redis para log em memória, cronjob para persistência assíncrona e MinIO como lakehouse oferece simplicidade de implantação, resiliência a falhas e capacidade de evolução futura sem acoplar a aplicação a nenhum provedor cloud específico.
 
+### Sprint 3 - Tática de Segurança
+
+&emsp;A segurança foi tratada como requisito na implementação dessa sprint. Todo o sistema foi construído para que os dados do PMO do Metrô fiquem protegidos tanto enquanto circulam pela rede quanto quando estão guardados, e para que qualquer pessoa autorizada consiga provar, a qualquer momento, exatamente quem fez o quê, quando e por quê.
+
+&emsp;Todas as informações viajam criptografadas: o navegador do usuário só se conecta ao servidor por HTTPS seguro, e o servidor só conversa com o banco de dados, com o Redis e com o armazenamento de arquivos usando conexões igualmente protegidas por TLS. As senhas e chaves secretas nunca ficam escritas no código – elas são entregues ao sistema no momento em que ele inicia, seja no computador do desenvolvedor, seja no ambiente de produção.
+
+&emsp;O acesso é controlado de forma rigorosa. Cada pessoa só consegue fazer exatamente aquilo que seu cargo permite, porque tanto o servidor quanto os bancos verificam as permissões a cada operação. O MongoDB, onde ficam os dados do dia a dia, aceita conexão apenas de quem apresenta a credencial correta e só permite alterações no banco da aplicação. O Redis, que guarda o registro imediato de tudo que acontece, também exige senha e conexão criptografada. Já o MinIO, responsável pelo armazenamento definitivo de arquivos e do histórico completo de mudanças, só aceita gravações vindas do processo responsável por salvar os logs e impede que qualquer pessoa – mesmo administradores – apague ou altere registros antigos.
+
+&emsp;Um exemplo claro dessa proteção é o caminho que um evento de auditoria percorre: quando alguém altera um projeto, essa mudança é registrada instantaneamente no Redis de forma segura; minutos depois, um processo automático transfere esse registro para o MinIO, onde ele passa a ser imutável. Mesmo que alguém consiga invadir o servidor principal, não conseguirá apagar a trilha de auditoria.
+
+&emsp;O resultado é que o sistema atende às necessidades internas de auditoria do Metrô de forma natural, sem precisar de processos manuais extras. Caso seja necessário investigar algum incidente ou refazer o estado anterior do sistema, todos os passos ficam disponíveis de forma confiável e organizada.
+
+&emsp;Em termos simples, a segurança foi implementada em cada peça da arquitetura, tornando praticamente impossível que dados sejam vistos ou modificados por quem não deve, e garantindo que o histórico completo das ações nunca se perca – tudo isso mantendo a aplicação simples de operar e de evoluir no futuro.
+
 ---
 
 ## 8.1 Testes e Validação dos Mecanismos
