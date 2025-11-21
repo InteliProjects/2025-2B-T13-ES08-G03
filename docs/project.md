@@ -3585,11 +3585,6 @@ _(Resuma os testes automatizados criados para validar os mecanismos implementado
 &emsp;Para consulta detalhada da implementação e reprodução dos resultados apresentados, o script completo de simulação encontra-se disponível em [boundary_conditions_simulation.ipynb](../src/notebooks/sprint3/boundary_conditions_simulation.ipynb).
 
 ---
-
-
-
-
-
 # 10. Ajustes na Implementação
 
 _(Liste os ajustes realizados após os testes, indicando melhorias, critérios de aceitação e evidências no repositório.)_
