@@ -1,6 +1,7 @@
 const BaseService = require('./BaseService');
 const { ProjectRepository, PortfolioRepository, UserRepository } = require('../Repositories');
 const { createProjectValidation, updateProjectValidation } = require('../Models/Project');
+const FileService = require('./FileService');
 
 class ProjectService extends BaseService {
   constructor() {
@@ -8,6 +9,7 @@ class ProjectService extends BaseService {
     this.projectRepository = new ProjectRepository();
     this.portfolioRepository = new PortfolioRepository();
     this.userRepository = new UserRepository();
+    this.fileService = new FileService();
   }
 
   /**
@@ -68,6 +70,19 @@ class ProjectService extends BaseService {
 
       // Criar projeto
       const newProject = await this.projectRepository.create(value, userId);
+
+      // Criar path no MinIO para o projeto (assíncrono, não bloqueia)
+      this.fileService.createProjectPath(newProject._id.toString())
+        .then(result => {
+          if (result.success) {
+            console.log(`✅ Path do projeto ${newProject._id} criado no MinIO`);
+          } else {
+            console.error(`⚠️ Erro ao criar path do projeto ${newProject._id}: ${result.message}`);
+          }
+        })
+        .catch(err => {
+          console.error(`⚠️ Erro ao criar path do projeto ${newProject._id}:`, err);
+        });
 
       return {
         success: true,

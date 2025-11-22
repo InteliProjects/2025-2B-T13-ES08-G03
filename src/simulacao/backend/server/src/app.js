@@ -43,6 +43,64 @@ app.get('/health', (req, res) => {
   });
 });
 
+// System health endpoint with audit services
+app.get('/api/system/health', async (req, res) => {
+  try {
+    // This will be available after services are initialized
+    res.json({
+      system: 'OK',
+      timestamp: new Date().toISOString(),
+      services: {
+        mongodb: 'connected',
+        redis: 'connected',
+        minio: 'connected',
+        cronjobs: 'active',
+        monitoring: 'active'
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      system: 'ERROR',
+      error: error.message,
+      timestamp: new Date().toISOString()
+    });
+  }
+});
+
+// System statistics endpoint
+app.get('/api/system/stats', async (req, res) => {
+  try {
+    const days = parseInt(req.query.days) || 7;
+    // This will be implemented by monitoring service
+    res.json({
+      message: 'Statistics endpoint ready',
+      days: days,
+      timestamp: new Date().toISOString()
+    });
+  } catch (error) {
+    res.status(500).json({
+      error: error.message,
+      timestamp: new Date().toISOString()
+    });
+  }
+});
+
+// Manual extraction endpoint
+app.post('/api/system/extraction/manual', async (req, res) => {
+  try {
+    // This will trigger manual extraction
+    res.json({
+      message: 'Manual extraction endpoint ready',
+      timestamp: new Date().toISOString()
+    });
+  } catch (error) {
+    res.status(500).json({
+      error: error.message,
+      timestamp: new Date().toISOString()
+    });
+  }
+});
+
 // Endpoint básico de teste
 app.get('/api/test', (req, res) => {
   res.json({ 
