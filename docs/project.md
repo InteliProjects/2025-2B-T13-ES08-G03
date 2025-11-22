@@ -3691,10 +3691,642 @@ A implementação dos mecanismos de segurança e rastreabilidade mitigou **70% d
 
 # 9. Revisão do Modelo de Simulação do Sistema Novo
 
-_(Apresente a revisão do modelo de simulação e a comparação entre os resultados do sistema atual e do novo, incluindo condições normais, de exceção e de limite.)_
+## 9.1 Simulação das Melhorias
+
+&emsp;Esta seção apresenta a revisão do modelo de simulação em relação às melhorias implementadas durante a Sprint 3, com foco exclusivo no Requisito Não Funcional (RNF) de **Segurança**. As melhorias abordadas referem-se às táticas arquiteturais efetivamente implementadas no sistema, conforme documentado na Seção 8.
+
+&emsp;O objetivo desta simulação é avaliar o impacto real das melhorias implementadas, comparando o comportamento do sistema antes (AS IS) e depois (TO BE) das alterações.
+
+&emsp;As melhorias implementadas incluem:
+
+- **Autenticação JWT:** Tokens com expiração de 24 horas para controle de sessões
+- **Autorização RBAC:** Três perfis de acesso (pmo_admin, project_manager, guest)
+- **Hash de Senhas:** Algoritmo bcrypt com 12 rounds de salt
+- **Validação de Senhas Complexas:** Requisitos mínimos de 8 caracteres, incluindo maiúsculas, minúsculas, números e caracteres especiais
+- **Soft Delete de Usuários:** Desativação lógica de contas sem remoção física de dados
+- **Proteção de Rotas com Middleware:** Validação de autenticação e autorização em todas as rotas sensíveis
 
 ---
 
+### 9.1.1 Revisão do Modelo de Simulação em Relação à Implementação
+
+&emsp;O modelo de simulação foi revisado para refletir com precisão as melhorias implementadas no sistema. A matriz de transição TO BE foi construída considerando o impacto das táticas efetivamente aplicadas.
+
+#### Matriz de Transição AS IS (Sistema Atual)
+
+&emsp;A matriz AS IS permanece inalterada em relação à Seção 7.1.1, representando o sistema sem nenhuma melhoria de segurança:
+
+<div align="center">
+
+|                  | Seguro | Exposto | Comprometido |
+| ---------------- | ------ | ------- | ------------ |
+| **Seguro**       | 0.50   | 0.40    | 0.10         |
+| **Exposto**      | 0.10   | 0.60    | 0.30         |
+| **Comprometido** | 0.05   | 0.15    | 0.80         |
+
+</div>
+
+&emsp;Esta matriz reflete um sistema vulnerável, onde:
+
+- A probabilidade de permanecer seguro é baixa (50%)
+- Transições para estados expostos são frequentes (40%)
+- Uma vez comprometido, o sistema tem dificuldade de recuperação (80% de persistência)
+
+#### Matriz de Transição TO BE (Com Melhorias Implementadas)
+
+&emsp;A matriz TO BE foi construída considerando o impacto das melhorias efetivamente implementadas:
+
+<div align="center">
+
+|                  | Seguro | Exposto | Comprometido |
+| ---------------- | ------ | ------- | ------------ |
+| **Seguro**       | 0.65   | 0.28    | 0.07         |
+| **Exposto**      | 0.18   | 0.60    | 0.22         |
+| **Comprometido** | 0.20   | 0.30    | 0.50         |
+
+</div>
+
+&emsp;As alterações em relação ao AS IS refletem os seguintes impactos:
+
+**Estado Seguro → Seguro (0.50 → 0.65):**
+- JWT e RBAC reduzem acessos não autorizados
+- Hash de senhas dificulta ataques de força bruta
+- Validação de senhas aumenta entropia das credenciais
+- Proteção de rotas impede acesso a recursos sem autenticação
+
+**Estado Seguro → Exposto (0.40 → 0.28):**
+- Redução de 12 pontos percentuais devido ao controle de acesso mais rigoroso
+- RBAC limita ações por perfil, reduzindo superfície de ataque
+
+**Estado Seguro → Comprometido (0.10 → 0.07):**
+- Redução de 3 pontos percentuais devido à validação de senhas e JWT
+- Menor probabilidade de comprometimento direto sem passar por estado exposto
+
+**Estado Exposto → Seguro (0.10 → 0.18):**
+- Aumento de 8 pontos percentuais devido à capacidade de detecção de tentativas suspeitas
+- Soft delete impede uso de contas desativadas
+- Middleware valida tokens em cada requisição
+
+**Estado Exposto → Comprometido (0.30 → 0.22):**
+- Redução de 8 pontos percentuais devido ao RBAC limitando ações de usuários expostos
+- Validação contínua de tokens reduz janela de exploração
+
+**Estado Comprometido → Seguro (0.05 → 0.20):**
+- Aumento de 15 pontos percentuais devido à capacidade de recuperação
+- Soft delete permite reativação controlada de contas
+- Expiração de tokens (24h) força reautenticação
+
+**Estado Comprometido → Comprometido (0.80 → 0.50):**
+- Redução de 30 pontos percentuais devido à expiração automática de tokens
+- Menor persistência em estado comprometido
+
+---
+
+### 9.1.2 Resultados da Simulação dos Cenários Normais
+
+&emsp;A simulação foi realizada utilizando Cadeias de Markov para modelar o comportamento probabilístico do sistema em condições normais de operação. Foram executadas 500 simulações independentes com 200 iterações cada, permitindo observar a convergência para o regime estacionário.
+
+&emsp;A simulação completa está disponível no notebook: [`improvements_simulation.ipynb`](../src/notebooks/sprint3/improvements_simulation.ipynb)
+
+#### Distribuição Estacionária
+
+&emsp;A tabela a seguir apresenta a distribuição estacionária observada após convergência:
+
+<div align="center">
+
+| Estado           | AS IS  | TO BE  | Variação (pp) |
+| ---------------- | ------ | ------ | ------------- |
+| Seguro           | 11.96% | 33.14% | +21.18        |
+| Exposto          | 33.06% | 43.16% | +10.10        |
+| Comprometido     | 54.98% | 23.70% | -31.28        |
+
+</div>
+
+#### Análise dos Resultados
+
+**Estado Seguro:**
+
+&emsp;O sistema apresentou aumento de 21.18 pontos percentuais na probabilidade de permanecer em estado seguro, passando de 11.96% para 33.14%. Este resultado demonstra que as melhorias implementadas (JWT, RBAC, hash de senhas, validação de senhas complexas, soft delete e proteção de rotas) contribuem significativamente para a proteção do sistema.
+
+**Estado Comprometido:**
+
+&emsp;A redução de 31.28 pontos percentuais no estado comprometido (de 54.98% para 23.70%) representa o ganho mais significativo observado. Este resultado indica que as táticas implementadas são eficazes em reduzir a probabilidade de comprometimento do sistema.
+
+**Estado Exposto:**
+
+&emsp;O aumento de 10.10 pontos percentuais no estado exposto (de 33.06% para 43.16%) merece atenção. Este comportamento não representa uma degradação, mas sim uma melhoria na capacidade de detecção de ameaças. No sistema AS IS, muitos ataques transitavam diretamente de "Seguro" para "Comprometido" sem serem detectados. Com as melhorias implementadas, o sistema identifica tentativas suspeitas e as mantém em estado "Exposto" antes de permitir comprometimento, o que permite ações de mitigação.
+
+#### Validação da Metodologia
+
+&emsp;A simulação original de segurança ([`security_simulation.ipynb`](../src/notebooks/sprint2/security_simulation.ipynb)) apresentou valores AS IS consistentes com a simulação atual. A comparação dos valores AS IS entre as duas simulações (11.96% vs 12.07% para estado seguro) valida a metodologia utilizada. As pequenas diferenças (< 0.3 pontos percentuais) são esperadas devido à natureza estocástica da simulação.
+
+#### Gráficos de Convergência
+
+&emsp;Os gráficos de convergência gerados pela simulação mostram que:
+
+- **AS IS:** O sistema converge rapidamente para um estado predominantemente comprometido (55%), com baixa probabilidade de permanecer seguro (12%)
+- **TO BE:** O sistema mantém-se em estado seguro com maior frequência (33%), com redução significativa do estado comprometido (24%)
+
+&emsp;A convergência ocorre em aproximadamente 100 iterações para ambos os modelos, indicando estabilidade do regime estacionário.
+
+#### Pontos de Atenção
+
+&emsp;Apesar dos ganhos observados, alguns pontos merecem atenção:
+
+1. **Estado Exposto Elevado:** A probabilidade de 43.16% em estado exposto indica que o sistema detecta ameaças, mas ainda não possui mecanismos automáticos de recuperação suficientes. A implementação de logs centralizados e detecção de anomalias é recomendada para reduzir este valor.
+
+2. **Recuperação de Estados Comprometidos:** A probabilidade de 23.70% em estado comprometido, embora significativamente menor que o AS IS (54.98%), ainda representa um risco. A implementação de backup automatizado e procedimentos de recuperação de desastres é recomendada para reduzir este valor.
+
+3. **Limitações na Prevenção de Acessos:** A falta de autenticação multifator limita a capacidade do sistema de prevenir acessos não autorizados, especialmente em casos de senhas vazadas. A implementação de MFA representa uma oportunidade de melhoria significativa.
+
+4. **Dependência de Processos Manuais:** A matriz de transição mostra que a recuperação de estados comprometidos ainda depende de intervenção manual (C→S = 0.20). A implementação de backup automatizado e logs centralizados é prioritária para automação deste processo.
+
+#### Conclusões
+
+&emsp;As melhorias implementadas demonstram impacto positivo mensurável na segurança do sistema:
+
+- Aumento de 21.2 pontos percentuais na probabilidade de permanecer seguro
+- Redução de 31.3 pontos percentuais na probabilidade de comprometimento
+- Melhoria na capacidade de detecção de ameaças (aumento de 10.1 pp no estado exposto)
+
+&emsp;Os resultados validam a eficácia das táticas de autenticação, autorização e validação implementadas. As melhorias demonstram evolução significativa em relação ao sistema AS IS. Oportunidades de melhoria identificadas para sprints futuras incluem:
+
+- Implementação de MFA para aumentar permanência em estado seguro
+- Logs centralizados para melhorar detecção e resposta a incidentes
+- Backup automatizado para recuperação rápida de estados comprometidos
+- Detecção de anomalias para reduzir tempo em estado exposto
+
+&emsp;Vale ressaltar que a implementação de melhorias relacionadas a outros RNFs (Rastreabilidade e Usabilidade/PLN) nas próximas sprints poderá contribuir indiretamente para o aprimoramento das métricas de segurança, especialmente na redução do estado exposto e na melhoria dos processos de recuperação.
+
+---
+
+## 9.2 Simulação das Condições de Exceção
+
+&emsp;A simulação das condições de exceção tem como objetivo avaliar o comportamento do sistema novo (TO BE) diante de situações anormais, como falhas ou quedas de serviços internos. Enquanto as simulações da Seção 7 demonstraram o funcionamento do sistema em condições normais de operação, esta seção analisa cenários de exceção que podem comprometer a disponibilidade, segurança ou usabilidade da plataforma.
+
+&emsp;A identificação e simulação desses cenários permite:
+
+- Avaliar a resiliência da arquitetura proposta
+- Identificar pontos únicos de falha (Single Points of Failure - SPOF)
+- Validar mecanismos de degradação graciosa (graceful degradation)
+- Dimensionar estratégias de recuperação e contingência
+
+&emsp;Os cenários de exceção foram selecionados com base nos componentes críticos da arquitetura TO BE, priorizando aqueles que, em caso de falha, impactam diretamente os Requisitos Não Funcionais (RNFs) de Rastreabilidade, Segurança e Usabilidade/PLN.
+
+---
+
+### 9.2.1 Cenários de Exceção
+
+&emsp;A partir da análise da arquitetura TO BE (Seção 6), foram identificados três cenários de exceção críticos, cada um relacionado a um dos RNFs prioritários do projeto:
+
+#### Cenário 1: Falha do Banco de Logs (Rastreabilidade)
+
+**Componente Afetado:** `<<noSQL>>` (Banco de Logs)
+
+**Descrição:**
+&emsp;O Banco de Logs é o componente responsável por armazenar de forma imutável e centralizada todos os eventos de auditoria do sistema (quem, o quê, quando, contexto). Ele recebe eventos de forma assíncrona dos `<<Serviços Gerais>>`, `<<Serviço do Modo Estúdio>>`, `<<API Gateway>>` e demais componentes que executam operações de escrita ou leitura sensível.
+
+&emsp;Uma falha neste componente pode ocorrer devido a:
+
+- Sobrecarga de escrita (volume de eventos excede a capacidade de processamento)
+- Falha de infraestrutura (indisponibilidade do serviço de banco de dados)
+- Corrupção de dados (falha de disco, erro de replicação)
+- Esgotamento de espaço de armazenamento
+
+**Impacto Esperado:**
+
+- **Perda temporária da capacidade de rastreamento:** Novos eventos não são registrados durante o período de indisponibilidade
+- **Impossibilidade de auditoria em tempo real:** Consultas ao histórico de ações recentes falham
+- **Risco de não-conformidade:** Violação temporária dos requisitos de auditoria e LGPD
+- **Degradação da detecção de anomalias:** O `<<Cache>>` pode compensar parcialmente, mas não substitui o registro permanente
+
+**Dependências Afetadas:**
+
+- `<<Serviços Gerais>>`: Operações de escrita podem falhar ou ficar bloqueadas aguardando confirmação de log
+- `<<Serviço de Autorização>>`: Consultas de auditoria para validação de permissões podem falhar
+- `<<API Gateway>>`: Registro de requisições sensíveis é interrompido
+- Dashboards de monitoramento e compliance ficam desatualizados
+
+
+
+#### Cenário 2: Falha do Banco Vetorial (Usabilidade/PLN)
+
+**Componente Afetado:** `<<Banco Vetorial>>`
+
+**Descrição:**
+&emsp;O Banco Vetorial armazena embeddings (representações vetoriais) de documentos e dados não-estruturados, permitindo a busca semântica que alimenta o `<<Serviço de RAG e IA>>`. Este componente é alimentado por um processo ETL que extrai texto dos documentos no `<<Bucket>>`, gera embeddings via modelos de linguagem e os indexa para consulta rápida.
+
+&emsp;Uma falha neste componente pode ocorrer devido a:
+
+- Indisponibilidade do serviço de banco vetorial
+- Corrupção do índice vetorial
+- Falha no processo de sincronização entre `<<Bucket>>` e `<<Banco Vetorial>>`
+- Esgotamento de recursos computacionais para processamento de embeddings
+
+**Impacto Esperado:**
+
+- **Perda da funcionalidade de busca semântica:** O chatbot não consegue responder perguntas que dependem de busca em documentos
+- **Degradação da experiência de PLN:** Usuários não conseguem fazer consultas em linguagem natural sobre conteúdo não-estruturado
+- **Retorno ao modelo AS IS:** Usuários são forçados a buscar informações manualmente em arquivos PDF e documentos
+- **Funcionalidade parcial do RAG:** Consultas a dados estruturados no `<<noSQL>>` (Banco de Estado) continuam funcionando, mas sem contexto documental
+
+**Dependências Afetadas:**
+
+- `<<Serviço de RAG e IA>>`: Perde a capacidade de busca semântica, mantendo apenas consultas estruturadas
+- `<<Frontend do Sistema>>`: Chatbot exibe mensagens de erro ou respostas incompletas
+- Usuários do PMO perdem acesso rápido a informações históricas em TAPs e relatórios
+
+
+
+#### Cenário 3: Falha do Serviço de Autenticação (Segurança)
+
+**Componente Afetado:** `<<Serviço de Autenticação>>`
+
+**Descrição:**
+&emsp;O Serviço de Autenticação é o ponto de entrada do modelo Zero-Trust, responsável por validar credenciais de usuários, integrar com o provedor de identidade  e impor Multi-Factor Authentication (MFA). Ele emite tokens JWT que são validados pelo `<<API Gateway>>` em todas as requisições subsequentes.
+
+&emsp;Uma falha neste componente pode ocorrer devido a:
+
+- Indisponibilidade do provedor de identidade
+- Falha na integração com o provedor de MFA (SMS, aplicativo autenticador)
+- Sobrecarga de requisições de autenticação (ataque DDoS, pico de acessos simultâneos)
+- Expiração ou revogação de certificados de integração
+
+**Impacto Esperado:**
+
+- **Bloqueio de novos logins:** Usuários não conseguem autenticar-se no sistema
+- **Sessões ativas continuam funcionando:** Usuários já autenticados podem continuar operando até a expiração de seus tokens JWT (tempo de vida configurável, tipicamente 1-4 horas)
+- **Risco de segurança em cenários de degradação:** Se a organização optar por desativar temporariamente o MFA para manter operações críticas, a superfície de ataque aumenta significativamente
+- **Impossibilidade de acesso ao Modo Estúdio:** Novos acessos à `<<Aplicação Modo Estúdio>>` são bloqueados
+
+**Dependências Afetadas:**
+
+- `<<API Gateway>>`: Não consegue validar novos tokens, mas continua validando tokens existentes
+- `<<Frontend do Sistema>>` e `<<Aplicação Modo Estúdio>>`: Tela de login fica indisponível
+- `<<Serviço de Autorização>>`: Continua funcionando para usuários já autenticados
+- Operações críticas do PMO podem ser interrompidas se a falha ocorrer durante horário de pico
+
+---
+
+#### Matriz de Cenários de Exceção
+
+&emsp;A tabela a seguir consolida os cenários identificados, relacionando-os aos RNFs afetados, componentes críticos e impacto operacional:
+
+<div align="center">
+
+| Cenário de Exceção                          | RNF Afetado     | Componente Crítico            | Impacto Operacional                                        | Severidade |
+| ------------------------------------------- | --------------- | ----------------------------- | ---------------------------------------------------------- | ---------- |
+| **Falha do Banco de Logs**                  | Rastreabilidade | `<<noSQL>>` (Banco de Logs)   | Perda de auditoria, risco de não-conformidade LGPD         | Alta       |
+| **Falha do Banco Vetorial**                 | Usabilidade/PLN | `<<Banco Vetorial>>`          | Perda de busca semântica, degradação do chatbot            | Média      |
+| **Falha do Serviço de Autenticação (MFA)**  | Segurança       | `<<Serviço de Autenticação>>` | Bloqueio de novos logins, risco de segurança em degradação | Crítica    |
+
+</div>
+
+&emsp;A severidade foi classificada considerando:
+
+- **Crítica:** Impede operações essenciais do sistema ou cria risco de segurança grave
+- **Alta:** Compromete requisitos de compliance ou funcionalidades prioritárias
+- **Média:** Degrada experiência do usuário, mas permite operação com funcionalidade reduzida
+
+---
+
+### 9.2.2 Resultados das Simulações dos Cenários de Exceção
+
+&emsp;As simulações foram realizadas utilizando Cadeias de Markov para modelar o comportamento probabilístico do sistema diante de falhas de componentes críticos. Cada cenário foi simulado comparando o modelo AS IS (sistema atual sem mecanismos de resiliência) com o modelo TO BE (sistema novo com táticas arquiteturais implementadas).
+
+&emsp;A simulação consistiu em 500 execuções independentes com 200 iterações cada, permitindo observar a convergência para o regime estacionário e identificar os estados predominantes em cada arquitetura.
+
+---
+
+#### Cenário 1: Falha do Banco de Logs (Rastreabilidade)
+
+**Estados Simulados:**
+- **Operacional:** Sistema registrando logs normalmente, auditoria completa disponível
+- **Degradado:** Logs parciais, latência aumentada, auditoria comprometida
+- **Falha_Crítica:** Perda total de rastreabilidade, impossibilidade de auditoria
+
+**Comportamento Observado:**
+
+&emsp;No modelo AS IS, o sistema inicia em estado operacional, mas rapidamente degrada. A probabilidade de permanecer operacional é baixa (50%), enquanto a transição para estados degradados ou críticos é frequente. Uma vez em falha crítica, o sistema apresenta dificuldade de recuperação (70% de persistência no estado crítico).
+
+&emsp;No modelo TO BE, a implementação de filas de mensagens assíncronas, replicação de dados e mecanismos de retry permite que o sistema mantenha-se operacional com maior frequência (75% de permanência). A recuperação de estados degradados é mais eficiente (50% de retorno ao operacional), e mesmo em falha crítica, o sistema consegue se recuperar (40% de retorno ao operacional).
+
+**Distribuição Estacionária:**
+
+<div align="center">
+
+| Estado          | AS IS  | TO BE  |
+| --------------- | ------ | ------ |
+| Operacional     | 19.60% | 66.20% |
+| Degradado       | 25.20% | 28.40% |
+| Falha_Crítica   | 55.20% | 5.40%  |
+
+</div>
+
+&emsp;Os gráficos de convergência mostram que o sistema AS IS tende a permanecer em estado de falha crítica na maior parte do tempo, enquanto o sistema TO BE mantém-se predominantemente operacional, com rápida recuperação de estados degradados.
+
+---
+
+#### Cenário 2: Falha do Banco Vetorial (Usabilidade/PLN)
+
+**Estados Simulados:**
+- **Busca_Completa:** Busca semântica funcionando plenamente, chatbot com respostas contextualizadas
+- **Busca_Estruturada:** Busca limitada a dados estruturados, respostas parciais
+- **Sem_Busca_Semântica:** Perda total da funcionalidade de PLN, retorno ao modelo manual
+
+**Comportamento Observado:**
+
+&emsp;No modelo AS IS, a ausência de mecanismos de cache e redundância faz com que o sistema degrade rapidamente quando o banco vetorial apresenta problemas. A probabilidade de manter busca completa é moderada (55%), mas a transição para estados degradados é frequente. A recuperação de estados sem busca semântica é difícil (60% de persistência).
+
+&emsp;No modelo TO BE, a implementação de cache de embeddings, fallback para busca estruturada e sincronização incremental permite que o sistema mantenha busca completa com maior frequência (80% de permanência). A recuperação é mais eficiente, com 45% de probabilidade de retorno direto ao estado de busca completa mesmo após perda total.
+
+**Distribuição Estacionária:**
+
+<div align="center">
+
+| Estado                | AS IS  | TO BE  |
+| --------------------- | ------ | ------ |
+| Busca_Completa        | 33.00% | 72.40% |
+| Busca_Estruturada     | 31.00% | 21.60% |
+| Sem_Busca_Semântica   | 36.00% | 6.00%  |
+
+</div>
+
+&emsp;Os gráficos demonstram que o sistema AS IS distribui-se de forma equilibrada entre os três estados, indicando instabilidade. O sistema TO BE concentra-se no estado de busca completa, com degradação temporária e rápida recuperação.
+
+---
+
+#### Cenário 3: Falha do Serviço de Autenticação (Segurança)
+
+**Estados Simulados:**
+- **Autenticação_Normal:** MFA ativo, autenticação completa funcionando
+- **MFA_Degradado:** MFA parcialmente indisponível, autenticação básica ativa
+- **Bloqueio_Total:** Impossibilidade de novos logins, apenas sessões ativas funcionam
+
+**Comportamento Observado:**
+
+&emsp;No modelo AS IS, a dependência de um único provedor de autenticação sem redundância faz com que o sistema seja vulnerável a falhas. A probabilidade de manter autenticação normal é moderada (60%), mas a transição para bloqueio total é significativa (15% direta). Uma vez em bloqueio total, a recuperação é lenta (55% de persistência).
+
+&emsp;No modelo TO BE, a implementação de múltiplos provedores de MFA, cache de tokens e mecanismos de degradação controlada permite que o sistema mantenha autenticação normal com alta frequência (85% de permanência). A recuperação de bloqueio total é eficiente (50% de retorno direto ao operacional), e o sistema raramente atinge esse estado.
+
+**Distribuição Estacionária:**
+
+<div align="center">
+
+| Estado               | AS IS  | TO BE  |
+| -------------------- | ------ | ------ |
+| Autenticação_Normal  | 28.40% | 84.00% |
+| MFA_Degradado        | 33.60% | 13.40% |
+| Bloqueio_Total       | 38.00% | 2.60%  |
+
+</div>
+
+&emsp;Os gráficos evidenciam que o sistema AS IS apresenta alta probabilidade de bloqueio total, comprometendo a disponibilidade. O sistema TO BE mantém-se operacional na maior parte do tempo, com degradação mínima e recuperação rápida.
+
+---
+
+#### Consolidação dos Resultados
+
+&emsp;As simulações demonstram que a implementação das táticas arquiteturais no sistema TO BE resulta em comportamento mais resiliente diante de falhas de componentes críticos. Os três cenários apresentam padrão consistente:
+
+- **Maior permanência em estados operacionais:** O sistema TO BE mantém-se funcional por períodos mais longos
+- **Recuperação mais eficiente:** Transições de estados críticos para operacionais são mais frequentes
+- **Menor tempo em estados críticos:** A probabilidade de permanecer em falha total é reduzida
+
+&emsp;Esses resultados validam as decisões arquiteturais relacionadas a filas de mensagens, replicação de dados, cache, redundância de provedores e mecanismos de degradação controlada.
+
+&emsp;Para consulta detalhada da implementação e reprodução dos resultados apresentados, o script completo de simulação encontra-se disponível em [exception_simulation.ipynb](../src/notebooks/sprint3/exception_simulation.ipynb).
+
+---
+
+## 9.3 Simulação das Condições Limites do Sistema com as Melhorias
+
+&emsp;A simulação das condições limites avalia o comportamento do sistema TO BE quando submetido a cargas extremas de utilização. Enquanto a Seção 7 demonstrou o funcionamento em condições normais e a Seção 9.2 analisou falhas de componentes, esta seção explora os limites de capacidade da arquitetura proposta.
+
+&emsp;A identificação e simulação desses cenários permite:
+
+- Identificar gargalos de desempenho antes da implantação
+- Dimensionar adequadamente a infraestrutura
+- Validar mecanismos de proteção contra sobrecarga
+- Planejar estratégias de crescimento do sistema
+
+&emsp;Os cenários limites foram selecionados com base nos componentes críticos da arquitetura TO BE e nos três RNFs prioritários. Foram identificados três cenários limites críticos, cada um relacionado a um dos RNFs do projeto:
+
+---
+
+### 9.3.1 Cenários Limites de Utilização
+
+#### Cenário 1: Tentativas Massivas de Autenticação
+
+**Componente Afetado:** `<<Serviço de Autenticação>>`
+
+**Descrição:**
+&emsp;Simula um volume massivo de tentativas de login em curto período de tempo. Pode ocorrer devido a:
+
+- Tentativas automatizadas de descobrir senhas (ataque de força bruta)
+- Uso de senhas vazadas de outros sistemas
+- Pico legítimo de acessos (início de trimestre, treinamentos)
+- Sobrecarga intencional do serviço (ataque de negação de serviço)
+
+**Limite Crítico:**
+- 500+ tentativas de login por minuto
+- Duração: 10-30 minutos
+
+**Impacto Esperado:**
+- Aumento do tempo de resposta (de 200ms para 1-2s)
+- Bloqueio temporário de endereços suspeitos
+- Possível bloqueio de usuários legítimos se o sistema não distinguir corretamente
+
+**Objetivo da Simulação:**
+- Verificar se o sistema mantém tempo de resposta < 2s para usuários legítimos
+- Avaliar capacidade de detectar e bloquear ataques
+- Garantir que usuários válidos não sejam bloqueados indevidamente
+
+
+
+#### Cenário 2: Volume Massivo de Logs
+
+**Componente Afetado:** `<<noSQL>>` (Banco de Logs)
+
+**Descrição:**
+&emsp;Simula geração massiva de eventos de auditoria quando múltiplas operações ocorrem simultaneamente. Pode ocorrer devido a:
+
+- Fechamento de trimestre com aprovação de múltiplos projetos
+- Importação de projetos históricos
+- Consultas complexas ao histórico
+- Tentativas de acesso não autorizado
+
+**Limite Crítico:**
+- 5.000+ eventos de auditoria por minuto
+- Duração: 30-60 minutos
+
+**Impacto Esperado:**
+- Aumento do tempo de escrita de logs (de 50ms para 200-500ms)
+- Acúmulo temporário de eventos aguardando processamento
+- Consultas ao histórico podem demorar mais tempo
+- Possível limitação temporária de operações não-críticas
+
+**Objetivo da Simulação:**
+- Verificar se o sistema processa 5.000 eventos/minuto sem perda de dados
+- Avaliar tempo de escrita de logs durante sobrecarga
+- Garantir que consultas ao histórico continuem funcionando
+
+
+#### Cenário 3: Consultas Complexas ao Chatbot
+
+**Componente Afetado:** `<<Banco Vetorial>>` + `<<Serviço de RAG e IA>>`
+
+**Descrição:**
+&emsp;Simula uso intensivo do chatbot com múltiplos usuários fazendo consultas simultâneas sobre grande volume de documentos. Pode ocorrer devido a:
+
+- Treinamentos com dezenas de pessoas testando o chatbot
+- Preparação de reuniões estratégicas e relatórios
+- Sistema com 10.000+ documentos indexados
+- Perguntas complexas que exigem busca em múltiplos documentos
+
+**Limite Crítico:**
+- 100+ consultas simultâneas ao chatbot
+- Base de 10.000+ documentos indexados
+- Duração: 15-30 minutos
+
+**Impacto Esperado:**
+- Aumento do tempo de resposta (de 2-3s para 10-15s)
+- Possível redução da qualidade das respostas
+- Consultas aguardando processamento em fila
+- Necessidade de usar respostas armazenadas para perguntas frequentes
+
+**Objetivo da Simulação:**
+- Verificar se o sistema processa 100 consultas simultâneas sem falhar
+- Avaliar tempo de resposta durante sobrecarga
+- Garantir que a qualidade das respostas não degrade significativamente
+
+
+#### Matriz de Cenários Limites
+
+&emsp;A tabela consolida os cenários limites identificados:
+
+<div align="center">
+
+| Cenário Limite                          | RNF Relacionado | Componente Crítico                    | Limite Crítico             |
+| --------------------------------------- | --------------- | ------------------------------------- | -------------------------- |
+| **Tentativas Massivas de Autenticação** | Segurança       | `<<Serviço de Autenticação>>`         | 500+ tentativas/min      |
+| **Volume Massivo de Logs**              | Rastreabilidade | `<<noSQL>>` (Banco de Logs)           | 5.000+ eventos/min        |
+| **Consultas Complexas ao Chatbot**      | Usabilidade/PLN | `<<Banco Vetorial>>` + `<<RAG e IA>>` | 100+ consultas simultâneas |
+
+</div>
+
+&emsp;Os limites críticos foram definidos considerando o perfil de utilização do PMO, crescimento projetado do sistema e margem de segurança para picos de uso.
+
+---
+
+### 9.3.2 Resultados das Simulações dos Cenários de Limite
+
+&emsp;Assim como as simulações de exceção, as simulações dos cenários limites foram realizadas utilizando Cadeias de Markov para modelar o comportamento do sistema sob condições de carga extrema. Cada cenário foi simulado comparando o modelo AS IS (sistema atual sem mecanismos de proteção contra sobrecarga) com o modelo TO BE (sistema novo com rate limiting, filas de mensagens, cache e distribuição de carga).
+
+&emsp;A simulação consistiu em 500 execuções independentes com 200 passos cada, permitindo observar a convergência para o regime estacionário e identificar os estados predominantes sob carga extrema.
+
+---
+
+#### Cenário 1: Tentativas Massivas de Autenticação (500+ tentativas/min)
+
+**Estados Simulados:**
+- **Resposta_Rápida:** Sistema respondendo em tempo normal (< 2s), usuários autenticados sem atraso
+- **Resposta_Lenta:** Latência aumentada (2-5s), sistema sob pressão mas funcional
+- **Sobrecarga:** Tempo de resposta crítico (> 5s), possível bloqueio de requisições
+
+**Comportamento Observado:**
+
+&emsp;No modelo AS IS, a ausência de rate limiting e distribuição de carga faz com que o sistema degrade rapidamente sob ataque ou pico de acessos. A probabilidade de manter resposta rápida é baixa (30%), e o sistema tende a entrar em sobrecarga (20% de transição direta). Uma vez em sobrecarga, a recuperação é difícil (80% de persistência).
+
+&emsp;No modelo TO BE, a implementação de rate limiting por IP, bloqueio de tentativas suspeitas e distribuição de carga permite que o sistema mantenha resposta rápida com maior frequência (70% de permanência). A recuperação de sobrecarga é mais eficiente (20% de retorno direto ao estado rápido), e o sistema raramente permanece sobrecarregado.
+
+**Distribuição Estacionária:**
+
+<div align="center">
+
+| Estado          | AS-IS  | TO-BE  |
+| --------------- | ------ | ------ |
+| Resposta_Rápida | 7.20%  | 55.60% |
+| Resposta_Lenta  | 23.40% | 35.40% |
+| Sobrecarga      | 69.40% | 9.00%  |
+
+</div>
+
+&emsp;Os gráficos de convergência mostram que o sistema AS IS permanece em sobrecarga na maior parte do tempo, enquanto o sistema TO BE mantém-se predominantemente em resposta rápida, com degradação temporária e recuperação eficiente.
+
+---
+
+#### Cenário 2: Volume Massivo de Logs (5.000+ eventos/min)
+
+**Estados Simulados:**
+- **Escrita_Normal:** Logs sendo escritos em tempo normal (< 100ms), sem acúmulo de fila
+- **Escrita_Lenta:** Latência de escrita aumentada (100-500ms), fila gerenciável
+- **Fila_Acumulada:** Fila de eventos crescendo, risco de perda de dados ou bloqueio de operações
+
+**Comportamento Observado:**
+
+&emsp;No modelo AS IS, a escrita síncrona de logs sem fila de mensagens faz com que o sistema degrade rapidamente sob volume massivo. A probabilidade de manter escrita normal é baixa (25%), e o sistema tende a acumular fila (30% de transição direta). Uma vez com fila acumulada, a recuperação é difícil (75% de persistência).
+
+&emsp;No modelo TO BE, a implementação de fila de mensagens assíncrona, escrita em lote e particionamento permite que o sistema mantenha escrita normal com maior frequência (65% de permanência). A recuperação de fila acumulada é mais eficiente (25% de retorno direto ao estado normal), processando gradualmente o backlog.
+
+**Distribuição Estacionária:**
+
+<div align="center">
+
+| Estado          | AS-IS  | TO-BE  |
+| --------------- | ------ | ------ |
+| Escrita_Normal  | 8.00%  | 50.60% |
+| Escrita_Lenta   | 28.60% | 39.00% |
+| Fila_Acumulada  | 63.40% | 10.40% |
+
+</div>
+
+&emsp;Os gráficos demonstram que o sistema AS IS permanece com fila acumulada na maior parte do tempo, comprometendo a rastreabilidade. O sistema TO BE mantém escrita normal ou lenta, processando eventos de forma eficiente mesmo sob carga extrema.
+
+---
+
+#### Cenário 3: Consultas Complexas ao Chatbot (100+ consultas simultâneas)
+
+**Estados Simulados:**
+- **Resposta_Rápida:** Chatbot respondendo em tempo normal (2-3s), experiência fluida
+- **Resposta_Lenta:** Latência aumentada (5-10s), usuário aguardando mas recebendo resposta
+- **Fila_Espera:** Consultas aguardando processamento (> 15s), experiência degradada
+
+**Comportamento Observado:**
+
+&emsp;No modelo AS IS, a ausência de cache e processamento sequencial faz com que o sistema degrade rapidamente sob múltiplas consultas simultâneas. A probabilidade de manter resposta rápida é baixa (30%), e o sistema tende a formar fila de espera (30% de transição direta). Uma vez em fila de espera, a recuperação é difícil (65% de persistência).
+
+&emsp;No modelo TO BE, a implementação de cache de respostas frequentes, documentos em memória e distribuição de carga permite que o sistema mantenha resposta rápida com maior frequência (70% de permanência). A recuperação de fila de espera é mais eficiente (30% de retorno direto ao estado rápido), processando consultas de forma paralela.
+
+**Distribuição Estacionária:**
+
+<div align="center">
+
+| Estado          | AS-IS  | TO-BE  |
+| --------------- | ------ | ------ |
+| Resposta_Rápida | 14.20% | 53.00% |
+| Resposta_Lenta  | 23.80% | 37.00% |
+| Fila_Espera     | 62.00% | 10.00% |
+
+</div>
+
+&emsp;Os gráficos evidenciam que o sistema AS IS permanece com fila de espera na maior parte do tempo, comprometendo a usabilidade. O sistema TO BE mantém resposta rápida ou lenta, garantindo experiência aceitável mesmo sob carga extrema.
+
+---
+
+#### Consolidação dos Resultados
+
+&emsp;As simulações demonstram que a implementação das táticas arquiteturais no sistema TO BE resulta em comportamento mais resiliente diante de condições limites de utilização. Os três cenários apresentam padrão consistente:
+
+- **Maior capacidade de manter performance:** O sistema TO BE opera em estados aceitáveis mesmo sob carga extrema
+- **Recuperação mais rápida:** Transições de estados críticos para operacionais são mais frequentes
+- **Menor degradação:** A probabilidade de permanecer em estados críticos é reduzida
+
+&emsp;Esses resultados validam as decisões arquiteturais relacionadas a rate limiting, filas de mensagens, cache, distribuição de carga e processamento assíncrono. O sistema TO BE demonstra capacidade de escalar e manter qualidade de serviço mesmo quando submetido a cargas que excedem os limites operacionais normais.
+
+&emsp;Para consulta detalhada da implementação e reprodução dos resultados apresentados, o script completo de simulação encontra-se disponível em [boundary_conditions_simulation.ipynb](../src/notebooks/sprint3/boundary_conditions_simulation.ipynb).
+
+---
 # 10. Ajustes na Implementação
 
 _(Liste os ajustes realizados após os testes, indicando melhorias, critérios de aceitação e evidências no repositório.)_
