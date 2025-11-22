@@ -210,6 +210,7 @@
 - [7. Simulação do Sistema Novo](#7-simulação-do-sistema-novo)
 - [8. Implementação dos Mecanismos Arquiteturais](#8-implementação-dos-mecanismos-arquiteturais)
 
+  - [8.0.1 Implementação do Componente <<Bucket>> para Armazenamento de Documentos](#8-implementação-dos-mecanismos-arquiteturais)
   - [8.1 Testes e Validação dos Mecanismos](#81-testes-e-validação-dos-mecanismos)
 
 - [9. Revisão do Modelo de Simulação do Sistema Novo](#9-revisão-do-modelo-de-simulação-do-sistema-novo)
@@ -3104,7 +3105,128 @@ print("="*60)
 
 # 8. Implementação dos Mecanismos Arquiteturais
 
-&emsp;A aplicação segue uma arquitetura centrada em um servidor único que atende requisições do front-end e persiste a maior parte dos dados estruturados no MongoDB, banco orientado a documentos rápido e flexível para operações de leitura e escrita em tempo real. Para caching e registro imediato de alterações, utiliza-se Redis como estrutura em memória que armazena um log ordenado de todas as mutações realizadas. Esse log é consumido periodicamente por um cronjob que persiste os eventos de forma durável e imutável no lakehouse.
+
+Esta seção descreve a implementação prática dos mecanismos arquiteturais definidos na especificação técnica, focando na realização concreta dos componentes e táticas que atendem aos Requisitos Não Funcionais (RNFs) de segurança.
+
+---
+
+## 8.0.1 Implementação do Componente `<<Bucket>>` para Armazenamento de Documentos
+
+### 8.0.1.1 Visão Geral
+
+O componente `<<Bucket>>` foi implementado utilizando **MinIO**, servidor de armazenamento de objetos compatível com a API S3. Esta implementação permite armazenar documentos (PDFs, TAPs gerados, anexos) de forma organizada e controlada, atendendo aos RNFs de **Segurança** e **Rastreabilidade**.
+
+### 8.0.1.2 Arquitetura de Implementação
+
+A implementação segue o padrão de **camadas de abstração**, separando a infraestrutura (MinIO) da lógica de negócio:
+
+<div align="center">
+
+| **Camada** | **Componente** | **Responsabilidade** |
+| :--------- | :------------- | :------------------- |
+| **Infraestrutura** | `Infrastructure/minio.js` | Cliente MinIO, conexão, criação de buckets e paths |
+| **Serviço** | `Services/FileService.js` | Validação de arquivos, upload, download, listagem, deleção |
+| **Controller** | `Controllers/DocumentController.js` | Endpoints HTTP, autenticação, autorização |
+| **Rotas** | `Routes/documentRoutes.js` | Definição de rotas RESTful para documentos |
+| **Frontend** | `lib/documents.ts` | Cliente API para integração frontend-backend |
+
+</div>
+
+> **Proteção Criptográfica:** o `FileService` chama o `EncryptionService` para cifrar cada arquivo (AES-256-GCM) antes de enviá-lo ao MinIO, armazenando IV/AuthTag/nome original em metadados. Durante o download o backend usa esses dados para decifrar e devolver o arquivo em texto claro ao usuário. A variável `FILE_ENCRYPTION_KEY`, definida apenas nos `.env` privados, é obrigatória; sem ela o backend não inicia, garantindo que só quem possui a chave consiga processar documentos.
+
+### 8.0.1.3 Estrutura de Armazenamento
+
+Os documentos são organizados em uma hierarquia de pastas por projeto, garantindo isolamento e organização:
+
+```
+pmo-documents/
+  └── projects/
+      └── {projectId}/
+          ├── {timestamp}_{nome-arquivo}.pdf
+          ├── {timestamp}_{nome-arquivo}.xlsx
+          └── {timestamp}_{nome-arquivo}.docx
+```
+
+**Características:**
+- **Isolamento por Projeto**: Cada projeto possui diretório próprio
+- **Timestamp no Nome**: Previne conflitos e permite versionamento implícito
+- **Criação Automática**: Path criado automaticamente ao criar projeto
+
+### 8.0.1.4 Fluxo de Salvamento de Arquivos
+
+1. **Criação do Projeto**: Ao criar projeto no MongoDB, o path `projects/{projectId}/` é criado automaticamente no MinIO.
+
+2. **Upload de Documento**: 
+   - Frontend envia arquivo via `POST /api/projects/:id/documents`
+   - Backend valida tipo e tamanho (máx. 10MB)
+   - Arquivo é sanitizado e recebe timestamp prefixado
+   - Salvo em `projects/{projectId}/{timestamp}_{nome}.ext`
+
+3. **Listagem**: Frontend solicita via `GET /api/projects/:id/documents`, backend retorna lista com metadados.
+
+4. **Download**: Frontend solicita via `GET /api/projects/:id/documents/:fileName/download`, backend retorna stream do arquivo.
+
+5. **Deleção**: Frontend solicita via `DELETE /api/projects/:id/documents/:fileName`, backend valida permissões e remove arquivo.
+
+### 8.0.1.5 Tipos de Arquivos Suportados
+
+**Tipos Permitidos:**
+- `.pdf` - Documentos PDF
+- `.xlsx`, `.xls` - Planilhas Excel
+- `.docx`, `.doc` - Documentos Word
+
+**Validações:**
+- Validação por MIME type no backend (multer)
+- Validação adicional no frontend
+- Tamanho máximo: 10MB por arquivo
+- Sanitização de nomes (remoção de caracteres especiais)
+
+**Controle de Acesso (RBAC):**
+- **Listagem e Download**: Qualquer usuário com acesso ao projeto
+- **Upload**: Qualquer usuário com acesso ao projeto
+- **Deleção**: Apenas `pmo_admin` ou `project_manager`
+
+### 8.0.1.6 Endpoints Implementados
+
+<div align="center">
+
+| **Método** | **Endpoint** | **Descrição** | **Autenticação** |
+| :--------- | :----------- | :------------ | :--------------- |
+| `POST` | `/api/projects/:id/documents` | Upload de documento | JWT obrigatório |
+| `GET` | `/api/projects/:id/documents` | Listar documentos | JWT obrigatório |
+| `GET` | `/api/projects/:id/documents/:fileName/download` | Download | JWT obrigatório |
+| `DELETE` | `/api/projects/:id/documents/:fileName` | Deletar documento | JWT + Manager/Admin |
+
+</div>
+
+### 8.0.1.7 Localização no Repositório
+
+**Backend:**
+- `src/simulacao/backend/server/src/Infrastructure/minio.js`
+- `src/simulacao/backend/server/src/Services/FileService.js`
+- `src/simulacao/backend/server/src/Controllers/DocumentController.js`
+- `src/simulacao/backend/server/src/Routes/documentRoutes.js`
+- `src/simulacao/backend/server/src/Services/ProjectService.js`
+
+**Frontend:**
+- `src/simulacao/frontend/lib/documents.ts`
+- `src/simulacao/frontend/app/projects/[id]/page.tsx`
+- `src/simulacao/frontend/types/api.ts`
+
+**Infraestrutura:**
+- `src/minio/docker-compose.yml`
+
+### 8.0.1.8 Benefícios Arquiteturais
+
+A implementação atende aos seguintes RNFs:
+
+**Segurança:**
+- Isolamento de documentos por projeto
+- Controle de acesso baseado em RBAC
+- Validação de tipos e tamanhos de arquivo
+- Sanitização de nomes de arquivo
+
+A implementação prática dos mecanismos arquiteturais foi realizada seguindo as táticas definidas na Seção 6.2, com foco no Requisito Não Funcional crítico de **Segurança**. 
 
 &emsp;O componente denominado “Lakehouse” no diagrama é implementado com MinIO sobre um bucket S3-compatível. Essa escolha foi deliberada: MinIO roda nativamente em Docker, permitindo que o mesmo seja executado tanto em ambiente local de desenvolvimento quanto em clusters Kubernetes ou servidores remotos sem alteração de código ou configuração. Além disso, oferece desempenho próximo ao de sistemas de arquivos locais para uploads e downloads, eliminando a complexidade de gerenciar múltiplos storages.
 
@@ -3133,6 +3255,7 @@ print("="*60)
 &emsp;O resultado é que o sistema atende às necessidades internas de auditoria do Metrô de forma natural, sem precisar de processos manuais extras. Caso seja necessário investigar algum incidente ou refazer o estado anterior do sistema, todos os passos ficam disponíveis de forma confiável e organizada.
 
 &emsp;Em termos simples, a segurança foi implementada em cada peça da arquitetura, tornando praticamente impossível que dados sejam vistos ou modificados por quem não deve, e garantindo que o histórico completo das ações nunca se perca – tudo isso mantendo a aplicação simples de operar e de evoluir no futuro.
+
 
 
 ## 8.1 Testes e Validação dos Mecanismos
