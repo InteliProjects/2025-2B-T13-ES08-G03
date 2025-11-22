@@ -1,9 +1,9 @@
 <div align="center">
   <a href="https://www.inteli.edu.br/">
-    <img src="../assets/logo_inteli_metro.png" 
-         alt="Imagem com a logotipo do Metrô e do Inteli" 
-         border="0" 
-         style="width: 500px; height: auto;">
+        <img src="../assets/logo_inteli_metro.png" 
+          alt="Imagem com a logotipo do Metrô e do Inteli" 
+          border="0" 
+          style="width: 300px; height: auto;">
   </a>
 </div>
 

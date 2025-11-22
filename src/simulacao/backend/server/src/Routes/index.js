@@ -8,6 +8,8 @@ const userRoutes = require('./userRoutes');
 const portfolioRoutes = require('./portfolioRoutes');
 const projectRoutes = require('./projectRoutes');
 const { ProjectController } = require('../Controllers');
+const { authenticateToken } = require('../Middleware/auth');
+const { trackUserAction, checkUserBlocked } = require('../Middleware/tracking');
 
 const router = express.Router();
 const projectController = new ProjectController();
@@ -18,8 +20,8 @@ router.use('/portfolios', portfolioRoutes);
 router.use('/projects', projectRoutes);
 
 // Rotas cruzadas (relacionamentos entre entidades)
-router.get('/portfolios/:portfolioId/projects', projectController.getProjectsByPortfolio);
-router.get('/users/:managerId/projects', projectController.getProjectsByManager);
+router.get('/portfolios/:portfolioId/projects', authenticateToken, checkUserBlocked, trackUserAction('LIST_PORTFOLIO_PROJECTS'), projectController.getProjectsByPortfolio);
+router.get('/users/:managerId/projects', authenticateToken, checkUserBlocked, trackUserAction('LIST_MANAGER_PROJECTS'), projectController.getProjectsByManager);
 
 // Rota de health check da API
 router.get('/health', (req, res) => {
