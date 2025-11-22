@@ -3104,10 +3104,35 @@ print("="*60)
 
 # 8. Implementação dos Mecanismos Arquiteturais
 
-A implementação prática dos mecanismos arquiteturais foi realizada seguindo as táticas definidas na Seção 6.2, com foco nos Requisitos Não Funcionais críticos de **Segurança** e **Rastreabilidade**. 
+&emsp;A aplicação segue uma arquitetura centrada em um servidor único que atende requisições do front-end e persiste a maior parte dos dados estruturados no MongoDB, banco orientado a documentos rápido e flexível para operações de leitura e escrita em tempo real. Para caching e registro imediato de alterações, utiliza-se Redis como estrutura em memória que armazena um log ordenado de todas as mutações realizadas. Esse log é consumido periodicamente por um cronjob que persiste os eventos de forma durável e imutável no lakehouse.
 
-Foram implementados mecanismos de autenticação JWT, criptografia AES-256-GCM, detecção de anomalias com bloqueio automático, registro imutável de eventos no Redis e centralização de logs. Todos os componentes foram containerizados utilizando Docker e Docker Compose, garantindo isolamento, portabilidade e facilidade de deploy. Os detalhes técnicos e resultados dos testes estão documentados na Seção 8.1.
+&emsp;O componente denominado “Lakehouse” no diagrama é implementado com MinIO sobre um bucket S3-compatível. Essa escolha foi deliberada: MinIO roda nativamente em Docker, permitindo que o mesmo seja executado tanto em ambiente local de desenvolvimento quanto em clusters Kubernetes ou servidores remotos sem alteração de código ou configuração. Além disso, oferece desempenho próximo ao de sistemas de arquivos locais para uploads e downloads, eliminando a complexidade de gerenciar múltiplos storages.
 
+<div align="center">
+  <sub>Figura X - Diagrama da Imeplementação dos Mecanismos Arquiteturais</sub>
+<img src="./assets/section8/diagrama_mecanismos_arquiteturais.png" alt="Diagrama Mecanismos Arquiteturais" style="width: 800px; height: auto;">
+
+<sup>Fonte: Material produzido pelos autores (2025).</sup>
+
+</div>
+
+&emsp;O resultado prático é uma separação clara de responsabilidades: MongoDB cuida do estado atual e operacional da aplicação, Redis garante registro instantâneo e recuperação rápida de eventos recentes, o cronjob transforma esses eventos em appends imutáveis no bucket, e o lakehouse passa a ser o repositório único de longo prazo tanto para arquivos brutos enviados pelo servidor quanto para o histórico completo de alterações do banco principal. Essa estrutura permite reconstruir o estado do MongoDB a qualquer momento (event sourcing), realizar auditorias forenses, treinar modelos sobre dados históricos ou migrar para outro banco sem perda de informação, tudo com custo operacional baixo e portabilidade total do storage.
+
+&emsp;Em resumo, a combinação de MongoDB para operação, Redis para log em memória, cronjob para persistência assíncrona e MinIO como lakehouse oferece simplicidade de implantação, resiliência a falhas e capacidade de evolução futura sem acoplar a aplicação a nenhum provedor cloud específico.
+
+### Sprint 3 - Tática de Segurança
+
+&emsp;A segurança foi tratada como requisito na implementação dessa sprint. Todo o sistema foi construído para que os dados do PMO do Metrô fiquem protegidos tanto enquanto circulam pela rede quanto quando estão guardados, e para que qualquer pessoa autorizada consiga provar, a qualquer momento, exatamente quem fez o quê, quando e por quê.
+
+&emsp;Todas as informações viajam criptografadas: o navegador do usuário só se conecta ao servidor por HTTPS seguro, e o servidor só conversa com o banco de dados, com o Redis e com o armazenamento de arquivos usando conexões igualmente protegidas por TLS. As senhas e chaves secretas nunca ficam escritas no código – elas são entregues ao sistema no momento em que ele inicia, seja no computador do desenvolvedor, seja no ambiente de produção.
+
+&emsp;O acesso é controlado de forma rigorosa. Cada pessoa só consegue fazer exatamente aquilo que seu cargo permite, porque tanto o servidor quanto os bancos verificam as permissões a cada operação. O MongoDB, onde ficam os dados do dia a dia, aceita conexão apenas de quem apresenta a credencial correta e só permite alterações no banco da aplicação. O Redis, que guarda o registro imediato de tudo que acontece, também exige senha e conexão criptografada. Já o MinIO, responsável pelo armazenamento definitivo de arquivos e do histórico completo de mudanças, só aceita gravações vindas do processo responsável por salvar os logs e impede que qualquer pessoa – mesmo administradores – apague ou altere registros antigos.
+
+&emsp;Um exemplo claro dessa proteção é o caminho que um evento de auditoria percorre: quando alguém altera um projeto, essa mudança é registrada instantaneamente no Redis de forma segura; minutos depois, um processo automático transfere esse registro para o MinIO, onde ele passa a ser imutável. Mesmo que alguém consiga invadir o servidor principal, não conseguirá apagar a trilha de auditoria.
+
+&emsp;O resultado é que o sistema atende às necessidades internas de auditoria do Metrô de forma natural, sem precisar de processos manuais extras. Caso seja necessário investigar algum incidente ou refazer o estado anterior do sistema, todos os passos ficam disponíveis de forma confiável e organizada.
+
+&emsp;Em termos simples, a segurança foi implementada em cada peça da arquitetura, tornando praticamente impossível que dados sejam vistos ou modificados por quem não deve, e garantindo que o histórico completo das ações nunca se perca – tudo isso mantendo a aplicação simples de operar e de evoluir no futuro.
 
 
 ## 8.1 Testes e Validação dos Mecanismos
