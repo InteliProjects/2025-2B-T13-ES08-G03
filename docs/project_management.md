@@ -1,0 +1,360 @@
+<div align="center">
+  <a href="https://www.inteli.edu.br/">
+        <img src="./assets/logo_inteli_metro.png" 
+          alt="Imagem com a logotipo do Metrô e do Inteli" 
+          border="0" 
+          style="width: 300px; height: auto;">
+  </a>
+</div>
+
+# Projeto: Rastros Claros
+
+## Grupo: Estação da Luz
+
+## Integrantes:
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/felipefmsimao/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQGBbW6bNyp0qA/profile-displayphoto-shrink_400_400/B4DZQENM2vHMAk-/0/1735237357713?e=1764201600&v=beta&t=XmWW9QLySGLgtMUB9X8nvxb0qmAC0LEKmaBDjwUyEVE" width="100px;" alt="Foto de Felipe Simão" style="border-radius:50%"/>
+        <br />
+        <b>Felipe Simão</b>
+      </a>
+      <br />
+      <a href="https://github.com/FelipeSimao9">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/felipefmsimao/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/larissa-temoteo/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQGrPwcXEK7cRQ/profile-displayphoto-scale_400_400/B4DZlzjVqeH4Ag-/0/1758580269489?e=1764201600&v=beta&t=tpbw7kwMBLoCgQ_LtFFxRS8j3n-I9DQcL3If1rzjBwA" width="100px;" alt="Foto de Larissa Temoteo" style="border-radius:50%"/>
+        <br />
+        <b>Larissa Temoteo</b>
+      </a>
+      <br />
+      <a href="https://github.com/larissatemoteo">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/larissa-temoteo/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/rodrigo-lee/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQHOYB3XfTMH5g/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1732130595923?e=1764201600&v=beta&t=WKpFGJw7DPhqjaj6ijxUz1D-LHW-SjDDOAw07kcOo1M" width="100px;" alt="Foto de Rodrigo Lee" style="border-radius:50%"/>
+        <br />
+        <b>Rodrigo Lee</b>
+      </a>
+      <br />
+      <a href="https://github.com/RodrigoLeee">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/rodrigo-lee/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/ryan-botelho-gartlan/">
+        <img src="https://media.licdn.com/dms/image/v2/D5603AQGy5KTEKUM2pA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1728396516687?e=1764201600&v=beta&t=ojQTrpo8MZn6q_5fveW94RSgHBQ_A5pfHO_JwMuQSc4" width="100px;" alt="Foto de Ryan Gartlan" style="border-radius:50%"/>
+        <br />
+        <b>Ryan Gartlan</b>
+      </a>
+      <br />
+      <a href="https://github.com/ryanbotgar">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/ryan-botelho-gartlan/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/tainacortez/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQHV4IOZvu7n3A/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1713277689597?e=1764201600&v=beta&t=z-ZmqBJbgJrAxb2d5N4D_-9xe-vmAP3umaYHpspNoPs" width="100px;" alt="Foto de Tainá Cortez" style="border-radius:50%"/>
+        <br />
+        <b>Tainá Cortez</b>
+      </a>
+      <br />
+      <a href="https://github.com/taicortezz">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/tainacortez/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/thiagogomesalmeida/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQHh3rHCD36uKA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1711828725384?e=1764201600&v=beta&t=Eq7Tpmu71q47SXokdJ-PNHu7K2Ck4kg3MeiKk3u8KPA" width="100px;" alt="Foto de Thiago Gomes" style="border-radius:50%"/>
+        <br />
+        <b>Thiago Gomes</b>
+      </a>
+      <br />
+      <a href="https://github.com/thiagomes07">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/thiagogomesalmeida/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center">
+      <table align="center">
+        <tr align="center">
+          <td align="center">
+            <a href="https://www.linkedin.com/in/thiagovolcati/">
+              <img src="https://media.licdn.com/dms/image/v2/D4D03AQE__5MV-skSpA/profile-displayphoto-shrink_400_400/B4DZZKm8WlGwAg-/0/1745008445323?e=1764201600&v=beta&t=fCIePbwF86o-P2wkUycEkkM3vRK0y3v1-m207HOvff8" width="100px;" alt="Foto de Thiago Volcati" style="border-radius:50%"/>
+              <br />
+              <b>Thiago Volcati</b>
+            </a>
+            <br />
+            <a href="https://github.com/tvolcati">
+              <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+            </a>
+            <a href="https://www.linkedin.com/in/thiagovolcati/">
+              <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+            </a>
+          </td>
+          <td align="center">
+            <a href="https://www.linkedin.com/in/yasmin-minario/">
+              <img src="https://media.licdn.com/dms/image/v2/D4D03AQHADJRpO7HQIw/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1725568048211?e=1764201600&v=beta&t=-_EIsFIhZtrx_fTUyXnDli4G_zmQtCyWGpA6GM40aGk" width="100px;" alt="Foto de Yasmin Minário" style="border-radius:50%"/>
+              <br />
+              <b>Yasmin Minário</b>
+            </a>
+            <br />
+            <a href="https://github.com/yasminminario">
+              <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+            </a>
+            <a href="https://www.linkedin.com/in/yasmin-minario/">
+              <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+            </a>
+          </td>
+        </tr>
+      </table>
+      </td>
+  </tr>
+  </table>
+</div>
+
+<br/>
+
+# Sumário
+
+- [1. Introdução](#1-introdução)
+- [2. Avaliação das Sprints](#2-avaliação-das-sprints)
+  - [2.1 Sprint 1](#21-sprint-1)
+  - [2.2 Sprint 2](#21-sprint-2)
+  - [2.3 Sprint 3](#21-sprint-3)
+  - [2.4 Sprint 4](#21-sprint-4)
+  - [2.5 Sprint 5](#21-sprint-5)
+- [3. Análise de Riscos](#3-análise-de-riscos)
+  - [3.1 Riscos identificados](#31-riscos-identificados)
+  - [3.2 Mitigação de Riscos](#32-mitigação-de-riscos)
+- [4. Análise Post Mortem](#4-análise-post-mortem)
+  - [4.1 Sucessos do Projeto](#41-sucessos-do-projeto)
+  - [4.2 Oportunidades de Melhoria](#42-oportunidades-de-melhoria)
+  - [4.3 Lições Aprendidas](#43-lições-aprendidas)
+
+# 1. Introdução
+
+&emsp;Este documento tem como objetivo principal estabelecer as orientações e diretrizes de gestão de projeto aplicadas ao desenvolvimento da proposta arquitetural do projeto Estação da Luz, em parceria com o Metrô de São Paulo. Seu propósito é garantir que todas as etapas do projeto sejam conduzidas de forma estruturada, colaborativa e alinhada às práticas de governança, segurança e confiabilidade exigidas pela instituição parceira.
+&emsp;Além disso, o documento busca definir boas práticas de planejamento, monitoramento e controle, assegurando a integração entre os membros da equipe e a rastreabilidade das decisões tomadas durante o ciclo de desenvolvimento. As orientações aqui apresentadas servem como guia para uniformizar os processos internos, otimizar a comunicação e contribuir para uma execução eficiente das entregas propostas.
+&emsp;Dessa forma, este material consolida o comprometimento da equipe com a excelência e a transparência, fornecendo uma base sólida para o alcance dos objetivos do projeto e para a entrega de resultados alinhados às necessidades estratégicas do parceiro.
+
+# 2. Avaliação das Sprints
+
+Esta seção mostra como foi a gestão de projetos em cada uma das sprints.
+
+**Métricas de Acompanhamento (avaliadas Sprint a Sprint)**
+
+Para permitir rastreabilidade e acompanhamento da evolução da equipe ao longo das sprints, definimos abaixo um conjunto reduzido de métricas observáveis. Cada métrica deve ser avaliada ao final de cada sprint usando a escala de 1 a 5 (1 = muito insatisfatório, 5 = excelente). Comentários curtos (1–2 frases) ajudam a contextualizar o valor numérico.
+
+- **Escala (1–5):**
+  - 1 — Muito fraco / comportamento crítico que precisa de ação imediata
+  - 2 — Insatisfatório / várias oportunidades de melhoria
+  - 3 — Regular / aceitável, mas com pontos a melhorar
+  - 4 — Bom / poucas melhorias recomendadas
+  - 5 — Excelente / atende ou supera expectativas
+
+- **Métricas sugeridas:**
+  - **Comunicação:** clareza e frequência das trocas entre membros (reuniões, alinhamentos, respostas) 
+  - **Granularidade das tarefas:** se as tasks/artefatos estão divididos em partes que permitem acompanhamento incremental
+  - **Compreensão do artefato técnico:** nível de entendimento coletivo sobre artefatos complexos (ex.: simulação)
+  - **Gestão de tempo / pontualidade:** cumprimento de prazos e entregas planejadas
+  - **Qualidade da entrega:** aderência aos critérios de aceitação e estabilidade do que foi entregue
+  - **Revisão de PR / qualidade de código:** correções encontradas em revisão (quanto menor, melhor)
+  - **Documentação:** completude e utilidade das anotações / registros técnicos
+  - **Balanceamento de carga:** distribuição do esforço entre integrantes
+
+Preencha a tabela abaixo ao final de cada sprint. Valores atuais: Sprints 1–3 preenchidos com avaliações baseadas no conteúdo deste documento; Sprints 4 e 5 deixadas em branco para medição futura.
+
+| Métrica / Sprint | Sprint 1 | Sprint 2 | Sprint 3 (estimado) | Sprint 4 | Sprint 5 |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Comunicação | 2 | 4 | 5 |  |  |
+| Granularidade das tarefas | 2 | 3 | 3 |  |  |
+| Compreensão do artefato técnico | 2 | 3 | 3 |  |  |
+| Gestão de tempo / pontualidade | 2 | 4 | 3 |  |  |
+| Qualidade da entrega | 3 | 4 | 4 |  |  |
+| Revisão de PR / qualidade de código | 2 | 3 | 3 |  |  |
+| Documentação | 2 | 2 | 3 |  |  |
+| Balanceamento de carga | 2 | 3 | 3 |  |  |
+
+Observações breves sobre preenchimento das notas acima:
+
+- Sprint 1: houve bom alinhamento inicial nas decisões, mas problemas de comunicação, ferramentas e tarefas muito grandes reduziram a capacidade de acompanhamento (por isso notas baixas em Comunicação, Granularidade e Gestão de carga).
+- Sprint 2: melhorias claras em organização e gestão do tempo (notas melhores), ainda com documentação insuficiente e sobrecarga em membros específicos.
+- Sprint 3: realizada. Nesta sprint a equipe consolidou diversas melhorias iniciadas na Sprint 2: a comunicação ficou mais estável, houve sessões técnicas para esclarecer o artefato de simulação (o que elevou a compreensão coletiva) e a divisão de tarefas apresentou melhor equilíbrio. A pontualidade e a qualidade das entregas mantiveram níveis aceitáveis, embora a documentação ainda precise de maior atenção. As notas da tabela refletem essa evolução (Comunicação: 3; Granularidade: 3; Compreensão do artefato: 3; Gestão de tempo: 3; Qualidade: 3–4; Revisão de PR: 3; Documentação: 3; Balanceamento de carga: 3).
+
+## 2.1 Sprint 1
+
+### Pontos Fortes
+
+A equipe demonstrou boa sinergia na **tomada de decisões relacionadas às tarefas**, garantindo que todos estivessem de acordo com o que seria desenvolvido. Esse alinhamento facilitou o planejamento inicial e evitou conflitos sobre prioridades e responsabilidades. A clareza nos objetivos gerais também contribuiu para um ambiente de trabalho cooperativo, reforçando o comprometimento do grupo com as metas da sprint.
+
+### Pontos Fracos
+
+&emsp;Durante o andamento da sprint, surgiram **dificuldades de comunicação e acompanhamento** das atividades dos demais membros. Parte desse problema ocorreu devido a **ferramentas que não estavam funcionando adequadamente**, comprometendo a visibilidade do progresso da equipe.
+&emsp;Além disso, a **divisão das tarefas em artefatos completos** dificultou o entendimento sobre o que cada integrante estava fazendo em tempo real, reduzindo a integração entre as partes e a possibilidade de apoio mútuo durante o desenvolvimento.
+
+### Sugestões de Melhorias
+
+&emsp;Para as próximas sprints, recomenda-se implementar as seguintes ações:
+
+- **Melhorar a comunicação e visibilidade das tarefas**: Garantir que as ferramentas de acompanhamento estejam funcionando corretamente e sejam utilizadas de forma padronizada por todos os membros.
+- **Dividir as tarefas em partes menores e interdependentes**: Isso permitirá um acompanhamento mais granular do progresso e incentivará maior colaboração entre os integrantes.
+- **Revisar o processo de estimativa de esforço**: Refinar a forma como as tarefas são estimadas para melhorar a previsibilidade e o balanceamento de carga entre os integrantes.
+
+&emsp;Com essas melhorias, a equipe poderá aprimorar a transparência no trabalho conjunto e fortalecer a cooperação, garantindo entregas mais integradas e eficientes.
+
+## 2.2 Sprint 2
+
+### Pontos Fortes
+
+&emsp;Nesta sprint, a equipe apresentou melhor evolução na organização das atividades e na gestão do tempo, resultado direto das melhorias implementadas após a Sprint 1. As reuniões de alinhamento mais frequentes e o uso consistente das ferramentas de acompanhamento permitiram maior clareza sobre o andamento das tarefas e facilitaram a identificação de gargalos antes que se tornassem problemas críticos.
+
+&emsp;Outro ponto de destaque foi a capacidade de adaptação diante de incertezas técnicas, especialmente relacionadas ao artefato de simulação. Apesar das dificuldades iniciais de compreensão do artefato, as conversas com o professor Reginaldo foram fundamentais para esclarecer dúvidas e redirecionar o foco da equipe. Essa troca promoveu um avanço significativo no entendimento dos requisitos e consolidou uma base técnica mais sólida para o desenvolvimento.
+
+&emsp;Além disso, a equipe demonstrou maturidade na gestão de conflitos e na divisão de responsabilidades, garantindo que cada membro assumisse um papel ativo na resolução de impasses e na proposição de soluções. Essa postura proativa refletiu em maior produtividade e em entregas mais consistentes.
+
+### Pontos Fracos
+
+&emsp;Apesar dos avanços, a sprint também apresentou dificuldades no entendimento inicial do artefato de simulação, o que impactou o cronograma e gerou atrasos na execução de algumas tarefas dependentes. O tempo gasto para compreender o escopo e a lógica do artefato reduziu a janela disponível para a implementação prática, forçando ajustes no backlog e replanejamento de entregas.
+
+&emsp;Houve ainda momentos de sobrecarga em determinados membros da equipe, especialmente quando as tarefas técnicas mais complexas se concentraram em poucas pessoas. Essa distribuição desigual do esforço, embora não intencional, resultou em períodos de desequilíbrio produtivo.
+
+&emsp;Por fim, a documentação do processo de simulação ainda poderia ter sido mais detalhada. A ausência de registros claros sobre as decisões técnicas e os testes realizados dificultou o repasse de conhecimento e o acompanhamento posterior das evoluções do artefato.
+
+### Sugestões de Melhorias
+
+&emsp;Com base nos aprendizados desta sprint, recomenda-se:
+
+- **Aprofundar o entendimento técnico antes do início da execução**: reservar um período específico de estudo coletivo e esclarecimento de dúvidas, especialmente quando os artefatos forem complexos ou inéditos.
+- **Manter a comunicação direta com professores**: replicar a boa prática das conversas com o professor Reginaldo, formalizando checkpoints de acompanhamento técnico.
+- **Distribuir melhor a carga de trabalho**: identificar antecipadamente as tarefas mais exigentes e redistribuí-las entre os membros, considerando as habilidades e disponibilidades individuais.
+- **Fortalecer a documentação do processo**: criar um espaço centralizado (por exemplo, uma pasta ou quadro dedicado) para registrar decisões, hipóteses de teste e resultados obtidos. Isso aumentará a rastreabilidade e facilitará futuras manutenções.
+- **Refinar a priorização no backlog**: garantir que as atividades críticas (como o entendimento do artefato) sejam priorizadas no início da sprint, minimizando o impacto de incertezas no cronograma.
+
+&emsp;De forma geral, a Sprint 2 representou um momento de aprendizado técnico e organizacional. Apesar dos desafios enfrentados com o artefato de simulação, a equipe mostrou evolução em maturidade e autonomia, transformando as dificuldades em oportunidades de melhoria contínua. O apoio do professor Reginaldo foi um ponto de virada para o avanço do grupo, e as práticas aprimoradas de comunicação e gestão de tarefas indicam que a equipe está consolidando um modelo de trabalho mais estruturado e eficiente para as próximas sprints.
+
+## 2.3 Sprint 3
+
+### Pontos Fortes
+
+&emsp;Durante a Sprint 3 a equipe consolidou avanços importantes iniciados na Sprint 2. A comunicação se tornou mais estável, com reuniões de alinhamento mais objetivas e trocas mais frequentes entre os membros, o que melhorou a coordenação das atividades. Foram realizadas sessões técnicas focadas no artefato de simulação, aumentando o nível de compreensão coletiva e reduzindo dúvidas que atrasavam a implementação. A divisão das tarefas mostrou-se mais equilibrada, com entregas mais pontuais e qualidade de entrega consistente.
+
+&emsp;Como estratégia pontual para enfrentar limitações de tempo e escopo, a equipe optou por aprofundar-se em um único Requisito Não Funcional (RNF): **segurança**. Essa escolha permitiu estudos e validações mais focadas nessa dimensão (ex.: análise de controles, testes de penetração básicos e definição de critérios de aceitação de segurança), trazendo avanços práticos e maior clareza sobre as necessidades de segurança do sistema.
+
+### Pontos Fracos
+
+&emsp;Apesar das melhorias, a documentação do processo ainda ficou aquém do desejado: registros técnicos e decisões não foram sistematicamente centralizados, dificultando a rastreabilidade de algumas escolhas. Em alguns momentos persistiu concentração de tarefas mais complexas em poucos membros, gerando picos de sobrecarga. As revisões de PRs melhoraram em número, mas ainda revelaram problemas recorrentes que consomem tempo na fase de integração.
+
+&emsp;Fatos específicos observados durante a Sprint 3: o grupo não conseguiu compreender plenamente o artefato de testes até o início da segunda semana da sprint, o que atrasou a execução de atividades dependentes e exigiu sessões técnicas extras para alinhamento. Além disso, um feriado ocorrido durante a sprint reduziu o tempo útil de desenvolvimento, comprimindo prazos e forçando replanejamentos em tarefas de menor prioridade.
+
+### Sugestões de Melhorias
+
+&emsp;Com base nos resultados da Sprint 3, recomendamos: 
+
+- Acrescentar um checklist mínimo de decisões por entrega.
+- Padronizar um checklist rápido para PRs (estilo, testes mínimos e descrição) para reduzir retrabalho na revisão.
+- Continuar com sessões técnicas de alinhamento antes de iniciar tarefas complexas (ex.: 1h de estudo coletivo por artefato importante).
+- Fracionar tarefas grandes em sub-tarefas menores e reavaliar o balanceamento de carga no planejamento diário/semanais.
+
+&emsp;Essas ações têm por objetivo manter o progresso observado na Sprint 3 (comunicação, pontualidade e qualidade) e resolver os pontos fracos que ainda impactam a produtividade e rastreabilidade.
+
+### Análise de Riscos
+
+Para registrar de forma rastreável os riscos observados durante a Sprint 3, a tabela abaixo consolida os principais riscos identificados, sua probabilidade e impacto estimados, ações de mitigação, indicadores para monitoramento e plano de contingência.
+
+| Risco | Probabilidade | Impacto | Ação de Mitigação | Indicadores | Plano de Contingência |
+|---|---:|---:|---|---|---|
+| Documentação inconsistente / ausência de registro de decisões | Média | Médio | Centralizar documentação (pasta única/README técnico); exigir checklist mínimo por entrega| PRs sem documentação, decisões apenas em chat | Sprint 5 de correção de documentação |
+| Sobrecarga em membros-chave (tasks concentradas) | Média | Alto | Fracionar tarefas grandes em sub-tarefas; revisar alocação durante planning; promover pair-programming | Tarefas com muita estimativa, relatos de horas extras | Redistribuir subtarefas; realocar recursos temporariamente; adiar itens não prioritários |
+| Qualidade de PRs (falta de testes) | Média | Médio | Padronizar checklist de PR (estilo, testes mínimos, descrição); adicionar pre-commit/checks básicos | Nº de comentários por PR | Bloquear merge até correções; dedicar tempo em sprint para ajustar infra/testes |
+| Lacunas residuais na compreensão do artefato de simulação | Baixa–Média | Médio | Continuar sessões técnicas e preparar resumo técnico do artefato | Blocos técnicos em tarefas dependentes para gestão de conhecimento | Agendar sessão com professor/mentor para remover dúvidas |
+| Incapacidade de automatizar testes para todos os Requisitos Não Funcionais (RNFs) | Média–Alta | Alto | Priorizar RNFs críticos; elaborar plano de testes que defina cobertura automatizada vs. verificação manual | % de RNFs cobertos por testes automatizados; número de casos manuais pendentes; tempo gasto em verificação manual | Definir aceitação parcial (testes manuais documentados) para RNFs que não puderem ser automatizados no curto prazo; documentar critérios de aceitação manual |
+
+&emsp;Os riscos acima foram priorizados com foco em impactos que podem comprometer continuidade e qualidade das entregas. As ações de mitigação são práticas e de baixa barreira de implementação; recomenda-se monitorar os indicadores listados e atualizar esta tabela ao final da próxima sprint.
+
+## 2.4 Sprint 4
+
+_conteúdo_
+**Nota:** Insira informações sobre mudanças realizadas.
+
+## 2.5 Sprint 5
+
+_conteúdo_
+**Nota:** Insira informações sobre mudanças realizadas.
+
+# 3. Análise de Riscos Geral
+
+&emsp;A análise de riscos abaixo foi adaptada ao novo projeto **"Estação da Luz"** cujo objetivo é **Arquitetura digital segura e tolerante a falhas**. O escopo é de **planejamento arquitetural** (layout da solução, integrações, contratos e padrões) para um parceiro que depende de ferramentas como **SharePoint**, **MIRO** e **chatbot** — aproveitando o conhecimento do contexto prévio (ecossistema Microsoft, uso de SharePoint, Power Automate, Power BI e MIRO).
+
+## 3.1 Riscos identificados
+
+&emsp;A tabela a seguir apresenta os riscos principais, sua probabilidade e impacto, além de uma descrição sucinta.
+
+| Risco                                                                      | Probabilidade |  Impacto   | Descrição                                                                                                                                             |
+| :------------------------------------------------------------------------- | :-----------: | :--------: | :---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----- | ----- | --------------------------------------------------------------------------------------------------------------------- |
+| **Falha de Integração com SharePoint / APIs**                              |     Alta      |    Alto    | Contratos de integração mal definidos, versões distintas de APIs ou permissões insuficientes podem impedir a correta troca de metadados e documentos. |
+| **Disponibilidade dos Serviços Terceiros (MIRO, Chatbot hospedado)**       |  Média–Alta   |    Alto    | Interrupções, limitações de quota ou mudança de política do provedor podem degradar a solução arquitetada.                                            |
+| **Dependência de Ferramentas com Licenciamento / Vendor lock-in**          |     Alta      | Médio–Alto | Arquitetura excessivamente amarrada a recursos proprietários dificulta migração e aumenta custos no longo prazo.                                      |
+| **Segurança e Conformidade (confidencialidade / auditabilidade)**          |     Média     |    Alto    | Falta de controles de acesso, logs imcompletos ou ausência de não-repúdio afetam requisitos de compliance e confidencialidade.                        | **Fragmentação da Visão (artefatos inteiros sem granularidade)** | Média | Médio | Dividir tasks em artefatos completos dificulta visibilidade e impede identificar pontos de integração e dependências. |
+| **Risco Técnico: tolerância a falhas insuficiente no desenho**             |     Média     |    Alto    | Padrões arquiteturais (replicação, failover, timeouts) não projetados adequadamente resultam em baixo SLA operacional.                                |
+| **Qualidade dos requisitos / escopo (requisitos incompletos ou voláteis)** |     Alta      |   Médio    | Escopo mal definido para arquitetura provoca retrabalho e mudanças de layout que afetam prazo e custo.                                                |
+| **Risco de comunicação e ferramentas de colaboração**                      |     Média     |   Médio    | Ferramentas (ex.: MIRO ou canal de comunicação) fora do ar / má configuração reduzem alinhamento entre stakeholders.                                  |
+
+## 3.2 Mitigação de Riscos
+
+&emsp;Para cada risco, ações recomendadas de mitigação, indicadores de detecção e planos de contingência.
+
+| Risco                                         | Ação de Mitigação                                                                                                                                      | Indicadores de detecção                                                                    | Plano de Contingência / Controles residuais                                                                                                 |
+| :-------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| **Falha de Integração com SharePoint / APIs** | Definir contratos de API (OpenAPI/Swagger), mock servers e contratos de dados; mapear scopes/permissions necessários; especificar esquemas e exemplos. | Falhas em PoC de integração; erros 401/403/4xx em testes.                                  | Uso de adaptadores/anti-corrupção layer; manter camada de sincronização assíncrona e fila; fallback para export/import CSV.                 |
+| **Disponibilidade dos Serviços Terceiros**    | Especificar SLAs esperados; projetar com degradação elegante; incluir cache local e circuit breakers; definir políticas de retry e timeouts.           | Monitoramento de uptime dos serviços; testes de stress e chaos engineering em PoC.         | Plano de operação degradada (modo offline parcial), replicação de dados críticos em storage controlado pelo parceiro.                       |
+| **Dependência / Vendor lock-in**              | Preferir interfaces padronizadas (REST, OData), abstrair provedores por camadas de integração (factory pattern) e documentar pontos de troca.          | Análise de custo/licença; dificuldade para trocar implementações em PoC.                   | Documentar estratégia de migração; selecionar alternativas OSS para componentes críticos; garantir exportação de dados em formatos abertos. |
+| **Segurança e Conformidade**                  | Definir requisitos de confidencialidade, criptografia em trânsito/repouso, logging auditável e políticas de retenção; modelar fluxo de dados pessoal.  | Gaps em revisão de segurança; ausência de requisitos de GDPR/LGPD no design.               | Adotar padrões de anonimização/pseudonimização; registrar toda operação com evidências de auditoria; plano de resposta a incidentes.        | **Fragmentação da Visão (tarefas muito grandes)** | Dividir artefatos em entregáveis menores (interfaces, diagramas de sequência, contratos, PoC); usar checkpoints curtos. | Status pouco granular; atrasos em entregas integradas. | Replanejamento com slicing de backlog; priorizar interfaces críticas para PoC. |
+| **Tolerância a falhas insuficiente**          | Definir requisitos de SLA; projetar redundância, particionamento, failover e testes de recuperação; incluir padrões de retry e idempotência.           | Resultados de testes de recuperação ruins; métricas de disponibilidade abaixo do esperado. | Especificar arquitetura com níveis: AZ/region redundancy, replicação, fallback e runbooks operacionais.                                     |
+| **Requisitos / Escopo voláteis**              | Criar backlog priorizado com critérios de aceitação; travar scope mínimo do MVP arquitetural.                                                          | Mudanças frequentes nas entrevistas; backlog instável.                                     | Controlar mudanças com change requests; avaliar impacto e renegociar prazos/entregáveis.                                                    |
+| **Comunicação / Ferramentas de colaboração**  | Padronizar ferramenta primária (ex.: MIRO para diagramas + SharePoint para artefatos), definir canais de backup e processos de versionamento.          | Falta de acesso a artefatos; divergência entre versões de diagrama.                        | Exportar snapshots periódicos (PDF/PNG), manter repositório de versão (SharePoint/Repo Git para arquivos textuais).                         |
+
+# 4. Análise Post Mortem
+
+_conteúdo_
+
+## 4.1 Sucessos do Projeto
+
+_conteúdo_
+
+## 4.2 Oportunidades de Melhoria
+
+_conteúdo_
+
+## 4.3 Lições Aprendidas
+
+_conteúdo_

@@ -1,35 +1,65 @@
-<Table>
-  <tr>
-    <td><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Metro SP" border="0"></td>
-    <td>
-      <a href= "https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <a href="https://www.inteli.edu.br/">
+        <img src="./assets/logo_inteli_metro.png" 
+          alt="Imagem com a logotipo do Metrô e do Inteli" 
+          border="0" 
+          style="width: 300px; height: auto;">
+  </a>
+</div>
 
-# Nome do Projeto: Estação da Luz
+<br/>
 
-## Nome do Grupo: Estação da Luz
+# Projeto: Rastros Claros
 
+## Grupo: Estação da Luz
 
-Esta documentação está organizada em diferentes arquivos conforme apresentado abaixo.
+&emsp; Este documento tem como objetivo elucidar o conteúdo da pasta docs/, explicando a finalidade de cada arquivo e fornecendo um guia para facilitar a navegação.
 
-### Gestão do Projeto
+## Sumário
 
-- **[GestaoProjeto.md](GestaoProjeto.md)**: Documento de gestão de projetos que estabelece orientações para planejamento, monitoramento e controle das sprints, incluindo avaliações de desempenho, análise de riscos e lições aprendidas.
+- [Estrutura de Diretórios](#estrutura-de-diretórios)
+- [Gestão do Projeto](#gestão-do-projeto)
+- [Desenvolvimento do Produto](#desenvolvimento-do-produto)
+- [Padronizações e Boas práticas](#padronizações-e-boas-práticas)
+- [Recursos](#recursos)
 
-### Processo de Desenvolvimento de Software
+## Estrutura de Diretórios
 
-- **[GestaoConfiguracao.md](GestaoConfiguracao.md)**: Documento de gestão de configuração que define diretrizes para controle de versão, políticas de branches (Gitflow), commits, pull requests, infraestrutura como código e gestão de arquivos sensíveis.
-- **[GuiaPadroesDesenvolvimento.md](GuiaPadroesDesenvolvimento.md)**: Guia de padrões de desenvolvimento que estabelece convenções de codificação, práticas de desenvolvimento, ferramentas e tecnologias para garantir qualidade e consistência do código.
+Abaixo está a estrutura da pasta `docs/` para facilitar a navegação:
 
-### Desenvolvimento do Produto
+```text
+docs/
+  ├── assets/                      # Recursos auxiliares (diagramas, logos, etc.)
+  │     ...
+  │
+  ├── standards/                   # Diretrizes para desenvolvimento e repositório
+  │     ├── development.md
+  │     ├── markdown_writing.md
+  │     ├── repo.md
+  │     └── git_validators/        # Validadores locais de ações no Git
+  │         ├── commit-msg
+  │         ├── pre-commit
+  │         ├── pre-merge-commit
+  │         └── pre-push
+  │
+  ├── project_management.md        # Monitoramento das sprints e riscos
+  ├── project.md                   # Documentação do projeto (negócios, banco, API, etc.)
+```
 
-- **[Projeto.md](Projeto.md)**: Documento técnico completo do produto Com.Sigo, contendo visão, requisitos, modelagem de dados, arquitetura, design visual, desenvolvimento e procedimentos de implantação.
-- **[Manual-instalacao.md](Manual-instalacao.md)**: Manual de instalação, execução e configuração do banco de dados para o projeto.
+## Gestão do Projeto
 
-## Licença
+- [**project_management.md**](project_management.md): Documentação destinada ao monitoramento das sprints, identificação de riscos e acompanhamento do progresso do projeto.
 
-<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/ENDEREÇOGRUPO>"><Estação da Luz></a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.inteli.edu.br">INTELI, <a href="https://www.linkedin.com/in/felipefmsimao/">Felipe Simão</a>, <a href="https://www.linkedin.com/in/larissa-temoteo/">Larissa Temoteo</a>, <a href="https://www.linkedin.com/in/rodrigo-lee">Rodrigo Lee</a>, <a href="https://www.linkedin.com/in/ryan-botelho-gartlan/">Ryan Gartlan</a>, <a href="https://www.linkedin.com/in/tainacortez/">Tainá Cortez</a>, <a href="https://www.linkedin.com/in/thiagogomesalmeida/">Thiago Gomes</a>,<a href="https://www.linkedin.com/in/thiagovolcati/">Thiago Volcati</a>,<a href="https://www.linkedin.com/in/yasmin-minario/">Yasmin Minário</a></a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"></a></p>
+## Desenvolvimento do Produto
 
+- [**project.md**](project.md): Documentação completa do projeto, abrangendo análise de negócios, diagramas de banco de dados, especificações da API e demais informações essenciais.
 
+## Padronizações e Boas práticas
+
+- [**standards/markdown_writing.md**](./standards/markdown_writing.md): Regras para escrita em Markdown, incluindo padrões para inserção de imagens, referências e formatação geral.
+- [**standards/repo.md**](./standards/repo.md): Diretrizes para organização do repositório, incluindo padrões de Pull Requests, nomenclatura de arquivos, estruturação de diretórios, mensagens de commits, entre outros.
+- [**standards/development.md**](./standards/development.md): Diretrizes de desenvolvimento para garantir boas práticas e coerência no código.
+
+## Recursos
+
+&emsp; A pasta `assets/` contém arquivos auxiliares como diagramas e logos, úteis para a documentação e compreensão do projeto.

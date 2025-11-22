@@ -1,0 +1,56 @@
+services:
+  minio:
+    image: minio/minio:latest
+    container_name: minio-server
+    restart: unless-stopped
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-admin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-admin123}
+      MINIO_BROWSER_REDIRECT_URL: ${MINIO_BROWSER_REDIRECT_URL:-http://localhost:9001}
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    networks:
+      - backend_network
+    healthcheck:
+      test: curl -f http://localhost:9000/minio/health/live || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # Serviço para inicialização de buckets
+  init-buckets:
+    image: minio/mc:latest
+    container_name: minio-init
+    entrypoint: >
+      /bin/sh -c "
+      sleep 10;
+      /usr/bin/mc config host add myminio http://minio:9000 ${MINIO_ROOT_USER:-admin} ${MINIO_ROOT_PASSWORD:-admin123};
+      /usr/bin/mc mb myminio/pmo-documents --ignore-existing;
+      /usr/bin/mc mb myminio/audit-data --ignore-existing;
+      /usr/bin/mc mb myminio/audit-actions --ignore-existing;
+      /usr/bin/mc mb myminio/audit-projects --ignore-existing;
+      /usr/bin/mc mb myminio/audit-blocks --ignore-existing;
+      echo 'Buckets initialized successfully';
+      exit 0;
+      "
+    depends_on:
+      minio:
+        condition: service_healthy
+    networks:
+      - backend_network
+
+# Named volumes para persistência
+volumes:
+  minio_data:
+    name: minio_data
+
+# Network para comunicação com backend
+networks:
+  backend_network:
+    name: backend_network
+    external: true
