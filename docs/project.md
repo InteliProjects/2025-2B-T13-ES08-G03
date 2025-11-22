@@ -3952,6 +3952,31 @@ A implementação dos mecanismos de segurança e rastreabilidade mitigou **70% d
 
 #### Análise dos Resultados
 
+### A. Definição de Cenários de Teste para Avaliar o Comportamento dos Mecanismos/Componentes
+
+ Os cenários a seguir foram elaborados com o objetivo de validar o comportamento dos componentes responsáveis por rastreabilidade, segurança e usabilidade/PLN. Cada conjunto de testes será automatizado e integrado aos pipelines de validação contínua do sistema, permitindo mensuração de desempenho, consistência e resiliência.
+
+#### **Segurança** (Requisito Funcional Foco Dessa Sprint)
+
+| *Componente / Mecanismo*      | *Cenário de Teste*                                  | *Tipo de Teste* | *Critério de Aceitação*                     | *Resultado Esperado*                             |
+| ------------------------------- | ----------------------------------------------------- | ----------------- | --------------------------------------------- | -------------------------------------------------- |
+| *Autenticação Segura*         | Login com credenciais válidas                         | Sucesso           | Usuário deve ser autenticado                  | Acesso liberado                                    |
+| *Autenticação Segura*         | Login com senha incorreta                             | Falha             | Acesso deve ser negado                        | Erro de autenticação exibido e nenhum token gerado |
+| *Autenticação Segura*         | Uso de token expirado                                 | Falha             | Sistema deve recusar acesso                   | Pedido bloqueado e solicitação de novo login       |
+| *Autenticação Segura*         | Excesso de tentativas de login                        | Falha             | Usuário deve ser bloqueado temporariamente    | Bloqueio e registro no log de segurança            |
+| *Autenticação Segura*         | Renovação de token antes da expiração                 | Sucesso           | Novo token deve ser emitido                   | Token atualizado e válido                          |
+| *Auditoria / Rastreabilidade* | Registrar evento crítico (login, consulta, alteração) | Sucesso           | Evento deve aparecer no log                   | Entrada de log completa e imutável                 |
+| *Auditoria / Rastreabilidade* | Tentar modificar ou remover um log                    | Falha             | Sistema deve impedir alteração                | Tentativa rejeitada e registrada                   |
+| *Auditoria / Rastreabilidade* | Eventos simulados vs. eventos registrados             | Sucesso           | 100% dos eventos simulados devem estar no log | Correspondência 1:1                                |
+| *Auditoria / Rastreabilidade* | Evento crítico sem registro                           | Falha             | Sistema deve acusar falha de rastreabilidade  | Alerta de perda de log                             |
+| *Segurança de Consultas*      | Execução de comando permitido             | Sucesso           | Comando deve ser aceito                       | Execução autorizada                                |
+| *Segurança de Consultas*      | Execução de comando proibido              | Falha             | Comando deve ser bloqueado                    | Rejeição com aviso                                 |
+
+
+---
+
+
+# 9. Revisão do Modelo de Simulação do Sistema Novo
 **Estado Seguro:**
 
 &emsp;O sistema apresentou aumento de 21.18 pontos percentuais na probabilidade de permanecer em estado seguro, passando de 11.96% para 33.14%. Este resultado demonstra que as melhorias implementadas (JWT, RBAC, hash de senhas, validação de senhas complexas, soft delete e proteção de rotas) contribuem significativamente para a proteção do sistema.
