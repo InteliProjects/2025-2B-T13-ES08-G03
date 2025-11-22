@@ -1,8 +1,9 @@
 const mongoose = require('mongoose');
+const config = require('./config');
 
 const connectDB = async (retries = 5) => {
   try {
-    const mongoUri = process.env.MONGODB_URI || 'mongodb://admin:password@backend-mongodb:27017/pmo_estacao_luz?authSource=admin';
+    const mongoUri = process.env.MONGODB_URI || config.database.mongoUri;
     
     console.log('🔄 Attempting MongoDB connection...');
     console.log('📍 MongoDB URI:', mongoUri.replace(/password/g, '***'));
