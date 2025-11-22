@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { AuthProvider } from "@/context/AuthContext"
+import { BlockedNotification } from "@/components/blocked-notification"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -18,7 +19,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR">
       <body className="font-sans antialiased">
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          {children}
+          <BlockedNotification />
+        </AuthProvider>
         <Analytics />
       </body>
     </html>

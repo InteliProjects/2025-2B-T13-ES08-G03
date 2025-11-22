@@ -10,10 +10,12 @@ const BaseController = require('./BaseController');
 const UserController = require('./UserController');
 const PortfolioController = require('./PortfolioController');
 const ProjectController = require('./ProjectController');
+const DocumentController = require('./DocumentController');
 
 module.exports = {
   BaseController,
   UserController,
   PortfolioController,
-  ProjectController
+  ProjectController,
+  DocumentController
 };

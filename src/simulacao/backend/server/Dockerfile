@@ -13,8 +13,9 @@ FROM node:18-alpine AS development
 
 WORKDIR /app
 
-# Instalar nodemon globalmente para hot-reload
-RUN npm install -g nodemon
+# Instalar dependências do sistema
+RUN npm install -g nodemon && \
+    apk add --no-cache netcat-openbsd curl bash
 
 # Copiar package files
 COPY package*.json ./
@@ -22,18 +23,21 @@ COPY package*.json ./
 # Instalar todas as dependências (dev + prod)
 RUN npm install && npm cache clean --force
 
-# Copiar código fonte
+# Copiar código fonte e entrypoint
 COPY . .
+
+# Dar permissão de execução para o entrypoint
+RUN chmod +x docker-entrypoint.sh
 
 # Expor porta 3000
 EXPOSE 3000
 
 # Health check endpoint
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=3s --start-period=60s --retries=3 \
   CMD curl -f http://localhost:3000/health || exit 1
 
-# Comando para desenvolvimento com nodemon
-CMD ["npm", "run", "dev"]
+# Usar entrypoint personalizado
+ENTRYPOINT ["./docker-entrypoint.sh"]
 
 # Stage 3: Production
 FROM node:18-alpine AS production

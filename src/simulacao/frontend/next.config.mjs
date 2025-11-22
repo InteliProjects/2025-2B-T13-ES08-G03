@@ -6,9 +6,6 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  server: {
-    port: 8000,
-  },
 }
 
 export default nextConfig
