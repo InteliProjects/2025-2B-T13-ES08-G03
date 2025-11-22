@@ -268,9 +268,13 @@ A equipe demonstrou boa sinergia na **tomada de decisões relacionadas às taref
 
 &emsp;Durante a Sprint 3 a equipe consolidou avanços importantes iniciados na Sprint 2. A comunicação se tornou mais estável, com reuniões de alinhamento mais objetivas e trocas mais frequentes entre os membros, o que melhorou a coordenação das atividades. Foram realizadas sessões técnicas focadas no artefato de simulação, aumentando o nível de compreensão coletiva e reduzindo dúvidas que atrasavam a implementação. A divisão das tarefas mostrou-se mais equilibrada, com entregas mais pontuais e qualidade de entrega consistente.
 
+&emsp;Como estratégia pontual para enfrentar limitações de tempo e escopo, a equipe optou por aprofundar-se em um único Requisito Não Funcional (RNF): **segurança**. Essa escolha permitiu estudos e validações mais focadas nessa dimensão (ex.: análise de controles, testes de penetração básicos e definição de critérios de aceitação de segurança), trazendo avanços práticos e maior clareza sobre as necessidades de segurança do sistema.
+
 ### Pontos Fracos
 
 &emsp;Apesar das melhorias, a documentação do processo ainda ficou aquém do desejado: registros técnicos e decisões não foram sistematicamente centralizados, dificultando a rastreabilidade de algumas escolhas. Em alguns momentos persistiu concentração de tarefas mais complexas em poucos membros, gerando picos de sobrecarga. As revisões de PRs melhoraram em número, mas ainda revelaram problemas recorrentes que consomem tempo na fase de integração.
+
+&emsp;Fatos específicos observados durante a Sprint 3: o grupo não conseguiu compreender plenamente o artefato de testes até o início da segunda semana da sprint, o que atrasou a execução de atividades dependentes e exigiu sessões técnicas extras para alinhamento. Além disso, um feriado ocorrido durante a sprint reduziu o tempo útil de desenvolvimento, comprimindo prazos e forçando replanejamentos em tarefas de menor prioridade.
 
 ### Sugestões de Melhorias
 
