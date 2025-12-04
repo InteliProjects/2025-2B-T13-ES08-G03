@@ -4392,6 +4392,134 @@ Os resultados das medições serão consolidados nas seções seguintes (12.2 pa
 
 ---
 
+## 12.3 Medição Dinâmica do Sistema Novo
+
+&emsp;Esta subseção apresenta como o grupo utilizou os notebooks de simulação desenvolvidos ao longo das Sprints para medir, de forma dinâmica, o comportamento do sistema novo (TO-BE) em comparação ao cenário atual (AS-IS). O foco está nas métricas dinâmicas definidas na Seção 12.1 (Métricas 5 a 9), com ênfase nos RNFs de Rastreabilidade e Segurança.
+
+&emsp;Como não há código diretamente executável para o AS-IS, a comparação é feita a partir de modelos de simulação baseados em Cadeias de Markov. Esses modelos aproximam, de forma controlada, como o sistema atual e o sistema novo se comportam em situações de uso normal, investigação de auditoria, tentativas de abuso e falhas de infraestrutura. A seguir, descrevemos quatro cenários principais de medição dinâmica e os notebooks utilizados em cada um.
+
+### 12.3.1 Cenário R1 – Uso normal com rastreio (Rastreabilidade)
+
+**Objetivo do cenário**  
+Avaliar como o sistema TO-BE registra, ao longo do tempo, as ações de uso normal (login, navegação em portfólios e projetos), em comparação com o AS-IS. O cenário está associado principalmente à **Métrica 5 – Completeness da trilha de auditoria**.
+
+**Notebook utilizado**  
+- [traceability_simulation.ipynb](../src/notebooks/sprint2/traceability_simulation.ipynb)
+
+**Descrição da simulação**  
+Neste notebook, o grupo modelou a rastreabilidade como uma cadeia de estados, representando níveis de qualidade da trilha de auditoria, como por exemplo:
+
+- estado sem registro adequado (sem log),
+- estado com registro parcial,
+- estado com trilha completa e auditoria possível.
+
+&emsp;A partir desses estados, o notebook simula, em vários passos, como o sistema evolui em situações de uso normal para o AS-IS e para o TO-BE. As probabilidades de transição foram definidas a partir das vulnerabilidades descritas na Seção 3 (para o AS-IS) e dos mecanismos de tracking e auditoria descritos na Seção 6 (para o TO-BE).
+
+**Leitura dos resultados**  
+Nas simulações, o sistema AS-IS tende a permanecer mais tempo em estados sem log ou com log parcial, o que representa dificuldade para reconstruir ações de usuários em casos simples do dia a dia. Já o sistema TO-BE, que inclui `tracking.js`, `RedisService`, `AuditService` e `CronJobService`, passa a maior parte do tempo em estado com trilha de auditoria completa.
+
+&emsp;Do ponto de vista de medição dinâmica, esse comportamento indica que, em cenários de uso normal, a **completude da trilha de auditoria (Métrica 5)** aumenta de forma consistente no TO-BE. O sistema novo gera registros suficientes para responder quem acessou, o que fez e quando, sem depender de buscas manuais em diferentes ferramentas.
+
+### 12.3.2 Cenário R2 – Caso de auditoria e reconstrução de histórico
+
+**Objetivo do cenário**  
+Acompanhar como seria a reconstrução de um caso de auditoria (por exemplo, investigar o histórico de um projeto específico), comparando o esforço necessário no AS-IS e no TO-BE. Este cenário está ligado principalmente à **Métrica 6 – Tempo para reconstrução de caso de auditoria**, mas também reutiliza a visão de completude da trilha.
+
+**Notebook utilizado**  
+- [traceability_simulation.ipynb](../src/notebooks/sprint2/traceability_simulation.ipynb)
+
+**Descrição da simulação**  
+No mesmo notebook, o grupo adaptou o modelo para representar a jornada de um “caso de auditoria”. A ideia é observar, em regime estacionário, a probabilidade de o sistema estar em estado que permite auditoria completa de um caso, em vez de depender de logs espalhados ou de registros ausentes. Essa adaptação está registrada na célula de código intitulada `Cenário R2 – Caso de auditoria`, que reutiliza as probabilidades finais (`probs_as_is`, `probs_to_be`) e os tempos médios (`tmean_as_is`, `tmean_to_be`) para comparar diretamente AS-IS e TO-BE.
+
+&emsp;No AS-IS, essa jornada passa por estados onde parte das ações fica sem registro centralizado (por exemplo, atividades que ficaram apenas no MIRO ou em fluxos do Power Automate). No TO-BE, a simulação leva em conta que as ações relevantes passam pelo middleware de tracking, são escritas no Redis e consolidadas nos buckets de auditoria do MinIO.
+
+**Leitura dos resultados**  
+Os gráficos e tabelas gerados no notebook mostram que, no modelo TO-BE, a probabilidade de o sistema terminar em um estado com auditoria possível é bem maior do que no AS-IS. Na célula `Cenário R2 – Caso de auditoria`, o notebook calcula que a probabilidade de terminar em estado de **Auditoria OK** aumenta de cerca de 0,37 para 0,78 (variação aproximada de 0,408) e que o tempo médio até concluir a auditoria reduz de cerca de 6,79 para 4,89 passos (redução aproximada de 1,9 passos).  
+Em termos práticos, isso significa que o **tempo e o esforço para reconstruir a história de um caso** tendem a ser menores no sistema novo, pois:
+
+- as ações ficam concentradas em uma trilha de auditoria estruturada;
+- é possível filtrar eventos por usuário, projeto ou tipo de ação;
+- não é necessário alternar entre várias ferramentas para montar a linha do tempo.
+
+&emsp;Mesmo sendo uma simulação, esse cenário aproxima a experiência real do PMO quando precisa responder perguntas como “quem alterou este projeto?” ou “quando este acesso ocorreu?”.
+
+### 12.3.3 Cenário S1 – Comportamento suspeito e tentativa de ataque (Segurança)
+
+**Objetivo do cenário**  
+Observar como o sistema se comporta em situações de comportamento suspeito (por exemplo, acesso repetido a muitos projetos em pouco tempo), comparando a probabilidade de ficar em estado seguro, exposto ou comprometido no AS-IS e no TO-BE. Este cenário está ligado principalmente às **Métricas 7 e 9**:
+
+- **Métrica 7 – Tempo de detecção de comportamento suspeito**;
+- **Métrica 9 – Resiliência a falhas de componentes de infraestrutura** (quando a detecção depende de serviços como Redis e MinIO).
+
+**Notebooks utilizados**  
+- [security_simulation.ipynb](../src/notebooks/sprint2/security_simulation.ipynb)  
+- [improvements_simulation.ipynb](../src/notebooks/sprint3/improvements_simulation.ipynb)
+
+**Descrição da simulação**  
+Nos notebooks de segurança, o grupo modelou o sistema com três estados principais, representando o nível de exposição do ambiente:
+
+- **Seguro**: acessos dentro do padrão esperado;
+- **Exposto**: comportamento suspeito detectado, mas ainda sem dano confirmado;
+- **Comprometido**: ataque bem-sucedido ou vazamento significativo.
+
+&emsp;O notebook `security_simulation.ipynb` compara diretamente o AS-IS com uma primeira versão do TO-BE. Já o `improvements_simulation.ipynb` adiciona melhorias da Sprint 3, como o uso mais intenso de Redis para monitorar ações e o bloqueio de usuários que ultrapassam limites de acesso.
+
+**Leitura dos resultados**  
+As simulações mostram que, no AS-IS, o sistema passa mais tempo em estados expostos ou comprometidos, pois não há monitoramento contínuo de padrões de acesso nem bloqueio automático. No TO-BE, a lógica de detecção presente no `RedisService` e os fluxos de auditoria do `AuditService` fazem com que o modelo permaneça mais tempo no estado Seguro e reduza o tempo em estado Comprometido, conforme já discutido nas seções de simulação do sistema novo.
+
+&emsp;Do ponto de vista de medição dinâmica, isso indica que:
+
+- o **tempo de detecção de comportamento suspeito (Métrica 7)** diminui no TO-BE, pois o sistema reage assim que padrões anômalos aparecem;
+- a dependência de serviços como Redis e MinIO é usada a favor da **resiliência (Métrica 9)**, já que o sistema consegue registrar e reagir a tentativas de ataque enquanto esses componentes estão disponíveis.
+
+### 12.3.4 Cenário S2 – Usuários legítimos e suspeitos misturados
+
+**Objetivo do cenário**  
+Analisar como o sistema se comporta quando há, ao mesmo tempo, usuários legítimos e comportamentos suspeitos, avaliando o equilíbrio entre bloquear o que é de fato arriscado e não atrapalhar o uso normal. Este cenário está ligado principalmente à **Métrica 8 – Taxa de bloqueios corretos e taxa de falsos positivos/negativos**.
+
+**Notebooks utilizados**  
+- [security_simulation.ipynb](../src/notebooks/sprint2/security_simulation.ipynb)  
+- [improvements_simulation.ipynb](../src/notebooks/sprint3/improvements_simulation.ipynb)
+
+**Descrição da simulação**  
+Nos mesmos modelos de Cadeias de Markov, o grupo ajustou as probabilidades de transição para representar uma população de usuários mistos: parte com comportamento normal e parte com comportamento abusivo. Essa combinação foi implementada de forma explícita no notebook `improvements_simulation.ipynb`, na célula `Cenário S2 – Usuários mistos (legítimos + suspeitos)`, que cria uma matriz `transitionMatrix_MIXED` a partir de 80% da matriz TO-BE implementado (`transitionMatrix_IMPLEMENTED`) e 20% da matriz AS-IS (`transitionMatrix_ASIS`). A interpretação dos estados é feita da seguinte forma:
+
+- permanência prolongada em estado Seguro indica que bloqueios e alertas estão focados nos abusos, com pouco impacto em quem usa o sistema de forma correta;
+- aumento de tempo em estados Exposto e Comprometido indica que o sistema está deixando passar muitas ações suspeitas (falsos negativos) ou reagindo tarde.
+
+**Leitura dos resultados**  
+Os resultados dos notebooks indicam que, após as melhorias simuladas no TO-BE, o sistema consegue reduzir bastante o tempo em estado Comprometido. O estado Exposto tende a crescer, mas funciona como uma zona de observação antes de um possível comprometimento, o que é esperado quando o sistema passa a monitorar mais de perto os acessos suspeitos.  
+Na célula `Cenário S2 – Usuários mistos (legítimos + suspeitos)` do `improvements_simulation.ipynb`, por exemplo, o cenário misto converge aproximadamente para:  
+- **Seguro**: 28,20%  
+- **Exposto**: 47,40%  
+- **Comprometido**: 24,40%  
+Comparando com a tabela de AS-IS e TO-BE implementado gerada no mesmo notebook, esses valores mostram que o cenário misto fica entre os dois extremos: há uma redução clara do tempo em Comprometido em relação ao AS-IS e um aumento controlado do tempo em Exposto, coerente com a ideia de observar mais tentativas suspeitas sem tratá-las imediatamente como comprometimento. Em termos qualitativos, isso sugere que:
+
+- há **mais bloqueios corretos** de padrões abusivos;
+- a taxa de **falsos negativos** (ataques que passam sem reação) tende a diminuir;
+- a taxa de **falsos positivos** é controlada, pois o sistema continua passando boa parte do tempo em estado Seguro mesmo com usuários mistos.
+
+&emsp;Na prática, isso significa que o TO-BE tem mais condições de proteger o ambiente sem interromper o trabalho normal do PMO, o que é coerente com os objetivos de segurança definidos na Seção 4.2.
+
+### 12.3.5 Complemento: falhas e condições limite como parte da medição dinâmica
+
+&emsp;Além dos quatro cenários principais descritos acima, o grupo utilizou dois notebooks adicionais para avaliar o comportamento dinâmico do sistema novo em situações de falha e de carga extrema:
+
+- [exception_simulation.ipynb](../src/notebooks/sprint3/exception_simulation.ipynb): simula falhas de componentes como banco de logs, banco vetorial e serviço de autenticação, observando se o sistema mantém operação mínima e consegue se recuperar;
+- [boundary_conditions_simulation.ipynb](../src/notebooks/sprint3/boundary_conditions_simulation.ipynb): simula limites de utilização, como grande volume de tentativas de login, geração massiva de logs e muitas consultas simultâneas ao chatbot.
+
+&emsp;Os resultados desses notebooks já foram detalhados na Seção 9 e reforçam a **Métrica 9 – Resiliência a falhas de componentes de infraestrutura**, mostrando que a arquitetura TO-BE consegue manter o serviço em estados aceitáveis por mais tempo e se recuperar de falhas com mais eficiência do que o cenário AS-IS.
+
+&emsp;Com isso, a medição dinâmica do sistema novo combina:
+
+- simulações de uso normal e de auditoria (R1 e R2), ligadas à rastreabilidade;
+- simulações de comportamento suspeito e mistura de usuários (S1 e S2), ligadas à segurança;
+- simulações de falhas e de carga extrema, ligadas à resiliência.
+
+&emsp;Mesmo sendo baseadas em modelos e não em dados reais de produção, essas medições oferecem uma visão estruturada de como o sistema TO-BE tende a se comportar em cenários relevantes para o PMO, alinhando-se ao modelo de medição proposto na Seção 12.1 e aos RNFs priorizados ao longo do projeto.
+
+---
+
 # 13. Tradeoffs Arquiteturais
 
 _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto sobre os requisitos não funcionais e o negócio.)_
