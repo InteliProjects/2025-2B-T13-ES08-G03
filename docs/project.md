@@ -4103,7 +4103,292 @@ _(Apresente os resultados e análises dos testes automatizados não funcionais r
 
 # 12. Medição e Avaliação do Sistema Novo
 
-_(Descreva como as medições estruturais e comportamentais comprovam o aprimoramento arquitetural obtido.)_
+Esta seção apresenta o modelo de medição e os resultados das avaliações estruturais e comportamentais que comprovam o aprimoramento arquitetural obtido na implementação do sistema novo (TO-BE) em relação ao sistema atual (AS-IS). O foco está nos Requisitos Não Funcionais (RNFs) críticos de Rastreabilidade e Segurança, que foram identificados como vulnerabilidades centrais filtrados na Sprint 3.
+
+## 12.1 Modelo de Medição
+
+O modelo de medição foi desenvolvido para avaliar quantitativamente a efetividade dos mecanismos arquiteturais implementados no sistema novo, comparando-os com o estado anterior (AS-IS) e validando o atendimento aos RNFs de Rastreabilidade e Segurança.
+
+### 12.1.1 Escopo da Medição
+
+O escopo da medição está alinhado com os mecanismos implementados na arquitetura TO-BE e focado nos RNFs críticos identificados durante o diagnóstico do sistema atual:
+
+#### Foco em Rastreabilidade
+
+A arquitetura TO-BE implementa uma trilha de auditoria centralizada através dos seguintes mecanismos:
+
+- Middleware de Tracking (`tracking.js`): Intercepta ações de usuário nas rotas da API e registra eventos estruturados no Redis
+- RedisService: Gerencia o armazenamento temporário de ações de usuário com estrutura padronizada (userId, actionType, resourceId, timestamp)
+- AuditService: Extrai dados do Redis, transforma em formatos estruturados (Parquet/JSON) e carrega para o MinIO (Data Lake)
+- CronJobService: Executa extrações periódicas (diárias) dos dados de auditoria do Redis para o MinIO, garantindo persistência de longo prazo
+
+Objetivo da Medição: Validar que a arquitetura nova suporta rastreabilidade de forma superior ao AS-IS, onde os registros eram dispersos entre SharePoint, MIRO e Power Automate, sem correlação ou centralização, além de não armazenar certas eventos necessários de auditoria.
+
+#### Foco em Segurança
+
+A arquitetura TO-BE implementa segurança baseada em Zero-Trust através dos seguintes mecanismos:
+
+- Middleware de Autenticação (`auth.js`): Valida tokens JWT e aplica controle de acesso baseado em roles (RBAC)
+- RedisService com Detecção de Comportamento Suspeito: Monitora padrões de acesso (ex: >5 projetos em 1 hora) e bloqueia usuários automaticamente
+- Isolamento de Responsabilidades: Arquitetura em camadas (Controllers → Services → Repositories → Database) com separação clara de responsabilidades
+- Proteção de Rotas: Middleware `authenticateToken` aplicado em rotas críticas, garantindo que apenas requisições autenticadas sejam processadas
+
+Objetivo da Medição: Validar que a arquitetura nova oferece proteção superior ao AS-IS, onde o controle de acesso era manual e dependia de permissões do SharePoint/Power BI, sem detecção automatizada e personalizadas de anomalias.
+
+#### Relacionamento com RNFs Documentados
+
+As medições estão diretamente relacionadas aos RNFs documentados na Seção 4.2 e aos cenários de vulnerabilidade identificados na Seção 3.2:
+
+- RNF Rastreabilidade (Seção 6.2.1): Cenários de "Alteração sem registro completo", "Consulta excessiva ou suspeita" e "Falha de recuperação de contrato"
+- RNF Segurança (Seção 6.2.2): Cenários de "Exclusão de dados (Maliciosa ou Acidental)" e "Acesso Não Autorizado (Externo)"
+
+### 12.1.2 Metodologia de Comparação AS-IS vs TO-BE
+
+A comparação entre o sistema atual (AS-IS) e o sistema novo (TO-BE) apresenta um desafio metodológico: o AS-IS não possui código-fonte implementado da mesma forma que o TO-BE, sendo baseado em ferramentas externas (SharePoint, MIRO, Power Automate) sem controle direto sobre seus mecanismos internos.
+
+#### Abordagem para Métricas Estáticas
+
+Para métricas estáticas (estruturais), a comparação será realizada através de análise documental qualitativa e quantitativa:
+
+1. Baseline do AS-IS (Análise Documental)
+
+O baseline do AS-IS será estabelecido através de:
+
+- Documentação existente (Seções 5.2 e 5.3 do `project.md`): Limitações e vulnerabilidades já identificadas e documentadas
+- Análise de ausência de mecanismos: Identificação de funcionalidades que não existem no AS-IS (ex: "não há middleware de tracking", "não há sistema centralizado de logs")
+- Caracterização qualitativa: Descrição das limitações estruturais (ex: "logs fragmentados", "controle de acesso manual")
+
+2. Medição do TO-BE (Análise de Código)
+
+O TO-BE será medido através de:
+
+- Análise estática do código-fonte: Contagem de ocorrências, identificação de padrões, verificação de implementação
+- Análise de estrutura arquitetural: Validação de separação de camadas, isolamento de responsabilidades
+- Métricas quantitativas: Percentuais, contagens, coberturas calculadas a partir do código
+
+3. Comparação Estruturada
+
+A comparação será apresentada em formato de tabela, onde:
+
+- AS-IS: Valores qualitativos ou quantitativos baseados em documentação (ex: "0%", "Ausente", "Manual", "Fragmentado")
+- TO-BE: Valores quantitativos medidos do código (ex: "85%", "15 rotas protegidas", "4 tipos de eventos rastreados")
+- Melhoria: Diferença ou descrição qualitativa do ganho (ex: "+85%", "De ausente para implementado")
+
+
+#### Abordagem para Métricas Dinâmicas
+
+Para métricas dinâmicas (comportamentais), a comparação utilizará:
+
+- **AS-IS**: Resultados de simulações documentadas (conforme Seção 3.2) e estimativas baseadas em processos essencialmente manuais, como tempo de detecção, reconstrução de eventos e bloqueio de usuários, levantados a partir de observação de procedimentos reais ou análise documental.
+- **TO-BE**: Resultados provenientes tanto da execução de notebooks de simulação, onde é possível forçar e observar comportamentos suspeitos (ex: tentativas de acesso excessivo), quanto de testes de integração automatizados, permitindo medir valores precisos como tempo de resposta do bloqueio e completude da trilha gerada.
+
+Como os valores obtidos para o TO-BE são de natureza quantitativa e mensurada automaticamente, enquanto para o AS-IS são qualitativos e aproximados, a comparação é realizada diretamente para os indicadores relevantes, sempre contextualizando eventuais limitações de precisão para o AS-IS (exemplos: tempo de detecção, completude da trilha de auditoria, taxa de bloqueio automático).
+
+#### Limitações e Premissas
+
+**Limitações da Metodologia**:
+
+1. AS-IS não possui código mensurável: As métricas do AS-IS são baseadas em documentação e análise de limitações, não em medição direta de código
+2. Comparação qualitativa-quantitativa: Algumas comparações serão entre descrições qualitativas (AS-IS) e valores quantitativos (TO-BE)
+3. Baseline documental: O baseline do AS-IS depende da completude da documentação existente nas Seções 5.2 e 5.3
+
+**Premissas**:
+
+1. A documentação do AS-IS (Seções 5.2 e 5.3) representa fielmente as limitações do sistema atual
+2. As limitações documentadas podem ser traduzidas em valores comparáveis (ex: "ausente" = 0%, "fragmentado" = baixa cobertura)
+3. A comparação qualitativa-quantitativa é válida para demonstrar melhoria arquitetural
+
+Esta metodologia permite uma comparação estruturada e defensável, mesmo quando o AS-IS não possui implementação de código mensurável, focando na demonstração de melhoria arquitetural através da implementação de mecanismos que antes não existiam ou eram limitados.
+
+### 12.1.3 Métricas Escolhidas – Visão Geral
+
+As métricas foram selecionadas para avaliar tanto a estrutura arquitetural (medição estática) quanto o comportamento em execução (medição dinâmica) do sistema. A tabela a seguir apresenta a visão geral das métricas por dimensão:
+
+<div align="center">
+
+| Dimensão | Tipo de Medição | Métricas | Objetivo |
+|----------|----------------|----------|----------|
+| Rastreabilidade | Estática | Cobertura de pontos de rastreio<br>Profundidade de auditoria | Validar que ações críticas são cobertas pelo tracking e que múltiplos tipos de eventos geram trilha de auditoria |
+| Rastreabilidade | Dinâmica | Completeness da trilha de auditoria<br>Tempo para reconstrução de um caso | Validar que ações executadas são registradas completamente e que a reconstrução de eventos é mais rápida que no AS-IS |
+| Segurança | Estática | Cobertura de rotas protegidas por JWT<br>Isolamento de responsabilidades | Validar que rotas críticas exigem autenticação e que a arquitetura respeita separação de camadas |
+| Segurança | Dinâmica | Tempo de detecção e bloqueio de comportamento suspeito<br>Taxa de falsos positivos/negativos<br>Resiliência a falhas de componentes | Validar que o sistema detecta e responde a ameaças rapidamente e que falhas parciais não comprometem a operação |
+
+</div>
+
+#### Métricas de Rastreabilidade (Estática)
+
+**Métrica 1 – Cobertura de Pontos de Rastreio**
+
+- O que mede: Proporção de ações críticas do sistema que geram eventos de tracking/auditoria
+- Como medir: Análise do código-fonte das rotas (`projectRoutes.js`, `userRoutes.js`, `portfolioRoutes.js`) para identificar onde o middleware `trackUserAction()` é aplicado
+- Fórmula: `Cobertura = (nº de ações críticas com tracking / nº total de ações críticas) × 100%`
+- Ações críticas identificadas no código:
+  - Autenticação: `LOGIN` (via `trackLogin` no `UserController`)
+  - Projetos: `LIST_PROJECTS`, `VIEW_PROJECT`, `VIEW_PROJECT_DASHBOARD` (via `trackUserAction` nas rotas)
+  - Portfólios: `LIST_PORTFOLIOS`, `VIEW_PORTFOLIO`, `VIEW_PORTFOLIO_DASHBOARD`
+  - Usuários: `LIST_USERS`, `VIEW_USER`, `VIEW_USER_PROFILE`
+
+**Métrica 2 – Profundidade da Trilha de Auditoria**
+
+- O que mede: Quantidade de tipos de entidades e eventos que possuem trilha de auditoria estruturada
+- Como medir: Análise do `AuditService` e dos buckets MinIO configurados (`audit-actions`, `audit-projects`, `audit-blocks`)
+- Tipos de eventos cobertos (conforme `AuditService.js`):
+  - `user_actions`: Ações genéricas de usuário (LOGIN, VIEW_PROJECT, etc.)
+  - `project_access`: Acessos a projetos específicos
+  - `project_timeline`: Histórico de alterações em projetos
+  - `user_blocks`: Registros de bloqueio de usuários por comportamento suspeito
+
+#### Métricas de Segurança (Estática)
+
+**Métrica 3 – Cobertura de Rotas Protegidas por Autenticação**
+
+- O que mede: Proporção de rotas sensíveis que exigem JWT válido através do middleware `authenticateToken`
+- Como medir: Análise das rotas em `Routes/` para identificar quais usam `authenticateToken` e quais são públicas
+- Fórmula: `Cobertura = (nº de rotas críticas protegidas / nº total de rotas críticas) × 100%`
+- Rotas críticas identificadas: Todas as rotas de CRUD de projetos, portfólios e usuários (exceto login e validações públicas)
+
+**Métrica 4 – Isolamento de Responsabilidades (Clean Architecture)**
+
+- O que mede: Estruturalmente, se o código respeita camadas (Controllers → Services → Repositories → Database)
+- Como medir: Análise da estrutura de diretórios e dependências entre componentes
+- Evidências esperadas:
+  - Controllers (`Controllers/`) apenas chamam Services (`Services/`)
+  - Services usam Repositories (`Repositories/`) para acesso a dados
+  - Apenas Repositories acessam diretamente o MongoDB (via `mongoose`)
+  - Redis e MinIO são acessados exclusivamente via `RedisService` e `AuditService`/`FileService`
+
+#### Métricas de Rastreabilidade (Dinâmica)
+
+**Métrica 5 – Completeness da Trilha de Auditoria**
+
+- O que mede: Proporção de ações críticas realizadas no sistema que efetivamente deixam registros na trilha de auditoria durante o uso real.
+- Como medir: Execução de cenários de testes (automáticos e manuais) que simulam fluxos principais e variações esperadas. Em seguida, análise dos dados gerados nos buckets do MinIO e/ou nos logs do AuditService.
+- Fórmula: `Completeness = (nº de ações críticas registradas / nº total de ações críticas executadas) × 100%`
+- Relatórios: Tabela comparando ações esperadas vs registradas nos arquivos/brutos de auditoria de cada componente.
+
+**Métrica 6 – Tempo para Reconstrução de Caso de Auditoria**
+
+- O que mede: O tempo necessário para coletar todos os registros relacionados a um determinado usuário, projeto ou ação investigada e ordenar os eventos de forma cronológica para reconstituir o histórico de um incidente ou acesso.
+- Como medir: Execução de consultas (scripts ou notebooks) que recuperam todas as evidências de um caso real/simulado a partir dos dados de auditoria. Medição do tempo total gasto do início ao fim do processo.
+- Evidências: Resultados de testes práticos com cenários complexos (ex: incidentes multi-etapas).
+
+#### Métricas de Segurança (Dinâmica)
+
+**Métrica 7 – Tempo de Detecção de Comportamento Suspeito**
+
+- O que mede: Intervalo entre a ocorrência de uma sequência de ações caracterizadas como suspeitas (exemplo: várias tentativas de login em curto período) e o instante em que o sistema identifica e toma uma ação (bloqueio temporário ou log).
+- Como medir: Execução de testes de invasão automatizados (simulação de ataques de força bruta ou automação anômala) e análise dos logs do RedisService/AuditService, anotando timestamp do evento e do bloqueio.
+- Evidências: Logs com timestamps para cada tentativa e resposta do sistema, gráficos de distribuição de tempos de detecção.
+
+**Métrica 8 – Taxa de Bloqueios Corretos e Taxa de Falsos Positivos/Negativos**
+
+- O que mede:
+    - Taxa de bloqueios corretos: número de bloqueios bem-sucedidos de ações realmente suspeitas sobre o total de tentativas maliciosas detectadas.
+    - Taxa de falsos positivos: proporção de ações legítimas erroneamente bloqueadas.
+    - Taxa de falsos negativos: proporção de ações maliciosas não bloqueadas.
+- Como medir: Execução de cenários controlados com usuários legítimos e simuladores de ataque; análise cruzada entre logs esperados e observados.
+- Fórmulas:
+    - Taxa de bloqueios corretos = (bloqueios corretos / tentativas maliciosas totais) × 100%
+    - Taxa de falsos positivos = (bloqueios indevidos / ações legítimas totais) × 100%
+    - Taxa de falsos negativos = (ações maliciosas não bloqueadas / tentativas maliciosas totais) × 100%
+
+**Métrica 9 – Resiliência a Falhas de Componentes de Infraestrutura**
+
+- O que mede: O grau em que falhas de componentes críticos (Redis, MinIO) afetam a rastreabilidade e a segurança durante operação real.
+- Como medir: Indução planejada de falhas (ex: desligamento temporário de Redis/MinIO), execução de operações típicas durante a falha, e análise dos efeitos observados: perda de registros, degradação da resposta, retomada após recuperação do serviço.
+- Evidências: Logs de falhas, contagem de eventos perdidos ou corrompidos, indicadores de indisponibilidade temporária, métricas coletadas dos notebooks de simulação.
+
+
+### 12.1.4 Fontes de Dados e Coleta de Registros
+
+A coleta de dados para as medições estruturais e comportamentais utiliza múltiplas fontes, garantindo que os resultados sejam baseados em evidências concretas do sistema implementado.
+
+#### Fontes de Dados para Medição Estática
+
+**1. Código-Fonte do Backend**
+
+- **Localização**: `src/simulacao/backend/server/src/`
+- **Arquivos Relevantes**:
+  - `Middleware/tracking.js`: Define os tipos de ações rastreadas (`ACTION_TYPES`) e a lógica de registro
+  - `Middleware/auth.js`: Implementa autenticação JWT e middlewares de autorização
+  - `Routes/*.js`: Define quais rotas usam `trackUserAction()` e `authenticateToken()`
+  - `Services/RedisService.js`: Lógica de detecção de comportamento suspeito e bloqueio
+  - `Services/AuditService.js`: Configuração de buckets MinIO e tipos de dados de auditoria
+  - `Services/CronJobService.js`: Agendamento de extrações periódicas
+- **Método de Coleta**: Análise estática do código (grep, análise de dependências, contagem de ocorrências)
+
+**2. Estrutura de Arquitetura**
+
+- **Localização**: `docs/project.md` (Seções 4, 5, 6)
+- **Conteúdo Relevante**:
+  - Diagramas C4 da arquitetura TO-BE
+  - Especificação de componentes e suas responsabilidades
+  - Mapeamento de RNFs para táticas arquiteturais
+- **Método de Coleta**: Revisão documental e validação de alinhamento entre código e documentação
+
+**3. Configuração de Infraestrutura**
+
+- **Localização**: `docker-compose.yml`, arquivos de configuração em `src/simulacao/backend/server/src/config/`
+- **Conteúdo Relevante**:
+  - Serviços definidos (MongoDB, Redis, MinIO, Backend, Frontend)
+  - Configurações de conexão e retenção de dados
+- **Método de Coleta**: Análise de arquivos de configuração
+
+#### Fontes de Dados para Medição Dinâmica
+
+**1. Notebooks de Simulação**
+
+- **Localização**: `src/notebooks/sprint2/` e `src/notebooks/sprint3/`
+- **Notebooks Relevantes**:
+  - `traceability_simulation.ipynb`: Simulações de rastreabilidade (cadeias de Markov, completeness de trilha)
+  - `security_simulation.ipynb`: Simulações de segurança (detecção de comportamento suspeito, tempo de bloqueio)
+  - `exception_simulation.ipynb`: Simulações de tratamento de exceções e resiliência
+  - `boundary_conditions_simulation.ipynb`: Simulações de condições limite (carga extrema, falhas parciais)
+- **Método de Coleta**: Execução dos notebooks e análise dos resultados (gráficos, distribuições estacionárias, métricas calculadas)
+
+**2. Logs do Sistema em Execução**
+
+- **Localização**: Logs gerados pelo backend durante execução (console, arquivos de log se configurados)
+- **Conteúdo Relevante**:
+  - Mensagens de tracking (`Tracked action: ...`)
+  - Alertas de comportamento suspeito (`🚨 SUSPICIOUS BEHAVIOR DETECTED`)
+  - Registros de bloqueio de usuários (`🔒 User ... blocked`)
+  - Erros e exceções capturadas pelo `MonitoringService`
+- **Método de Coleta**: Captura de logs durante execução de testes ou simulações
+
+**3. Dados Armazenados no Redis e MinIO**
+
+- **Redis**: Dados temporários de ações de usuário (chaves `user:{userId}:actions`, `user:{userId}:projects:hour`)
+- **MinIO**: Dados persistidos de auditoria (buckets `audit-actions`, `audit-projects`, `audit-blocks`)
+- **Método de Coleta**: 
+  - Consulta direta ao Redis via `RedisService` ou cliente Redis
+  - Consulta aos buckets MinIO via `AuditService.getAuditStats()` ou cliente MinIO
+  - Scripts de extração manual (`src/simulacao/backend/server/src/Scripts/manual_extraction.js`, `show_stats.js`)
+
+**4. Testes Automatizados**
+
+- **Localização**: `src/simulacao/backend/server/tests/`
+- **Testes Relevantes**:
+  - `integration/audit.test.js`: Testes de extração e persistência de dados de auditoria
+  - `integration/audit-security.test.js`: Testes de segurança e detecção de anomalias
+  - `integration/auth.test.js`: Testes de autenticação e autorização
+- **Método de Coleta**: Execução de testes e análise de resultados (cobertura, tempos de resposta, taxas de sucesso)
+
+#### Relevância dos Registros para a Avaliação
+
+Os registros coletados são essenciais para:
+
+1. Validação Quantitativa: Transformar afirmações qualitativas ("a arquitetura nova é melhor") em evidências numéricas (ex: "95% das ações críticas são rastreadas vs 0% no AS-IS")
+
+2. Comparação AS-IS vs TO-BE: Estabelecer baseline do sistema atual (através de documentação e entrevistas) e comparar com métricas do sistema novo
+
+3. Identificação de Lacunas: Detectar áreas onde os mecanismos implementados ainda não cobrem completamente os requisitos (ex: ações não rastreadas, rotas não protegidas)
+
+4. Suporte a Decisões Arquiteturais: Fornecer dados para justificar escolhas técnicas e priorizar melhorias futuras
+
+5. Compliance e Auditoria: Demonstrar que o sistema atende a requisitos de rastreabilidade (LGPD) e segurança (Zero-Trust) através de evidências mensuráveis
+
+Os resultados das medições serão consolidados nas seções seguintes (12.2 para medição estática e 12.3 para medição dinâmica), permitindo uma avaliação completa do aprimoramento arquitetural obtido.
 
 ---
 
