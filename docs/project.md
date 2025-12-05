@@ -4518,6 +4518,68 @@ Comparando com a tabela de AS-IS e TO-BE implementado gerada no mesmo notebook, 
 
 &emsp;Mesmo sendo baseadas em modelos e não em dados reais de produção, essas medições oferecem uma visão estruturada de como o sistema TO-BE tende a se comportar em cenários relevantes para o PMO, alinhando-se ao modelo de medição proposto na Seção 12.1 e aos RNFs priorizados ao longo do projeto.
 
+
+
+---
+
+## 12.4 Avaliação das Medições
+
+&emsp; Nesta subseção apresentamos os resultados das medições estáticas (Seção 12.2) e dinâmicas (Seção 12.3), organizando os dados em uma visão única da arquitetura do sistema novo (TO-BE). O objetivo é mostrar, de forma integrada, como as decisões arquiteturais atendem aos Requisitos Não Funcionais de rastreabilidade e segurança definidos ao longo do projeto, além de apontar oportunidades de melhoria.
+
+### 12.4.1 Consolidação das Avaliações
+
+&emsp;Do ponto de vista **estrutural**, as medições da Seção 12.2 mostram que o sistema novo saiu de um cenário AS-IS com pouca governança técnica para uma arquitetura com mecanismos explícitos de rastreio e proteção:
+
+- **Rastreabilidade (Métricas 1 e 2)**  
+  - A **cobertura de pontos de rastreio** em ações críticas chega a 100% (12 de 12 ações mapeadas com `trackUserAction`), enquanto no AS-IS havia apenas logs dispersos em ferramentas diferentes e sem correlação.  
+  - A **profundidade da trilha de auditoria** é ampliada com quatro tipos de eventos estruturados e quatro buckets dedicados no MinIO, com retenção de 365 dias. Isso contrasta com a limitação de retenção e a ausência de logs consolidados em partes do AS-IS, como o MIRO.  
+
+- **Segurança e organização arquitetural (Métricas 3 e 4)**  
+  - Todas as rotas críticas da API TO-BE são protegidas por autenticação JWT, atingindo 100% de cobertura no escopo definido. No AS-IS, o controle era feito por permissões de SharePoint e fluxos do Power Automate, sem uma camada de API própria.  
+  - A arquitetura em camadas (Controllers → Services → Repositories → Infrastructure) foi validada sem violações de acesso direto a banco de dados ou infraestrutura, o que reforça o isolamento de responsabilidades e facilita manutenção, auditoria e evolução.  
+
+&emsp;Do ponto de vista **dinâmico**, as simulações da Seção 12.3 complementam essa visão estrutural, mostrando como o sistema tende a se comportar ao longo do tempo em cenários relevantes para o PMO:
+
+- **Rastreabilidade em uso normal e auditoria (Métricas 5 e 6)**  
+  - No cenário R1, o TO-BE passa a maior parte do tempo em estados com trilha de auditoria completa, enquanto o AS-IS tende a ficar em estados sem log ou com log parcial.  
+  - No cenário R2, focado em casos de auditoria, a probabilidade de terminar em estado de **Auditoria OK** cresce de cerca de 0,37 para 0,78, e o tempo médio para concluir a auditoria cai de aproximadamente 6,79 para 4,89 passos. Isso indica que a trilha estruturada e centralizada reduz o esforço para reconstruir o histórico de um caso.  
+
+- **Segurança em cenários de abuso e mistura de usuários (Métricas 7 e 8)**  
+  - No cenário S1, com comportamento suspeito, o modelo TO-BE passa mais tempo em estado Seguro e menos tempo em estado Comprometido, graças ao uso do `RedisService` para monitorar padrões de acesso e ao bloqueio automatizado de usuários.  
+  - No cenário S2, que mistura usuários legítimos e suspeitos, o sistema converge para uma distribuição aproximada de 28,20% em estado Seguro, 47,40% em Exposto e 24,40% em Comprometido. Em relação ao AS-IS, isso representa redução do tempo em Comprometido e uso do estado Exposto como zona de observação, o que está alinhado com uma taxa maior de bloqueios corretos e uma redução de falsos negativos.  
+
+- **Resiliência a falhas e carga (Métrica 9)**  
+  - Os notebooks de falhas e condições limite indicam que, mesmo quando componentes como Redis ou MinIO falham ou são estressados, o sistema novo mantém uma operação mínima aceitável e possui caminhos de recuperação. Essas simulações reforçam que a arquitetura pensada para rastreabilidade e segurança também contribui para a resiliência.  
+
+&emsp;Em conjunto, as medições estáticas e dinâmicas mostram que o TO-BE não apenas introduz novos mecanismos de rastreio e segurança, mas também altera o comportamento esperado do sistema em direção a estados mais auditáveis e mais seguros, em comparação com o cenário AS-IS.
+
+### 12.4.2 Organização dos Dados – Storytelling de Dados
+
+&emsp;Organizando os resultados em forma de “storytelling” de dados, é possível enxergar a jornada de um caso típico do PMO ao longo do tempo, desde o uso normal até uma eventual auditoria ou investigação de segurança.
+
+1. **Início: uso normal e registro de ações**  
+   &emsp;Um usuário acessa o sistema, faz login, navega por portfólios e projetos. As medições estáticas mostram que todas as ações críticas passam pelo middleware de tracking e geram eventos padronizados, armazenados no Redis e depois consolidados em buckets de auditoria. As simulações de R1 confirmam que, ao longo do tempo, o TO-BE passa a maior parte dos passos em estados com trilha de auditoria completa, aumentando a confiança de que o histórico das ações ficará disponível quando necessário.  
+
+2. **Momento de auditoria: reconstrução de um caso**  
+   &emsp;Algum tempo depois, o PMO precisa investigar um projeto específico ou um conjunto de acessos. No AS-IS, isso exigiria navegar por diferentes ferramentas, com risco de encontrar lacunas de informação. No TO-BE, as medições estáticas garantem a existência de uma trilha única e estruturada; as medições dinâmicas de R2 mostram que a chance de encontrar dados suficientes para uma **Auditoria OK** aumenta significativamente e que o tempo médio para reconstruir o caso diminui. Na prática, o auditor encontra os eventos em um só lugar, com filtros por usuário, projeto e tipo de ação.  
+
+3. **Situações de abuso: detecção e resposta a comportamentos suspeitos**  
+   &emsp;Se, nesse mesmo ambiente, um usuário ou credencial comprometida tenta abusar do sistema (acessos repetidos, consultas massivas, tentativas de burlar permissões), as medições de S1 mostram que o TO-BE tende a identificar esse padrão mais cedo, permanecendo menos tempo em estados comprometidos. No cenário S2, que mistura usuários legítimos e suspeitos, os dados indicam que o sistema equilibra melhor bloqueios e continuidade de uso: o estado Exposto funciona como zona intermediária para observação e ação, reduzindo o risco de falsos negativos sem penalizar em excesso os usuários corretos.  
+
+4. **Falhas e limites: comportamento em cenários de estresse**  
+   &emsp;Por fim, quando há falhas de componentes ou picos de carga, os notebooks de exceções e condições limite mostram que o sistema novo continua operando em níveis aceitáveis e possui alternativas de recuperação. Essa camada de resiliência complementa a história: não basta ter boa rastreabilidade e segurança em condições ideais, é necessário manter essas propriedades em momentos de instabilidade.  
+
+&emsp;Essa organização dos dados ajuda a conectar os números das métricas com situações concretas do dia a dia do PMO: acompanhar o trabalho, auditar decisões, reagir a incidentes e operar sob pressão. As medições indicam que a arquitetura do sistema novo está alinhada com os Requisitos Não Funcionais priorizados, ao mesmo tempo em que deixam claro que ainda há espaço para evolução.
+
+&emsp;Como próximos passos, o grupo pode usar essas mesmas métricas para monitorar o sistema em ambientes de teste e, no futuro, em produção. Alguns exemplos de melhoria e otimização incluem:
+
+- ajustar limiares de detecção de comportamento suspeito com base em dados reais;  
+- ampliar o escopo de rastreio para novas funcionalidades que forem sendo adicionadas;  
+- acompanhar, por dashboard, as taxas de bloqueios corretos, falsos positivos e falsos negativos;  
+- revisar periodicamente a retenção e a granularidade dos eventos de auditoria.  
+
+&emsp;Dessa forma, a etapa de avaliação das medições não encerra o trabalho, mas estabelece uma base objetiva para acompanhar o sistema ao longo do tempo, garantindo a conformidade contínua com os Requisitos Não Funcionais e apoiando decisões futuras de melhoria arquitetural.
+
 ---
 
 # 13. Tradeoffs Arquiteturais
