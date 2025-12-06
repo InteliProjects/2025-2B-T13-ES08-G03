@@ -1032,6 +1032,374 @@ END FUNCTION
 
 ---
 
+## 4.5. Orçamento e Viabilidade Financeira do Projeto
+
+### 4.5.1 Descrição do Projeto (Escopo do Orçamento)
+
+O projeto **Rastros Claros** consiste no desenvolvimento de uma plataforma digital segura e inteligente para o PMO do Metrô de São Paulo, conforme especificado nas seções anteriores. O objetivo é substituir o fluxo manual e fragmentado atual (MIRO, Excel, PDFs) por uma arquitetura integrada que implemente os Requisitos Não Funcionais (RNFs) críticos de **Segurança**, **Rastreabilidade** e **Usabilidade/PLN**.
+
+#### Entregáveis do MVP (3 meses de desenvolvimento)
+
+1. **Plataforma Web (Frontend)**
+   - Interface responsiva para gestão de portfólio de projetos
+   - "Modo Estúdio" para ideação estruturada (substituindo o MIRO)
+   - Dashboard executivo integrado
+
+2. **Arquitetura de Backend (Microserviços)**
+   - API Gateway centralizado com autenticação JWT
+   - Serviços de gestão de projetos, portfólios e usuários
+   - Camada de logs e auditoria imutável
+
+3. **Módulo de Inteligência Artificial (RAG)**
+   - Chatbot com Processamento de Linguagem Natural
+   - Geração automática de TAPs (Termo de Abertura de Projeto)
+   - Busca semântica em base de conhecimento
+
+4. **Camada de Segurança e Rastreabilidade**
+   - Implementação de arquitetura Zero-Trust
+   - Logs centralizados e imutáveis (Redis + MinIO)
+   - Criptografia AES-256-GCM em repouso e TLS 1.3 em trânsito
+   - Controle de acesso baseado em roles (RBAC)
+
+5. **Infraestrutura Cloud (Azure)**
+   - Configuração de ambientes de desenvolvimento e homologação
+   - Pipeline CI/CD automatizado
+   - Monitoramento e observabilidade (Application Insights)
+
+---
+
+### 4.5.2 Custos do Projeto (Custos Diretos)
+
+Os custos diretos envolvem a **mão de obra da equipe de engenharia** (8 profissionais) e os **custos tecnológicos** necessários para a construção da solução durante o período de **3 meses** de desenvolvimento intensivo.
+
+#### A. Mão de Obra (Squad de Desenvolvimento)
+
+A equipe é composta por 8 profissionais especializados, com dedicação parcial focada em entregas de alta complexidade, valorada a **preço de mercado para consultores júnior/pleno** em São Paulo.
+
+**Premissas de Cálculo:**
+- Período: 3 meses (aproximadamente 12 semanas)
+- Carga horária média: 20h/semana por profissional (modelo PBL intensivo)
+- Total: 240 horas por profissional no projeto
+
+<div align="center">
+  <sub>Tabela 4.5.2.A - Custos de Mão de Obra</sub><br>
+  <em>Fonte: <a href="./assets/section4/budget/mao_de_obra.xlsx">mao_de_obra.xlsx</a></em>
+</div>
+
+| Função | Qtd | Horas Totais (3 meses) | Valor/Hora (R$) | Custo Total (R$) |
+|:-------|:---:|:----------------------:|:---------------:|:----------------:|
+| **Product Owner / Scrum Master** | 1 | 160h | R$ 60,00 | R$ 9.600,00 |
+| **Arquiteto de Software / Tech Lead** | 1 | 160h | R$ 80,00 | R$ 12.800,00 |
+| **DevOps & Cloud Engineer** | 1 | 160h | R$ 70,00 | R$ 11.200,00 |
+| **Backend Developers (Node.js)** | 2 | 320h | R$ 60,00 | R$ 19.200,00 |
+| **Frontend Developers (React)** | 2 | 320h | R$ 60,00 | R$ 19.200,00 |
+| **QA / Security Analyst** | 1 | 160h | R$ 60,00 | R$ 9.600,00 |
+| **Subtotal Mão de Obra** | **8** | **1.280h** | - | **R$ 81.600,00** |
+
+**Justificativa dos Valores:**
+- Os valores por hora refletem a média de mercado para consultores júnior/pleno em São Paulo (segundo Glassdoor e Catho, 2024)
+- A carga horária parcial (20h/semana) é realista para projetos PBL (Problem-Based Learning) com equipes acadêmicas
+- O Tech Lead possui valor superior devido à complexidade de decisões arquiteturais (Zero-Trust + RAG)
+
+---
+
+#### B. Infraestrutura e Licenças (Durante o Desenvolvimento)
+
+Custos estimados para manter o **ambiente de desenvolvimento e testes** no Microsoft Azure durante 3 meses, conforme especificado na arquitetura TO-BE (Seção 6).
+
+<div align="center">
+  <sub>Tabela 4.5.2.B - Custos de Infraestrutura e Licenças</sub><br>
+  <em>Fonte: <a href="./assets/section4/budget/infra_e_licença.xlsx">infra_e_licença.xlsx</a></em>
+</div>
+
+| Item | Detalhe | Custo Mensal Est. | Custo Total (3 meses) |
+|:-----|:--------|:-----------------:|:---------------------:|
+| **Azure OpenAI Service** | GPT-4 e Embeddings para RAG | R$ 800,00 | R$ 2.400,00 |
+| **Azure AI Search** | Banco Vetorial (Indexação Semântica) | R$ 500,00 | R$ 1.500,00 |
+| **App Services / Container** | Hospedagem Backend/Frontend | R$ 400,00 | R$ 1.200,00 |
+| **Databases (Cosmos/SQL/Redis)** | Estado, Cache e Logs | R$ 300,00 | R$ 900,00 |
+| **Ferramentas de Gestão** | Jira, Figma, GitHub Enterprise | R$ 300,00 | R$ 900,00 |
+| **Subtotal Infraestrutura** | - | **R$ 2.300,00/mês** | **R$ 6.900,00** |
+
+**Justificativa dos Custos:**
+- **Azure OpenAI**: Estimativa baseada em ~1M tokens/mês (GPT-4) para geração de TAPs e respostas do chatbot
+- **Azure AI Search**: Tier básico para indexação de até 10.000 documentos
+- **Databases**: Inclui Redis para cache/logs temporários, Cosmos DB para estado e SQL para dados estruturados
+- Valores baseados na **Calculadora de Preços do Azure** (dezembro 2024)
+
+> **Total de Custos Diretos (A + B): R$ 88.500,00**
+
+---
+
+### 4.5.3 Despesas Operacionais (Custos Indiretos)
+
+Despesas necessárias para a **viabilização do negócio** e suporte à equipe, não diretamente relacionadas ao desenvolvimento de código, mas essenciais para a operação do projeto.
+
+<div align="center">
+  <sub>Tabela 4.5.3 - Despesas Operacionais</sub><br>
+  <em>Fonte: <a href="./assets/section4/budget/despesas_operacionais.xlsx">despesas_operacionais.xlsx</a></em>
+</div>
+
+| Categoria | Descrição | Valor Estimado (Total) |
+|:----------|:----------|:----------------------:|
+| **Administrativo/Jurídico** | Contabilidade, elaboração de contratos, NDA e termos de confidencialidade | R$ 2.500,00 |
+| **Marketing e Vendas** | Elaboração da proposta comercial, protótipos de alta fidelidade (Figma), apresentações executivas | R$ 1.500,00 |
+| **Infraestrutura Remota** | Auxílio-custo para internet de alta velocidade e energia para equipe remota (8 pessoas x 3 meses x R$ 83/mês) | R$ 2.000,00 |
+| **Reserva de Contingência** | 5% sobre os custos diretos para cobrir riscos não previstos (atrasos, retrabalho, mudanças de escopo) | R$ 4.425,00 |
+| **Total Despesas Operacionais** | - | **R$ 10.425,00** |
+
+**Justificativa:**
+- **Reserva de Contingência (5%)**: Padrão de mercado para projetos de P&D com IA, onde há incertezas técnicas inerentes
+- **Infraestrutura Remota**: Valor proporcional ao benefício de auxílio-home-office praticado por empresas de tecnologia em 2024
+
+---
+
+### 4.5.4 Carga Tributária (Impostos)
+
+Para esta simulação, consideramos uma **empresa de desenvolvimento de software enquadrada no regime de Lucro Presumido** no município de São Paulo, dado o faturamento projetado para o projeto.
+
+<div align="center">
+  <sub>Tabela 4.5.4 - Composição da Carga Tributária</sub><br>
+  <em>Fonte: <a href="./assets/section4/budget/tabela_impostos.xlsx">tabela_impostos.xlsx</a></em>
+</div>
+
+| Imposto | Base de Cálculo | Alíquota | Justificativa |
+|:--------|:----------------|:--------:|:--------------|
+| **PIS** | Faturamento Bruto | 0,65% | Regime Cumulativo (Lucro Presumido) |
+| **COFINS** | Faturamento Bruto | 3,00% | Regime Cumulativo (Lucro Presumido) |
+| **IRPJ** | Lucro Presumido (32% do faturamento) | 15% | Alíquota básica sobre lucro presumido |
+| **CSLL** | Lucro Presumido (32% do faturamento) | 9% | Contribuição Social sobre Lucro Líquido |
+| **ISS (São Paulo)** | Faturamento Bruto | 5,00% | Alíquota máxima para serviços de TI (LC 116/2003, subitem 1.05) |
+| **Alíquota Total Adotada** | - | **16,33%** | Soma de todos os tributos sobre o faturamento |
+
+**Metodologia de Cálculo:**
+```
+Tributos Federais (PIS + COFINS) = 0,65% + 3,00% = 3,65%
+Tributos sobre Lucro Presumido:
+  Base Presumida = 32% do Faturamento
+  IRPJ = 32% × 15% = 4,80%
+  CSLL = 32% × 9% = 2,88%
+  Subtotal = 7,68%
+ISS Municipal = 5,00%
+
+TOTAL = 3,65% + 7,68% + 5,00% = 16,33%
+```
+
+**Justificativa do Enquadramento:**
+- Regime de **Lucro Presumido** é o mais comum para empresas de serviços de TI com faturamento anual entre R$ 500 mil e R$ 78 milhões
+- A alíquota de **16,33%** está dentro da média de mercado para consultorias de software em São Paulo
+- **Não consideramos Simples Nacional** pois o faturamento projetado e a complexidade do serviço (IA + Arquitetura de Segurança) justificam um posicionamento premium que normalmente está fora do Simples
+
+---
+
+### 4.5.5 Margem de Lucro Desejada
+
+Foi definida uma **margem de lucro de 30%** sobre os custos totais (custos diretos + despesas operacionais).
+
+#### Justificativa Estratégica da Margem
+
+1. **Alta Complexidade Técnica**
+   - Projeto envolve **IA Generativa (RAG)** e **Arquitetura de Segurança Zero-Trust**
+   - Tecnologias de ponta (Azure OpenAI, busca vetorial) exigem conhecimento especializado escasso no mercado
+   - A margem de 30% é inferior à praticada por grandes consultorias (40-50%), mas reflete a posição de uma consultoria boutique
+
+2. **Valor Agregado Mensurável**
+   - Conforme documentado na Seção 2.2, a solução promete:
+     - **Redução de 70%** no trabalho manual do PMO (liberando 200+ horas/ano)
+     - **Redução de 80%** no tempo de formalização de projetos (de horas para minutos)
+     - **Mitigação de riscos legais** (conformidade com LGPD via rastreabilidade completa)
+   - O **ROI (Retorno sobre Investimento)** estimado é de **2-3 anos**, considerando apenas os ganhos de produtividade
+
+3. **Riscos de Inovação e P&D**
+   - Projeto de inovação com componentes de P&D (integração RAG + Zero-Trust é inédita neste contexto)
+   - Margem protege a empresa contra incertezas técnicas e necessidade de ajustes durante desenvolvimento
+   - Margem menor que 30% seria insustentável para absorver riscos de um MVP
+
+4. **Estratégia de Mercado: Posicionamento Premium Acessível**
+   - O preço final (~R$ 150k) posiciona a solução como **acessível para órgãos públicos** (comparado a grandes consultorias que cobrariam R$ 500k+)
+   - Ao mesmo tempo, a margem de 30% garante sustentabilidade da operação e remuneração justa da equipe técnica
+
+---
+
+### 4.5.6 Preço Final do Projeto
+
+Abaixo apresentamos o **cálculo final de formação de preço** utilizando o método de **Markup sobre Custo Total**, com impostos calculados "por dentro" (Gross-Up) conforme a prática contábil brasileira.
+
+<div align="center">
+  <sub>Tabela 4.5.6 - Formação do Preço Final</sub><br>
+  <em>Fonte: <a href="./assets/section4/budget/tabela_preco_final.xlsx">tabela_preco_final.xlsx</a></em>
+</div>
+
+| Item | Valor (R$) | % do Total |
+|:-----|:----------:|:----------:|
+| **1. Custos Diretos (Mão de Obra + Infraestrutura)** | R$ 88.500,00 | 57,6% |
+| **2. Despesas Operacionais** | R$ 10.425,00 | 6,8% |
+| **3. Custo Total (1 + 2)** | **R$ 98.925,00** | 64,4% |
+| **4. Margem de Lucro (30% sobre custo total)** | R$ 29.677,50 | 19,3% |
+| **5. Preço Líquido (sem impostos)** | R$ 128.602,50 | 83,7% |
+| **6. Impostos (16,33% sobre o Preço Final)** | R$ 25.102,50 | 16,3% |
+| **PREÇO FINAL AO CLIENTE** | **R$ 153.705,00** | **100%** |
+
+#### Fórmula de Cálculo do Imposto (Gross-Up)
+
+Como os impostos incidem sobre o **faturamento total** (nota fiscal), e não apenas sobre o lucro, precisamos calcular o valor "por dentro":
+
+```
+Preço Final = Preço Líquido / (1 - Alíquota de Impostos)
+Preço Final = R$ 128.602,50 / (1 - 0,1633)
+Preço Final = R$ 128.602,50 / 0,8367
+Preço Final = R$ 153.705,00
+
+Valor dos Impostos = R$ 153.705,00 - R$ 128.602,50 = R$ 25.102,50
+Verificação: R$ 25.102,50 / R$ 153.705,00 = 16,33% ✓
+```
+
+---
+
+### 4.5.7 Análise de Viabilidade e Cenários
+
+#### 4.5.7.1 Comparação com o Mercado
+
+<div align="center">
+
+| Tipo de Fornecedor | Preço Estimado (MVP 3 meses) | Observações |
+|:-------------------|:----------------------------:|:------------|
+| **Grandes Consultorias** (Accenture, Deloitte) | R$ 500.000 - R$ 800.000 | Inclui equipes maiores (15-20 pessoas), overhead administrativo alto, marca premium |
+| **Consultorias Médias** (Ci&T, TOTVS Labs) | R$ 250.000 - R$ 400.000 | Equipes especializadas (10-15 pessoas), processos maduros, menor flexibilidade |
+| **Startups/Boutiques de IA** | R$ 150.000 - R$ 250.000 | Equipes enxutas (5-10 pessoas), alta especialização técnica, maior agilidade |
+| **Nossa Proposta (Rastros Claros)** | **R$ 153.705** | Equipe de 8 profissionais, foco em entrega ágil, tecnologia de ponta (Azure OpenAI) |
+
+</div>
+
+**Conclusão:** O preço proposto está **dentro da faixa esperada** para uma consultoria boutique especializada, sendo **3-5x mais acessível** que grandes consultorias, mas mantendo qualidade técnica comparável.
+
+---
+
+#### 4.5.7.2 Análise de Sensibilidade
+
+Avaliação do impacto de variações nos principais fatores de custo:
+
+<div align="center">
+
+| Cenário | Variação | Impacto no Preço Final |
+|:--------|:---------|:----------------------:|
+| **Otimista** | -20% nos custos de infraestrutura (negociação Azure) | R$ 152.325 (-0,9%) |
+| **Realista** | Valores apresentados | **R$ 153.705** |
+| **Pessimista** | +30% na mão de obra (atrasos, retrabalho) | R$ 171.783 (+11,8%) |
+| **Crítico** | +50% na mão de obra + +20% infraestrutura | R$ 189.862 (+23,5%) |
+
+</div>
+
+**Interpretação:**
+- O projeto possui **margem de segurança de ~24%** antes de se tornar inviável (cenário crítico)
+- A **reserva de contingência de 5%** cobre apenas o cenário otimista/realista
+- Recomenda-se incluir cláusulas de reajuste de escopo no contrato para cenários pessimistas
+
+---
+
+#### 4.5.7.3 Retorno sobre Investimento (ROI) para o Cliente
+
+Baseado nos ganhos documentados na Seção 2.2 (Oportunidades de melhoria dos SLAs):
+
+<div align="center">
+
+| Benefício | Economia Anual Estimada | Cálculo |
+|:----------|:-----------------------:|:--------|
+| **Redução de 70% em tarefas manuais** | R$ 96.000/ano | 200h/ano economizadas × R$ 80/h (custo de analista PMO) × 6 analistas |
+| **Redução de 80% no tempo de criação de TAP** | R$ 24.000/ano | 50 TAPs/ano × 2h economizadas por TAP × R$ 240/h (custo de gerente) |
+| **Mitigação de riscos de não-conformidade (LGPD)** | R$ 50.000/ano | Estimativa conservadora de multas evitadas (2% do faturamento anual) |
+| **Total de Benefícios Anuais** | **R$ 170.000/ano** | - |
+| **Payback do Investimento** | **10,8 meses** | R$ 153.705 / R$ 170.000 × 12 meses |
+| **ROI em 3 anos** | **232%** | (R$ 510.000 - R$ 153.705) / R$ 153.705 × 100% |
+
+</div>
+
+**Conclusão:** O investimento se paga em **menos de 1 ano** e gera **retorno de 232% em 3 anos**, tornando o projeto **altamente viável** do ponto de vista financeiro para o cliente.
+
+---
+
+### 4.5.8 Estrutura de Pagamento Proposta
+
+Para facilitar o fluxo de caixa e alinhar pagamentos com entregas, propomos o seguinte cronograma:
+
+<div align="center">
+
+| Etapa | Entrega | % do Projeto | Valor (R$) | Prazo |
+|:------|:--------|:------------:|:----------:|:-----:|
+| **Kickoff** | Assinatura do contrato, documentação técnica inicial | 30% | R$ 46.111,50 | Dia 0 |
+| **Sprint 1** | Backend (API Gateway + Auth) + Frontend (telas básicas) | 20% | R$ 30.741,00 | Semana 4 |
+| **Sprint 2** | Módulo de Rastreabilidade + Logs Centralizados | 20% | R$ 30.741,00 | Semana 8 |
+| **Sprint 3** | Módulo de IA (RAG + Chatbot) + Geração de TAPs | 20% | R$ 30.741,00 | Semana 12 |
+| **Entrega Final** | Homologação + Documentação + Treinamento | 10% | R$ 14.5.370,50 | Semana 13 |
+| **TOTAL** | - | **100%** | **R$ 153.705,00** | 3 meses |
+
+</div>
+
+**Observações:**
+- Cada pagamento está condicionado à **aprovação formal das entregas** pelo Product Owner do cliente
+- A entrega final inclui **2 dias de treinamento** presencial para a equipe do PMO
+- **Garantia de 3 meses** para correção de bugs críticos após a entrega final (sem custo adicional)
+
+---
+
+### 4.5.9 Premissas e Exclusões do Orçamento
+
+#### Premissas (O que ESTÁ incluído)
+
+✅ Desenvolvimento completo do MVP conforme escopo (Seção 4.5.1)  
+✅ Infraestrutura Azure durante 3 meses de desenvolvimento  
+✅ 2 dias de treinamento presencial para equipe do PMO  
+✅ Documentação técnica completa (arquitetura, APIs, manual de usuário)  
+✅ Garantia de 3 meses para correção de bugs críticos  
+✅ Suporte via e-mail durante o período de desenvolvimento  
+
+#### Exclusões (O que NÃO ESTÁ incluído)
+
+❌ **Infraestrutura de produção** após os 3 meses (cliente deve provisionar ou contratar separadamente)  
+❌ **Migração de dados legados** do SharePoint/MIRO para o novo sistema (pode ser orçado separadamente)  
+❌ **Integrações com sistemas legados** do Metrô não documentados no escopo inicial  
+❌ **Suporte e manutenção** após os 3 meses de garantia (pode ser contratado via SLA mensal)  
+❌ **Treinamentos adicionais** além dos 2 dias incluídos  
+❌ **Mudanças de escopo** solicitadas após o início do desenvolvimento (serão orçadas via change request)  
+
+---
+
+### 4.5.10 Conclusão: Viabilidade e Recomendação
+
+#### Síntese Financeira
+
+<div align="center">
+
+| Indicador | Valor | Interpretação |
+|:----------|:-----:|:--------------|
+| **Investimento Total** | R$ 153.705 | Dentro da faixa de mercado para MVPs de IA |
+| **Payback Period** | 10,8 meses | Investimento se paga em menos de 1 ano |
+| **ROI em 3 anos** | 232% | Retorno de mais de 2x o investimento |
+| **Custo por Hora Técnica** | R$ 120/h | Valor competitivo (média de mercado: R$ 150-200/h) |
+| **Custo por Funcionalidade Core** | R$ 30.741/módulo | Rastreável e justificável para auditorias internas |
+
+</div>
+
+#### Recomendação
+
+Com base na análise apresentada, **recomendamos a aprovação do orçamento** pelos seguintes motivos:
+
+1. **Viabilidade Financeira Comprovada**: ROI de 232% em 3 anos e payback em menos de 1 ano
+2. **Preço Competitivo**: 3-5x mais acessível que grandes consultorias, mantendo qualidade técnica
+3. **Riscos Controlados**: Margem de contingência e estrutura de pagamento por entregas
+4. **Alinhamento Estratégico**: Projeto atende diretamente às necessidades documentadas nas Seções 2 e 3 (redução de riscos de compliance, aumento de produtividade, melhoria de segurança)
+
+#### Próximos Passos
+
+1. **Aprovação do orçamento** pela diretoria do PMO
+2. **Negociação final** de termos contratuais (SLA, garantias, cláusulas de confidencialidade)
+3. **Assinatura do contrato** e liberação do pagamento inicial (30%)
+4. **Kickoff do projeto** com alinhamento da equipe técnica e stakeholders
+
+**Nota Final:** Todos os valores e cálculos detalhados estão disponíveis nas planilhas anexas (pasta `doc/assets/section5/budget/`). Para dúvidas ou ajustes no escopo, entre em contato com a equipe técnica via GitHub Issues do projeto.
+
+---
+
 # 5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)
 
 &emsp;Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.  
