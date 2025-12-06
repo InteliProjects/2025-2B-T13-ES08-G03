@@ -6,7 +6,7 @@ const { User, Project, Portfolio } = require('../../src/Models');
 const { redisService } = require('../../src/Middleware/tracking');
 const AuditService = require('../../src/Services/AuditService');
 
-jest.setTimeout(30000);
+jest.setTimeout(60000);
 
 describe('Auditoria e Rastreabilidade - Testes de Segurança', () => {
   let authToken;
@@ -15,7 +15,13 @@ describe('Auditoria e Rastreabilidade - Testes de Segurança', () => {
   let auditService;
 
   beforeAll(async () => {
-    await connectDB();
+    try {
+      await connectDB();
+    } catch (error) {
+      console.error('❌ Failed to connect to MongoDB. Make sure MongoDB is running.');
+      console.error('   Start MongoDB with: docker compose up -d backend-mongodb');
+      throw error;
+    }
     auditService = new AuditService();
 
     // Criar usuário de teste
@@ -37,16 +43,28 @@ describe('Auditoria e Rastreabilidade - Testes de Segurança', () => {
   });
 
   afterAll(async () => {
-    await User.deleteOne({ username: 'audittestuser' });
-    await Project.deleteMany({ managerId: testUser._id });
-    await Portfolio.deleteMany({ ownerId: testUser._id });
-    
-    // Fechar conexões
-    if (redisService && redisService.redis) {
-      await redisService.redis.quit();
+    try {
+      await User.deleteOne({ username: 'audittestuser' });
+      await Project.deleteMany({ managerId: testUser._id });
+      await Portfolio.deleteMany({ ownerId: testUser._id });
+    } catch (error) {
+      console.warn('Error cleaning up test data:', error.message);
     }
     
-    await disconnectDB();
+    // Fechar conexões
+    try {
+      if (redisService && redisService.redis && redisService.redis.status !== 'end') {
+        await redisService.redis.quit();
+      }
+    } catch (error) {
+      console.warn('Error closing Redis:', error.message);
+    }
+    
+    try {
+      await disconnectDB();
+    } catch (error) {
+      console.warn('Error disconnecting DB:', error.message);
+    }
   });
 
   test('AUD-SEC-01: Deve registrar evento crítico (login) no log', async () => {

@@ -195,7 +195,10 @@ class PortfolioRepository extends BaseRepository {
         return false;
       }
 
-      return portfolio.ownerId.toString() === userId;
+      // Comparar IDs convertendo ambos para string
+      const ownerId = portfolio.ownerId?.toString() || portfolio.ownerId;
+      const user = userId?.toString() || userId;
+      return ownerId === user;
     } catch (error) {
       throw new Error(`Erro ao verificar permissão: ${error.message}`);
     }

@@ -93,9 +93,9 @@ describe('Performance e Carga - Testes de Integração', () => {
             .post('/api/projects')
             .set('Authorization', `Bearer ${authToken}`)
             .send({
-              name: `Performance Project ${i}`,
+              name: `Performance Test Project Number ${i}`,
               portfolioId: testPortfolio._id.toString(),
-              managerId: testUser._id.toString(),
+              managerId: testUser._id.toString(), // Passar como string
               status: 'Execução',
               tapData: {
                 objective: `Teste de performance ${i}`,
@@ -118,6 +118,15 @@ describe('Performance e Carga - Testes de Integração', () => {
 
       // Verificar que todos foram criados
       const successCount = responses.filter(r => r.status === 201).length;
+      
+      // Debug: log dos erros se houver
+      if (successCount < 20) {
+        const errors = responses.filter(r => r.status !== 201);
+        if (errors.length > 0) {
+          console.log('Erros na criação:', errors[0].status, errors[0].body?.message || errors[0].body);
+        }
+      }
+      
       expect(successCount).toBe(20);
 
       // Coletar IDs para limpeza

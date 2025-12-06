@@ -21,6 +21,11 @@ class ProjectService extends BaseService {
    */
   async createProject(projectData, userId, userRole) {
     try {
+      // Se managerId não foi fornecido, usar o userId como manager
+      if (!projectData.managerId) {
+        projectData.managerId = userId;
+      }
+
       // Validar dados de entrada
       const { error, value } = createProjectValidation.validate(projectData);
       if (error) {
@@ -50,7 +55,10 @@ class ProjectService extends BaseService {
 
       // PMO admin pode atribuir qualquer manager
       // Project manager só pode ser manager de seus próprios projetos
-      if (userRole === 'project_manager' && value.managerId !== userId) {
+      // Converter ambos para string para comparação correta
+      const managerIdStr = value.managerId.toString();
+      const userIdStr = userId.toString();
+      if (userRole === 'project_manager' && managerIdStr !== userIdStr) {
         throw new Error('Project managers só podem ser managers de seus próprios projetos');
       }
 

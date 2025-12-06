@@ -5,7 +5,7 @@ const { disconnectDB } = require('../../src/Infrastructure/database');
 const { User, Portfolio, Project } = require('../../src/Models');
 const { redisService } = require('../../src/Middleware/tracking');
 
-jest.setTimeout(30000);
+jest.setTimeout(60000);
 
 describe('Detecção de Anomalias - Testes de Integração', () => {
   let authToken;
@@ -19,7 +19,13 @@ describe('Detecção de Anomalias - Testes de Integração', () => {
     consoleLogSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
     consoleWarnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
 
-    await connectDB();
+    try {
+      await connectDB();
+    } catch (error) {
+      console.error('❌ Failed to connect to MongoDB. Make sure MongoDB is running.');
+      console.error('   Start MongoDB with: docker compose up -d backend-mongodb');
+      throw error;
+    }
 
     await User.deleteOne({ username: 'testuser' });
     const testUser = await User.create({
@@ -77,27 +83,43 @@ describe('Detecção de Anomalias - Testes de Integração', () => {
   });
 
   afterAll(async () => {
-    if (userId) {
-      await redisService.redis.del(`user:${userId}:projects:hour`);
-      await redisService.redis.del(`user:${userId}:blocked`);
+    try {
+      if (userId && redisService && redisService.redis) {
+        await redisService.redis.del(`user:${userId}:projects:hour`);
+        await redisService.redis.del(`user:${userId}:blocked`);
+      }
+    } catch (error) {
+      console.warn('Error cleaning Redis keys:', error.message);
     }
 
-    if (redisService.redis && redisService.redis.status !== 'end') {
-      await redisService.redis.quit();
+    try {
+      if (redisService && redisService.redis && redisService.redis.status !== 'end') {
+        await redisService.redis.quit();
+      }
+    } catch (error) {
+      console.warn('Error closing Redis:', error.message);
     }
 
-    if (projectIds.length) {
-      await Project.deleteMany({ _id: { $in: projectIds } });
+    try {
+      if (projectIds.length) {
+        await Project.deleteMany({ _id: { $in: projectIds } });
+      }
+      if (testPortfolio) {
+        await Portfolio.findByIdAndDelete(testPortfolio._id);
+      }
+      await User.deleteOne({ username: 'testuser' });
+    } catch (error) {
+      console.warn('Error cleaning up test data:', error.message);
     }
-    if (testPortfolio) {
-      await Portfolio.findByIdAndDelete(testPortfolio._id);
-    }
-    await User.deleteOne({ username: 'testuser' });
 
     if (consoleLogSpy) consoleLogSpy.mockRestore();
     if (consoleWarnSpy) consoleWarnSpy.mockRestore();
 
-    await disconnectDB();
+    try {
+      await disconnectDB();
+    } catch (error) {
+      console.warn('Error disconnecting DB:', error.message);
+    }
   });
 
   test('TRACK-01: Deve permitir acesso normal a 5 projetos distintos em 1 hora', async () => {
@@ -106,8 +128,13 @@ describe('Detecção de Anomalias - Testes de Integração', () => {
         .get(`/api/projects/${projectIds[i]}`)
         .set('Authorization', `Bearer ${authToken}`);
       expect(response.status).toBe(200);
+      // Pequeno delay para garantir que o Redis gravou
+      await new Promise(resolve => setTimeout(resolve, 100));
     }
 
+    // Aguardar um pouco mais para garantir que todas as gravações assíncronas foram concluídas
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
     const projectCount = await redisService.redis.scard(`user:${userId}:projects:hour`);
     expect(projectCount).toBe(5);
   });
