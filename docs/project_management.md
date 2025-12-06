@@ -194,22 +194,23 @@ Para permitir rastreabilidade e acompanhamento da evolução da equipe ao longo 
 
 Preencha a tabela abaixo ao final de cada sprint. Valores atuais: Sprints 1–3 preenchidos com avaliações baseadas no conteúdo deste documento; Sprints 4 e 5 deixadas em branco para medição futura.
 
-| Métrica / Sprint | Sprint 1 | Sprint 2 | Sprint 3 (estimado) | Sprint 4 | Sprint 5 |
+| Métrica / Sprint | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 |
 |---|:---:|:---:|:---:|:---:|:---:|
-| Comunicação | 2 | 4 | 5 |  |  |
-| Granularidade das tarefas | 2 | 3 | 3 |  |  |
-| Compreensão do artefato técnico | 2 | 3 | 3 |  |  |
-| Gestão de tempo / pontualidade | 2 | 4 | 3 |  |  |
-| Qualidade da entrega | 3 | 4 | 4 |  |  |
-| Revisão de PR / qualidade de código | 2 | 3 | 3 |  |  |
-| Documentação | 2 | 2 | 3 |  |  |
-| Balanceamento de carga | 2 | 3 | 3 |  |  |
+| Comunicação | 2 | 4 | 5 | 5 |  |
+| Granularidade das tarefas | 2 | 3 | 3 | 4 |  |
+| Compreensão do artefato técnico | 2 | 3 | 3 | 3 |  |
+| Gestão de tempo / pontualidade | 2 | 4 | 3 | 4 |  |
+| Qualidade da entrega | 3 | 4 | 4 | 5 |  |
+| Revisão de PR / qualidade de código | 2 | 3 | 3 | 4 |  |
+| Documentação | 2 | 2 | 3 | 3 |  |
+| Balanceamento de carga | 2 | 3 | 3 | 4 |  |  |
 
 Observações breves sobre preenchimento das notas acima:
 
 - Sprint 1: houve bom alinhamento inicial nas decisões, mas problemas de comunicação, ferramentas e tarefas muito grandes reduziram a capacidade de acompanhamento (por isso notas baixas em Comunicação, Granularidade e Gestão de carga).
 - Sprint 2: melhorias claras em organização e gestão do tempo (notas melhores), ainda com documentação insuficiente e sobrecarga em membros específicos.
 - Sprint 3: realizada. Nesta sprint a equipe consolidou diversas melhorias iniciadas na Sprint 2: a comunicação ficou mais estável, houve sessões técnicas para esclarecer o artefato de simulação (o que elevou a compreensão coletiva) e a divisão de tarefas apresentou melhor equilíbrio. A pontualidade e a qualidade das entregas mantiveram níveis aceitáveis, embora a documentação ainda precise de maior atenção. As notas da tabela refletem essa evolução (Comunicação: 3; Granularidade: 3; Compreensão do artefato: 3; Gestão de tempo: 3; Qualidade: 3–4; Revisão de PR: 3; Documentação: 3; Balanceamento de carga: 3).
+- Sprint 4: realizada. A sprint foi marcada por conquistas técnicas significativas: validação completa de 14 testes de segurança (TNT-03) e conclusão da Simulação de Markov (TNT-01) que comprovou os gargalos operacionais do PMO. A qualidade técnica das entregas atingiu excelência (nota 5), com comunicação e compreensão técnica também em níveis elevados. O ponto fraco identificado foi a percepção do cliente sobre a "abstração" da solução, que motivou o foco em deploy e tangibilização na Sprint 5.
 
 ## 2.1 Sprint 1
 
@@ -303,8 +304,40 @@ Para registrar de forma rastreável os riscos observados durante a Sprint 3, a t
 
 ## 2.4 Sprint 4
 
-_conteúdo_
-**Nota:** Insira informações sobre mudanças realizadas.
+### Pontos Fortes
+
+&emsp;A Sprint 4 consolidou a evolução da equipe em aspectos organizacionais e técnicos. A comunicação melhorou bastante, conseguimos manter todos alinhados sobre o que cada um estava fazendo, o que facilitou muito a coordenação e evitou retrabalho. As reuniões de alinhamento ficaram mais objetivas.
+
+&emsp;Diferente da Sprint 3, onde focamos exclusivamente no requisito não funcional de segurança, nesta sprint conseguimos explorar e estudar a implementação da rastreabilidade também. O esforço dedicado à segurança na sprint anterior nos deu mais liberdade técnica para avançar em outras dimensões, o que trouxe um equilíbrio melhor no desenvolvimento dos componentes arquiteturais.
+
+&emsp;Um ponto importante foi a distribuição do conhecimento sobre segurança: outras pessoas da equipe realizaram mais testes na implementação de segurança, o que ajudou todo mundo a entender melhor o que foi feito e como funciona. Isso reduziu a dependência de membros específicos e garantiu que ninguém ficasse sobrecarregado. O balanceamento de carga foi bem melhor nesta sprint, com tarefas distribuídas de forma mais equilibrada entre os integrantes.
+
+### Pontos Fracos
+
+&emsp;Apesar dos avanços técnicos e organizacionais, ainda enfrentamos um desafio recorrente: **decisões técnicas que não ficam claras para todos do grupo**. Isso dificulta o entendimento coletivo sobre qual é o próximo passo e pode gerar atrasos quando alguém precisa trabalhar em algo que depende de uma decisão que não foi bem comunicada ou documentada.
+
+&emsp;A documentação melhorou em relação às sprints anteriores, mas ainda não está completamente consolidada.
+
+### Sugestões de Melhorias
+
+&emsp;Com base na análise da Sprint 4, recomendamos as seguintes ações:
+
+- **Formalizar o registro de decisões técnicas**: Criar um processo simples onde toda decisão técnica relevante seja documentada em um local centralizado (ex.: ADR ou documento de decisões) e comunicada em reunião de alinhamento. Isso evita que decisões fiquem apenas em conversas individuais ou chats.
+
+- **Criar materiais de demonstração**: Desenvolver scripts de demonstração, vídeos explicativos e guias de uso que facilitem a compreensão do valor entregue pelos stakeholders, especialmente aqueles menos técnicos.
+
+&emsp;Essas ações têm como objetivo resolver o gap entre a excelência técnica já alcançada e a percepção de valor pelo cliente, garantindo que a solução seja não apenas tecnicamente sólida, mas também tangível e validável.
+
+### Análise de Riscos
+
+Para registrar de forma rastreável os riscos observados durante a Sprint 4, a tabela abaixo consolida os principais riscos identificados, sua probabilidade e impacto estimados, ações de mitigação, indicadores para monitoramento e plano de contingência.
+
+| Risco | Probabilidade | Impacto | Ação de Mitigação | Indicadores | Plano de Contingência |
+|---|---:|---:|---|---|---|
+| Decisões técnicas não comunicadas / falta de clareza sobre próximos passos | Média | Médio | Formalizar registro de decisões (ADRs); comunicar decisões em reuniões de alinhamento; manter documento centralizado de decisões técnicas | Decisões apenas em chats individuais; dúvidas recorrentes sobre "o que fazer agora"; atrasos em tarefas dependentes | Criar processo de documentação rápida (template de ADR simplificado); agendar reuniões de alinhamento mais frequentes |
+| Risco de sobrecarga em sprint final (deploy + documentação) | Média | Alto | Planejar Sprint 5 com foco claro em deploy e tangibilização; distribuir tarefas de documentação ao longo da sprint; evitar adicionar novas features | Tarefas concentradas em poucos membros; prazos apertados para deploy | Priorizar apenas itens críticos para deploy; adiar documentação não essencial para pós-projeto se necessário |
+
+&emsp;Os riscos acima foram priorizados com foco em impactos que podem comprometer a continuidade do projeto. 
 
 ## 2.5 Sprint 5
 
