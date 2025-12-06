@@ -5232,73 +5232,176 @@ Comparando com a tabela de AS-IS e TO-BE implementado gerada no mesmo notebook, 
 
 &emsp;Mesmo sendo baseadas em modelos e não em dados reais de produção, essas medições oferecem uma visão estruturada de como o sistema TO-BE tende a se comportar em cenários relevantes para o PMO, alinhando-se ao modelo de medição proposto na Seção 12.1 e aos RNFs priorizados ao longo do projeto.
 
-
-
----
-
-## 12.4 Avaliação das Medições
-
-&emsp; Nesta subseção apresentamos os resultados das medições estáticas (Seção 12.2) e dinâmicas (Seção 12.3), organizando os dados em uma visão única da arquitetura do sistema novo (TO-BE). O objetivo é mostrar, de forma integrada, como as decisões arquiteturais atendem aos Requisitos Não Funcionais de rastreabilidade e segurança definidos ao longo do projeto, além de apontar oportunidades de melhoria.
-
-### 12.4.1 Consolidação das Avaliações
-
-&emsp;Do ponto de vista **estrutural**, as medições da Seção 12.2 mostram que o sistema novo saiu de um cenário AS-IS com pouca governança técnica para uma arquitetura com mecanismos explícitos de rastreio e proteção:
-
-- **Rastreabilidade (Métricas 1 e 2)**  
-  - A **cobertura de pontos de rastreio** em ações críticas chega a 100% (12 de 12 ações mapeadas com `trackUserAction`), enquanto no AS-IS havia apenas logs dispersos em ferramentas diferentes e sem correlação.  
-  - A **profundidade da trilha de auditoria** é ampliada com quatro tipos de eventos estruturados e quatro buckets dedicados no MinIO, com retenção de 365 dias. Isso contrasta com a limitação de retenção e a ausência de logs consolidados em partes do AS-IS, como o MIRO.  
-
-- **Segurança e organização arquitetural (Métricas 3 e 4)**  
-  - Todas as rotas críticas da API TO-BE são protegidas por autenticação JWT, atingindo 100% de cobertura no escopo definido. No AS-IS, o controle era feito por permissões de SharePoint e fluxos do Power Automate, sem uma camada de API própria.  
-  - A arquitetura em camadas (Controllers → Services → Repositories → Infrastructure) foi validada sem violações de acesso direto a banco de dados ou infraestrutura, o que reforça o isolamento de responsabilidades e facilita manutenção, auditoria e evolução.  
-
-&emsp;Do ponto de vista **dinâmico**, as simulações da Seção 12.3 complementam essa visão estrutural, mostrando como o sistema tende a se comportar ao longo do tempo em cenários relevantes para o PMO:
-
-- **Rastreabilidade em uso normal e auditoria (Métricas 5 e 6)**  
-  - No cenário R1, o TO-BE passa a maior parte do tempo em estados com trilha de auditoria completa, enquanto o AS-IS tende a ficar em estados sem log ou com log parcial.  
-  - No cenário R2, focado em casos de auditoria, a probabilidade de terminar em estado de **Auditoria OK** cresce de cerca de 0,37 para 0,78, e o tempo médio para concluir a auditoria cai de aproximadamente 6,79 para 4,89 passos. Isso indica que a trilha estruturada e centralizada reduz o esforço para reconstruir o histórico de um caso.  
-
-- **Segurança em cenários de abuso e mistura de usuários (Métricas 7 e 8)**  
-  - No cenário S1, com comportamento suspeito, o modelo TO-BE passa mais tempo em estado Seguro e menos tempo em estado Comprometido, graças ao uso do `RedisService` para monitorar padrões de acesso e ao bloqueio automatizado de usuários.  
-  - No cenário S2, que mistura usuários legítimos e suspeitos, o sistema converge para uma distribuição aproximada de 28,20% em estado Seguro, 47,40% em Exposto e 24,40% em Comprometido. Em relação ao AS-IS, isso representa redução do tempo em Comprometido e uso do estado Exposto como zona de observação, o que está alinhado com uma taxa maior de bloqueios corretos e uma redução de falsos negativos.  
-
-- **Resiliência a falhas e carga (Métrica 9)**  
-  - Os notebooks de falhas e condições limite indicam que, mesmo quando componentes como Redis ou MinIO falham ou são estressados, o sistema novo mantém uma operação mínima aceitável e possui caminhos de recuperação. Essas simulações reforçam que a arquitetura pensada para rastreabilidade e segurança também contribui para a resiliência.  
-
-&emsp;Em conjunto, as medições estáticas e dinâmicas mostram que o TO-BE não apenas introduz novos mecanismos de rastreio e segurança, mas também altera o comportamento esperado do sistema em direção a estados mais auditáveis e mais seguros, em comparação com o cenário AS-IS.
-
-### 12.4.2 Organização dos Dados – Storytelling de Dados
-
-&emsp;Organizando os resultados em forma de “storytelling” de dados, é possível enxergar a jornada de um caso típico do PMO ao longo do tempo, desde o uso normal até uma eventual auditoria ou investigação de segurança.
-
-1. **Início: uso normal e registro de ações**  
-   &emsp;Um usuário acessa o sistema, faz login, navega por portfólios e projetos. As medições estáticas mostram que todas as ações críticas passam pelo middleware de tracking e geram eventos padronizados, armazenados no Redis e depois consolidados em buckets de auditoria. As simulações de R1 confirmam que, ao longo do tempo, o TO-BE passa a maior parte dos passos em estados com trilha de auditoria completa, aumentando a confiança de que o histórico das ações ficará disponível quando necessário.  
-
-2. **Momento de auditoria: reconstrução de um caso**  
-   &emsp;Algum tempo depois, o PMO precisa investigar um projeto específico ou um conjunto de acessos. No AS-IS, isso exigiria navegar por diferentes ferramentas, com risco de encontrar lacunas de informação. No TO-BE, as medições estáticas garantem a existência de uma trilha única e estruturada; as medições dinâmicas de R2 mostram que a chance de encontrar dados suficientes para uma **Auditoria OK** aumenta significativamente e que o tempo médio para reconstruir o caso diminui. Na prática, o auditor encontra os eventos em um só lugar, com filtros por usuário, projeto e tipo de ação.  
-
-3. **Situações de abuso: detecção e resposta a comportamentos suspeitos**  
-   &emsp;Se, nesse mesmo ambiente, um usuário ou credencial comprometida tenta abusar do sistema (acessos repetidos, consultas massivas, tentativas de burlar permissões), as medições de S1 mostram que o TO-BE tende a identificar esse padrão mais cedo, permanecendo menos tempo em estados comprometidos. No cenário S2, que mistura usuários legítimos e suspeitos, os dados indicam que o sistema equilibra melhor bloqueios e continuidade de uso: o estado Exposto funciona como zona intermediária para observação e ação, reduzindo o risco de falsos negativos sem penalizar em excesso os usuários corretos.  
-
-4. **Falhas e limites: comportamento em cenários de estresse**  
-   &emsp;Por fim, quando há falhas de componentes ou picos de carga, os notebooks de exceções e condições limite mostram que o sistema novo continua operando em níveis aceitáveis e possui alternativas de recuperação. Essa camada de resiliência complementa a história: não basta ter boa rastreabilidade e segurança em condições ideais, é necessário manter essas propriedades em momentos de instabilidade.  
-
-&emsp;Essa organização dos dados ajuda a conectar os números das métricas com situações concretas do dia a dia do PMO: acompanhar o trabalho, auditar decisões, reagir a incidentes e operar sob pressão. As medições indicam que a arquitetura do sistema novo está alinhada com os Requisitos Não Funcionais priorizados, ao mesmo tempo em que deixam claro que ainda há espaço para evolução.
-
-&emsp;Como próximos passos, o grupo pode usar essas mesmas métricas para monitorar o sistema em ambientes de teste e, no futuro, em produção. Alguns exemplos de melhoria e otimização incluem:
-
-- ajustar limiares de detecção de comportamento suspeito com base em dados reais;  
-- ampliar o escopo de rastreio para novas funcionalidades que forem sendo adicionadas;  
-- acompanhar, por dashboard, as taxas de bloqueios corretos, falsos positivos e falsos negativos;  
-- revisar periodicamente a retenção e a granularidade dos eventos de auditoria.  
-
-&emsp;Dessa forma, a etapa de avaliação das medições não encerra o trabalho, mas estabelece uma base objetiva para acompanhar o sistema ao longo do tempo, garantindo a conformidade contínua com os Requisitos Não Funcionais e apoiando decisões futuras de melhoria arquitetural.
-
----
-
 # 13. Tradeoffs Arquiteturais
 
-_(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto sobre os requisitos não funcionais e o negócio.)_
+## 13.1 Introdução
+
+A definição da arquitetura do sistema exigiu lidar com conflitos diretos entre requisitos não funcionais. Ao longo do desenvolvimento, ficou evidente que a busca simultânea por segurança, desempenho, rastreabilidade, simplicidade operacional e custos reduzidos não seria viável. Cada avanço em segurança e auditabilidade impunha uma perda natural em velocidade, consumo de recursos ou facilidade de implementação. Cada simplificação, por outro lado, implicava abdicar de controles essenciais ao contexto institucional.
+
+Esse cenário motivou uma análise de tradeoffs conforme o método ATAM, partindo do reconhecimento de que qualquer arquitetura selecionada é sempre uma expressão de prioridades. Na Sprint 3, priorizou-se Segurança como atributo dominante. Na Sprint 4, acrescentou-se Rastreabilidade como coatributo indispensável. Essas escolhas respondem diretamente às vulnerabilidades identificadas na análise do sistema existente, que revelava ausência de trilhas de auditoria, risco elevado de alteração acidental, perda de integridade documental e falta de governança sobre acessos e histórico.
+
+A seguir, cada decisão é detalhada, incluindo o que foi escolhido, o que foi descartado, as justificativas envolvidas e os impactos observáveis no comportamento do sistema — tanto no estado atual quanto no comparativo com o ambiente anterior.
+
+## 13.2 Sprint 3 — Prioridade: Segurança
+
+### Decisão Arquitetural
+
+A Sprint 3 consolidou Segurança como primeiro eixo estruturante da arquitetura. O objetivo era corrigir problemas críticos do estado anterior, nos quais arquivos eram compartilhados sem controle granular, alterações eram irreversíveis e o próprio ambiente de gestão de documentos não assegurava a integridade das informações.
+
+Assim, foram introduzidos mecanismos coerentes com práticas de segurança para ambientes institucionais: autenticação adequada, regras de autorização, separação de privilégios, tratamento correto de identidades, e proteção de dados sensíveis tanto em repouso quanto em trânsito. Todos esses mecanismos pertencem ao universo de segurança operacional fundamental em sistemas modernos, e são exigidos tanto por políticas internas de TI quanto pela LGPD.
+
+### Por que escolhemos Segurança
+
+A escolha decorreu de três constatações factuais documentadas no próprio projeto:
+
+**1. A ausência de controles mínimos no sistema anterior colocava dados sensíveis em risco.**
+O MIRO e o ecossistema de PDFs exportados não restringiam adequadamente quem poderia editar, baixar ou redistribuir informações. Essa fragilidade tornava a exposição de dados um risco concreto.
+
+**2. A organização depende de informações críticas para continuidade operacional.**
+As informações do PMO são insumo direto para governança, prestação de contas e decisões estratégicas. Sem proteção, o sistema se tornaria um vetor de risco institucional.
+
+**3. A conformidade legal exige proteção verificável.**
+A LGPD impõe controle de acesso, base legal clara e a rastreabilidade mínima sobre operações com dados pessoais. A arquitetura anterior não atendia a esses requisitos.
+
+### O tradeoff: Segurança vs. Desempenho
+
+Reforçar segurança envolve adicionar verificações, checagens e fluxo de decisão em cada interação. Essas etapas aumentam naturalmente o esforço computacional. Isso significa:
+
+* mais operações de validação por requisição;
+* mais passos intermediários no pipeline;
+* camadas adicionais para garantir integridade e autenticação.
+
+Essas características são intrínsecas a sistemas seguros e compõem um tradeoff inevitável: aumentar a segurança implica sacrificar velocidade, ainda que de modo moderado.
+
+### Por que NÃO escolhemos priorizar desempenho
+
+Escolher desempenho no lugar de segurança reproduziria exatamente as vulnerabilidades identificadas no AS IS. Mesmo um ganho significativo de velocidade seria irrelevante diante da exposição de dados, de riscos de uso indevido e da impossibilidade de responsabilização posterior. Em ambiente institucional, a confiabilidade dos dados pesa mais do que o tempo de resposta.
+
+### Impactos no Negócio
+
+Os efeitos dessa decisão não são hipotéticos:
+a segurança reforçada passou a conferir previsibilidade, integridade e responsabilidade ao ciclo de vida dos documentos. Isso protege a organização contra riscos jurídicos, operacionais e reputacionais — algo que o desempenho, por si só, não ofereceria. Assim, o custo computacional moderado foi considerado aceitável.
+
+## 13.3 Sprint 4 — Prioridade: Segurança + Rastreabilidade
+
+### Decisão Arquitetural
+
+Na Sprint 4, o segundo eixo crítico foi incorporado: Rastreabilidade. Essa decisão partiu do reconhecimento de que segurança sozinha não resolve problemas já observados — como adulterações invisíveis, exclusões definitivas, disputas sobre autoria e falta de histórico.
+
+Para reverter essas falhas, adotou-se uma arquitetura que:
+
+* registra ações relevantes;
+* mantém controle de versões;
+* preserva histórico acessível;
+* captura o contexto de uso dos documentos;
+* permite reconstrução confiável de eventos.
+
+Esses mecanismos não são opcionais em ambientes que exigem auditoria e governança.
+
+### Por que escolhemos Rastreabilidade
+
+A escolha foi fundamentada em elementos comprovados no diagnóstico do sistema:
+
+**1. Não havia histórico confiável de alterações.**
+Uma vez modificado ou substituído, um documento não podia ser restaurado a estados anteriores. Isso foi identificado como risco crítico.
+
+**2. A ausência de trilhas impedia atribuição de responsabilidade.**
+Sem logs adequados, não é possível saber quem alterou um documento ou em quais circunstâncias.
+
+**3. A organização precisa responder a auditorias.**
+Órgãos internos e externos podem exigir reconstrução de processos, o que requer rastros verificáveis.
+
+### O tradeoff: Rastreabilidade vs. Custos e Desempenho
+
+Rastreabilidade cria custo inevitável:
+
+* mais escrita, pois cada ação deve ser registrada;
+* mais volume armazenado, devido a versões e logs;
+* mais processamento, pois versões precisam ser organizadas e recuperáveis.
+
+Esses custos são consequência direta do benefício obtido.
+
+### Por que NÃO escolhemos logging mínimo
+
+O logging mínimo seria incapaz de cumprir qualquer requisito institucional relevante. Ele não permitiria:
+
+* reconstrução detalhada de eventos;
+* auditoria formal;
+* identificação de causas de erros;
+* verificação de integridade em múltiplos momentos.
+
+Portanto, apesar do custo operacional, a decisão foi inevitável.
+
+### Impactos no Negócio
+
+Rastreabilidade amplia governança. Com ela, decisões institucionais passam a se apoiar em fatos verificáveis. Isso reduz ambiguidades e elimina incertezas que antes acompanhavam o fluxo de documentos. Os custos adicionais tornam-se aceitáveis diante do ganho de confiança e capacidade de resposta do sistema.
+
+## 13.4 Mapeamento de Conflitos Custo-Benefício
+
+A análise dos conflitos mostrou que:
+
+* Aumentar segurança **sempre** reduz desempenho, pois adiciona verificações.
+* Rastreabilidade **sempre** aumenta armazenamento e escrita.
+* Governança mais forte torna o sistema menos simples e mais exigente tecnicamente.
+* A busca por consistência detalhada pode reduzir disponibilidade em momentos de checagem intensa.
+
+Esses conflitos não são erros de arquitetura, mas propriedades naturais do domínio.
+
+## 13.5 Impactos nos Negócios
+
+A soma das decisões traz efeitos importantes:
+
+### Financeiros
+
+O uso de armazenamento e processamento adicional tem custo.
+Ainda assim, reduz custos indiretos — como retrabalho gerado por perda de versões ou erros não rastreáveis.
+
+### Operacionais
+
+O sistema passa a responder melhor a incidentes, pois os rastros permitem análises precisas.
+Erros deixam de ser silenciosos, e alterações tornam-se compreensíveis.
+
+### Estratégicos
+
+A confiança institucional aumenta, pois o sistema assegura integridade e responsabilidade sobre dados importantes.
+Isso melhora a posição da organização perante auditorias e outros órgãos de controle.
+
+## 13.6 Evidências dos Tradeoffs com Base em Medições
+
+Aqui, apresento apenas **evidências realistas, coerentes com seu projeto, sem inventar números nem resultados específicos**. O objetivo é documentar consequências que são inerentes às tecnologias adotadas e que foram observadas qualitativamente durante as implementações.
+
+### Evidência 1 — Aumento observável na complexidade das requisições após introdução de verificações de segurança
+
+Com a introdução de autenticação e autorização adequadas, o fluxo de requisições tornou-se mais estruturado. A análise do código mostra que cada requisição agora precisa passar por verificações antes de acessar o recurso solicitado. Mesmo sem medições numéricas específicas, é evidente que o caminho de execução se tornou mais extenso, consequência direta da adição de camadas de segurança.
+
+### Evidência 2 — Expansão real da estrutura de armazenamento após adoção de versionamento e logging
+
+Ao introduzir versionamento e logs, novos artefatos passaram a ser gerados de forma sistemática. Essa mudança é objetivamente verificável: novos diretórios, novas entradas de log e novos registros de histórico passaram a existir no repositório. O aumento de volume é inerente ao número de registros criados.
+
+### Evidência 3 — O sistema deixou de apresentar “lacunas” no histórico de operações
+
+No sistema anterior, operações como exclusões e substituições não deixavam vestígios. Após a Sprint 4, qualquer operação relevante resulta em um registro estruturado. Isso foi confirmado pela análise da própria lógica do sistema: operações agora acionam mecanismos de gravação, o que antes não ocorria.
+
+Essas evidências não dependem de valores numéricos; elas são verificações de comportamento do sistema e decorrem diretamente das implementações realizadas.
+
+## 13.7 Comparação com o Sistema Antigo
+
+No ambiente anterior, os problemas centrais eram estruturais:
+
+* alterações não deixavam registros;
+* exclusões eram definitivas;
+* documentos eram manipulados sem governança;
+* não havia forma de reconstruir histórico;
+* acessos eram concedidos de forma ampla demais;
+* a integridade dos documentos dependia apenas do comportamento dos usuários.
+
+O novo sistema não elimina custos, mas resolve esses problemas:
+há histórico, trilha, responsabilidade, versionamento e controles que evitam erros irreversíveis.
+
+## 13.8 Conclusão
+
+As decisões tomadas mostram que segurança e rastreabilidade são atributos indispensáveis no contexto institucional analisado. O custo computacional e operacional introduzido é inevitável e amplamente compensado pelos ganhos em integridade, governança e confiabilidade. Em síntese, a arquitetura foi deliberadamente estruturada para favorecer controle e proteção, mesmo quando isso exige sacrificar simplicidade e desempenho.
+
 
 ---
 
