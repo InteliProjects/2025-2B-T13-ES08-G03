@@ -24,18 +24,30 @@ class RedisConfig {
       return this.client;
     }
 
+    const isTestEnv = process.env.NODE_ENV === 'test';
+
     const options = {
       host: REDIS_HOST,
       port: REDIS_PORT,
       retryDelayOnFailover: 1000,
-      enableReadyCheck: true,
+      enableReadyCheck: !isTestEnv,
       maxRetriesPerRequest: 3,
       lazyConnect: true,
       
-      // Reconnection configuration
+      // Reconnection configuration - limit retries to prevent infinite loops
       retryConnect: function(times) {
+        // Limit to 5 retry attempts in test, 10 in production
+        const maxRetries = isTestEnv ? 5 : 10;
+        if (times > maxRetries) {
+          if (!isTestEnv) {
+            console.error('❌ Redis max reconnection attempts reached, stopping retries');
+          }
+          return null; // Stop retrying
+        }
         const delay = Math.min(times * 50, 2000);
-        console.log(`🔄 Redis reconnection attempt ${times}, delay: ${delay}ms`);
+        if (!isTestEnv) {
+          console.log(`🔄 Redis reconnection attempt ${times}, delay: ${delay}ms`);
+        }
         return delay;
       },
 
@@ -48,37 +60,55 @@ class RedisConfig {
       keepAlive: true,
       
       // Error handling
-      showFriendlyErrorStack: process.env.NODE_ENV === 'development'
+      showFriendlyErrorStack: process.env.NODE_ENV === 'development',
+      
+      // Enable offline queue in test to allow commands to queue when disconnected
+      enableOfflineQueue: true
     };
 
     this.client = new Redis(options);
 
-    // Event listeners
+    // Event listeners - suppress logs in test environment
+    // isTestEnv is already declared above
+    
     this.client.on('connect', () => {
-      console.log('🔄 Redis connecting...');
+      if (!isTestEnv) {
+        console.log('🔄 Redis connecting...');
+      }
     });
 
     this.client.on('ready', () => {
-      console.log('✅ Redis connected and ready');
+      if (!isTestEnv) {
+        console.log('✅ Redis connected and ready');
+      }
       this.isConnected = true;
     });
 
     this.client.on('error', (err) => {
-      console.error('❌ Redis connection error:', err.message);
+      if (!isTestEnv) {
+        console.error('❌ Redis connection error:', err.message);
+      }
       this.isConnected = false;
     });
 
     this.client.on('close', () => {
-      console.log('🔌 Redis connection closed');
+      if (!isTestEnv) {
+        console.log('🔌 Redis connection closed');
+      }
       this.isConnected = false;
     });
 
     this.client.on('reconnecting', (delay) => {
-      console.log(`⏳ Redis reconnecting in ${delay}ms...`);
+      // Suppress reconnection logs in test to avoid noise
+      if (!isTestEnv) {
+        console.log(`⏳ Redis reconnecting in ${delay}ms...`);
+      }
     });
 
     this.client.on('end', () => {
-      console.log('🛑 Redis connection ended');
+      if (!isTestEnv) {
+        console.log('🛑 Redis connection ended');
+      }
       this.isConnected = false;
     });
 
@@ -103,10 +133,19 @@ class RedisConfig {
   async testConnection() {
     try {
       const client = this.getClient();
-      await client.ping();
+      // In test environment, use shorter timeout
+      const timeout = process.env.NODE_ENV === 'test' ? 2000 : 5000;
+      await Promise.race([
+        client.ping(),
+        new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Redis connection timeout')), timeout)
+        )
+      ]);
       return true;
     } catch (error) {
-      console.error('❌ Redis connection test failed:', error.message);
+      if (process.env.NODE_ENV !== 'test') {
+        console.error('❌ Redis connection test failed:', error.message);
+      }
       return false;
     }
   }
@@ -142,11 +181,16 @@ class RedisConfig {
 // Singleton instance
 const redisConfig = new RedisConfig();
 
-// Export Redis client instance
-module.exports = redisConfig.getClient();
+// Get client instance
+const redisClient = redisConfig.getClient();
+
+// Export Redis client instance as default
+const redis = redisClient;
 
 // Export configuration utilities
-module.exports.config = redisConfig;
-module.exports.testConnection = () => redisConfig.testConnection();
-module.exports.disconnect = () => redisConfig.disconnect();
-module.exports.isConnected = () => redisConfig.isRedisConnected();
+redis.config = redisConfig;
+redis.testConnection = () => redisConfig.testConnection();
+redis.disconnect = () => redisConfig.disconnect();
+redis.isConnected = () => redisConfig.isRedisConnected();
+
+module.exports = redis;

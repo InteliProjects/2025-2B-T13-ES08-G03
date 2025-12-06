@@ -1,46 +1,68 @@
 const mongoose = require('mongoose');
 const config = require('./config');
 
-const connectDB = async (retries = 5) => {
+const connectDB = async (retries = null) => {
+  // In test environment, reduce retries and timeouts for faster failure
+  const isTestEnv = process.env.NODE_ENV === 'test';
+  const maxRetries = retries !== null ? retries : (isTestEnv ? 1 : 5);
+  const retryDelay = isTestEnv ? 1000 : 5000;
+  
   try {
     const mongoUri = process.env.MONGODB_URI || config.database.mongoUri;
     
-    console.log('🔄 Attempting MongoDB connection...');
-    console.log('📍 MongoDB URI:', mongoUri.replace(/password/g, '***'));
+    if (!isTestEnv) {
+      console.log('🔄 Attempting MongoDB connection...');
+      console.log('📍 MongoDB URI:', mongoUri.replace(/password/g, '***'));
+    }
     
     const options = {
       maxPoolSize: 10, // Maximum number of connections
-      serverSelectionTimeoutMS: 15000, // Increase timeout to 15 seconds
-      socketTimeoutMS: 45000, // Close sockets after 45 seconds of inactivity
-      connectTimeoutMS: 15000, // Connection timeout
+      serverSelectionTimeoutMS: isTestEnv ? 5000 : 15000, // Faster timeout in tests
+      socketTimeoutMS: isTestEnv ? 10000 : 45000, // Faster socket timeout in tests
+      connectTimeoutMS: isTestEnv ? 5000 : 15000, // Faster connection timeout in tests
     };
 
     const conn = await mongoose.connect(mongoUri, options);
     
-    console.log(`✅ MongoDB Connected: ${conn.connection.host}:${conn.connection.port}`);
-    console.log(`📁 Database: ${conn.connection.name}`);
+    if (!isTestEnv) {
+      console.log(`✅ MongoDB Connected: ${conn.connection.host}:${conn.connection.port}`);
+      console.log(`📁 Database: ${conn.connection.name}`);
+    }
     
-    // Handle connection events
-    mongoose.connection.on('error', (err) => {
-      console.error('❌ MongoDB connection error:', err);
-    });
-    
-    mongoose.connection.on('disconnected', () => {
-      console.log('🔌 MongoDB disconnected');
-    });
+    // Handle connection events (suppress in test)
+    if (!isTestEnv) {
+      mongoose.connection.on('error', (err) => {
+        console.error('❌ MongoDB connection error:', err);
+      });
+      
+      mongoose.connection.on('disconnected', () => {
+        console.log('🔌 MongoDB disconnected');
+      });
 
-    mongoose.connection.on('reconnected', () => {
-      console.log('🔄 MongoDB reconnected');
-    });
+      mongoose.connection.on('reconnected', () => {
+        console.log('🔄 MongoDB reconnected');
+      });
+    }
 
     return conn;
   } catch (error) {
-    console.error(`❌ MongoDB connection failed (attempt ${6 - retries}/${6}):`, error.message);
+    if (!isTestEnv) {
+      console.error(`❌ MongoDB connection failed (attempt ${maxRetries + 1 - (retries || maxRetries)}/${maxRetries + 1}):`, error.message);
+    }
     
-    if (retries > 0) {
-      console.log(`⏳ Retrying in 5 seconds... (${retries} attempts left)`);
-      await new Promise(resolve => setTimeout(resolve, 5000));
-      return connectDB(retries - 1);
+    if ((retries || maxRetries) > 0) {
+      if (!isTestEnv) {
+        console.log(`⏳ Retrying in ${retryDelay / 1000} seconds... (${retries || maxRetries} attempts left)`);
+      }
+      await new Promise(resolve => setTimeout(resolve, retryDelay));
+      return connectDB((retries || maxRetries) - 1);
+    }
+    
+    if (isTestEnv) {
+      const errorMsg = `MongoDB connection failed. Make sure MongoDB is running.\n` +
+        `  Start with: docker compose up -d backend-mongodb\n` +
+        `  Or set MONGODB_URI environment variable.`;
+      throw new Error(errorMsg);
     }
     
     throw error;
@@ -49,11 +71,20 @@ const connectDB = async (retries = 5) => {
 
 const disconnectDB = async () => {
   try {
-    await mongoose.connection.close();
-    console.log('🛑 MongoDB connection closed');
+    if (mongoose.connection.readyState !== 0) { // 0 = disconnected
+      await mongoose.connection.close();
+      if (process.env.NODE_ENV !== 'test') {
+        console.log('🛑 MongoDB connection closed');
+      }
+    }
   } catch (error) {
-    console.error('❌ Error closing MongoDB connection:', error);
-    throw error;
+    if (process.env.NODE_ENV !== 'test') {
+      console.error('❌ Error closing MongoDB connection:', error);
+    }
+    // Don't throw in test environment to avoid masking other errors
+    if (process.env.NODE_ENV !== 'test') {
+      throw error;
+    }
   }
 };
 

@@ -1,6 +1,6 @@
 const express = require('express');
 const { UserController } = require('../Controllers');
-const { authenticateToken } = require('../Middleware/auth');
+const { authenticateToken, requirePMOAdmin } = require('../Middleware/auth');
 const { trackUserAction, checkUserBlocked } = require('../Middleware/tracking');
 
 const router = express.Router();
@@ -10,8 +10,8 @@ const userController = new UserController();
 router.post('/auth/login', userController.authenticateUser);
 
 // CRUD de usuários
-router.post('/', userController.createUser);
-router.get('/', authenticateToken, checkUserBlocked, trackUserAction('LIST_USERS'), userController.getUsers);
+router.post('/', authenticateToken, requirePMOAdmin, userController.createUser);
+router.get('/', authenticateToken, requirePMOAdmin, checkUserBlocked, trackUserAction('LIST_USERS'), userController.getUsers);
 router.get('/statistics', userController.getUserStatistics);
 router.get('/role/:role', userController.getUsersByRole);
 router.get('/:id', authenticateToken, checkUserBlocked, trackUserAction('VIEW_USER'), userController.getUserById);

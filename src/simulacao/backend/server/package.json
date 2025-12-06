@@ -74,6 +74,8 @@
     "collectCoverageFrom": [
       "src/**/*.js",
       "!src/server.js"
-    ]
+    ],
+    "globalSetup": "<rootDir>/tests/setup.js",
+    "globalTeardown": "<rootDir>/tests/teardown.js"
   }
 }

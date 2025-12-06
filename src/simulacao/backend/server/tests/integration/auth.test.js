@@ -7,17 +7,27 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const { redisService } = require('../../src/Middleware/tracking');
 
-jest.setTimeout(30000);
+jest.setTimeout(60000);
 
 describe('Autenticação Segura - Testes de Integração', () => {
   let testUser;
   let userId;
 
   beforeAll(async () => {
-    await connectDB();
+    try {
+      await connectDB();
+    } catch (error) {
+      console.error('❌ Failed to connect to MongoDB. Make sure MongoDB is running.');
+      console.error('   Start MongoDB with: docker compose up -d backend-mongodb');
+      throw error;
+    }
     
     // Limpar usuário anterior se existir
-    await User.deleteOne({ username: 'authtestuser' });
+    try {
+      await User.deleteOne({ username: 'authtestuser' });
+    } catch (error) {
+      // Ignore if user doesn't exist
+    }
     
     // Criar usuário de teste
     // O hook pre-save hasheia o passwordHash automaticamente
@@ -33,13 +43,26 @@ describe('Autenticação Segura - Testes de Integração', () => {
   });
 
   afterAll(async () => {
-    await User.deleteOne({ username: 'authtestuser' });
+    try {
+      await User.deleteOne({ username: 'authtestuser' });
+    } catch (error) {
+      console.warn('Error cleaning up user:', error.message);
+    }
     
     // Fechar conexões
-    if (redisService && redisService.redis) {
-      await redisService.redis.quit();
+    try {
+      if (redisService && redisService.redis && redisService.redis.status !== 'end') {
+        await redisService.redis.quit();
+      }
+    } catch (error) {
+      console.warn('Error closing Redis:', error.message);
     }
-    await disconnectDB();
+    
+    try {
+      await disconnectDB();
+    } catch (error) {
+      console.warn('Error disconnecting DB:', error.message);
+    }
     
     // Forçar saída do Jest
     await new Promise(resolve => setTimeout(resolve, 1000));
