@@ -162,6 +162,10 @@ class ProjectRepository extends BaseRepository {
 
       return project.toSafeObject();
     } catch (error) {
+      // Se o ID não é válido, retornar null em vez de erro
+      if (error.name === 'CastError') {
+        return null;
+      }
       throw new Error(`Erro ao buscar projeto: ${error.message}`);
     }
   }
@@ -180,21 +184,28 @@ class ProjectRepository extends BaseRepository {
     }
 
     // Projeto público
-    if (project.accessControl.isPublic) {
+    if (project.accessControl && project.accessControl.isPublic) {
       return true;
     }
 
-    // Gerente do projeto
-    if (project.managerId._id?.toString() === userId || project.managerId.toString() === userId) {
+    // Gerente do projeto - verificar tanto objeto populado quanto ID direto
+    const managerId = project.managerId?._id?.toString() || project.managerId?.toString() || project.managerId;
+    if (managerId && managerId.toString() === userId.toString()) {
       return true;
     }
 
     // Membro do team
-    const isTeamMember = project.accessControl.team.some(member => {
-      return member._id?.toString() === userId || member.toString() === userId;
-    });
+    if (project.accessControl && project.accessControl.team) {
+      const isTeamMember = project.accessControl.team.some(member => {
+        const memberId = member._id?.toString() || member.toString();
+        return memberId === userId.toString();
+      });
+      if (isTeamMember) {
+        return true;
+      }
+    }
 
-    return isTeamMember;
+    return false;
   }
 
   /**
