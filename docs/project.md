@@ -2020,6 +2020,19 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 
 </div>
 
+<!-- Benefícios entregues: resumo objetivo com evidências -->
+**Benefícios Entregues**
+
+- Rastreabilidade: base unificada de auditoria implementada (logs estruturados, ID de correlação e retenção em MinIO) — permite reconstrução de eventos e auditorias contínuas (ver Seção 5.5.1 e Seção 12.2).  
+- Segurança: controles de autenticação e autorização aplicados (JWT, RBAC; roteiro para MFA) e mecanismos de detecção (tracking/Redis) validados por testes automatizados (ver Seção 5.5.2 e Seção 8.2).  
+- Usabilidade/PLN: entrada de dados estruturada (Modo Estúdio) e protótipo de RAG/chatbot para consultas em linguagem natural, reduzindo tempo de formalização de projetos de horas para 15–30 min em cenários simulados (ver Seção 6.2.3 e Seção 7.3).  
+- Eficiência Operacional: automações e geração automática de documentos (TAP) que estimam redução de esforço manual entre 60–80% nas tarefas do PMO, com impacto estimado de centenas de horas economizadas por mês (ver Seção 2.1 e Seção 4.5).  
+- Disponibilidade e Resiliência: padrões de microserviços, filas assíncronas e health checks que suportam picos e degradam de forma controlada — evidências nas simulações de exceção e limite (Seção 9).  
+- Evidência e Validação: 55 testes automatizados (unit + integração) cobrindo autenticação, auditoria, detecção de anomalias, performance e disponibilidade, todos passando — prova da implementação das táticas Resistir/Detectar (Seção 8.2).  
+- Benefício Financeiro: formação de preço, ROI e payback calculados com base em ganhos de produtividade documentados; projeto com payback estimado em ~11 meses conforme Seção 4.5.7.3.  
+
+Cada item acima possui referência cruzada nas seções indicadas (simulações, testes e orçamento) e pode ser expandido com métricas de medição contínua (dashboards de logs, KPIs de SLA e NPS de usabilidade) conforme roadmap de implantação (Seção 4.4). 
+
 ---
 
 ### 5.4.3 Controles Planejados e Suas Capacidades
