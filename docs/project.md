@@ -1030,6 +1030,57 @@ END FUNCTION
 
 </div>
 
+### Próximos Passos
+
+A seguir estão os aperfeiçoamentos futuros priorizados (Próximos Passos) com descrição sucinta, justificativa, critério de aceite e estimativa de esforço/impacto. A ênfase foi colocada em itens que representam mudanças concretas de valor para o produto; quando pertinente, há uma breve menção ao papel da IA integrada como próximo passo de integração.
+
+1. Observabilidade (Logs, Métricas e Alertas) (Prioridade: Alta)
+- Descrição: Integrar monitoramento centralizado (metrics/tracing/logs), criar dashboards e alertas para indicadores chave (erro, latência, disponibilidade) e estabelecer retenção/rotações. A solução considerará como a futura IA pode consumir sinais operacionais para gerar alertas inteligentes.
+- Justificativa: Detectar e responder a incidentes rapidamente, reduzir MTTR e fornecer dados para análise preditiva.
+- Critério de aceite: Dashboards publicados; alertas configurados para erros críticos; eventos correlacionados com IDs de correlação.
+- Estimativa (esforço/impacto): Médio / Alto.
+
+2. Melhorias de Desempenho e Escalabilidade (Prioridade: Média)
+- Descrição: Identificar gargalos via profiling, otimizar consultas/algoritmos e implementar estratégias de escalonamento (cache, particionamento, auto‑scaling). Considerar pontos onde a IA pode sugerir otimizações baseadas em padrões de uso.
+- Justificativa: Garantir SLA sob carga e preparar o sistema para adoção ampliada pelo cliente.
+- Critério de aceite: Metas de latência (P95) atendidas em testes de carga documentados; planos de escalonamento validados.
+- Estimativa: Alto / Alto.
+
+3. Acessibilidade e Experiência do Usuário (Prioridade: Média)
+- Descrição: Revisar interface e fluxos para conformidade com WCAG, melhorar navegação e UX do chatbot/PLN; integrar a IA conversacional como assistente contextual para guiar usuários e reduzir fricção.
+- Justificativa: Aumentar adoção e satisfação dos stakeholders; reduzir necessidade de suporte manual.
+- Critério de aceite: Checklist WCAG aprovado; testes de usabilidade com feedback positivo; chatbot responde com contexto e fontes.
+- Estimativa: Médio / Médio.
+
+4. Documentação Técnica e de Usuário (Prioridade: Alta)
+- Descrição: Completar documentação do projeto (setup, arquitetura, APIs, guias de contribuição, manual do usuário). Planejar uso da IA para auxiliar na geração inicial de conteúdos (resumos, FAQs), com revisão humana antes de publicação.
+- Justificativa: Facilitar onboarding, manutenção e transferência de conhecimento.
+- Critério de aceite: Documentação revisada por pares disponível no repositório; README de setup executável com passos validados.
+- Estimativa: Médio / Alto.
+
+5. Segurança e Gestão de Dependências (Prioridade: Alta)
+- Descrição: Auditar e corrigir vulnerabilidades, implantar políticas de atualização, hardening e proteção de dados (DRM, DLP). Ao integrar IA, garantir que consultas e geração de relatórios respeitem controles de acesso e não exponham dados sensíveis.
+- Justificativa: Minimizar riscos de segurança e garantir conformidade (LGPD, políticas do cliente).
+- Critério de aceite: Sem vulnerabilidades críticas abertas; processo de atualização documentado; testes de autorização no fluxo de IA.
+- Estimativa: Médio / Alto.
+
+6. IA Integrada ao Sistema (Prioridade: Alta)
+- Descrição: Desenvolver e integrar um Microservice de IA/PLN (RAG) que:
+  - leia e indexe documentos (TAPs, relatórios, anexos);
+  - entenda contexto e gere relatórios automatizados;
+  - responda consultas em linguagem natural com citações de fontes;
+  - auxilie na geração automática de TAPs e validação de dados.
+  A integração será feita como serviço desacoplado via API Gateway, com controle de autorização e logging para rastreabilidade.
+- Justificativa: Entrega ganho operacional direto ao PMO (redução de tarefas manuais, consultas rápidas, geração automatizada de documentos) e melhora substancial da usabilidade/PLN.
+- Critério de aceite: Protótipo RAG funcionando em ambiente de homologação; respostas demonstrando citação de fontes; geração automatizada de rascunhos de TAPs validáveis por usuários; controles de autorização aplicados ao motor IA.
+- Estimativa (esforço/impacto): Médio/Alto (PoC) → Alto/Alto (produção).
+
+7. Planejamento de Releases e Roadmap Operacional (Prioridade: Alta)
+- Descrição: Formalizar roadmap com entregas, prioridades e responsáveis, vinculado a milestones no repositório. Incluir marcos específicos para integração da IA (PoC → Homolog → Produção) e checkpoints de segurança/rastreabilidade.
+- Justificativa: Alinhar expectativas dos stakeholders, priorizar esforços e controlar progresso da integração de IA e demais melhorias.
+- Critério de aceite: Roadmap publicado; milestones vinculadas a issues; marcos de IA e segurança definidos.
+- Estimativa: Baixo / Médio.
+
 ---
 
 ## 4.5. Orçamento e Viabilidade Financeira do Projeto
