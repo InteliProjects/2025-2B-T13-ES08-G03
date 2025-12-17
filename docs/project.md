@@ -5834,6 +5834,9 @@ há histórico, trilha, responsabilidade, versionamento e controles que evitam e
 
 As decisões tomadas mostram que segurança e rastreabilidade são atributos indispensáveis no contexto institucional analisado. O custo computacional e operacional introduzido é inevitável e amplamente compensado pelos ganhos em integridade, governança e confiabilidade. Em síntese, a arquitetura foi deliberadamente estruturada para favorecer controle e proteção, mesmo quando isso exige sacrificar simplicidade e desempenho.
 
+## 13.9 Relação Explícita entre Tradeoffs e Requisitos Conflitantes
+
+Embora os tradeoffs tenham sido apresentados ao longo desta seção, é importante explicitar sua ligação direta com requisitos não funcionais que são, por natureza, conflitantes. Os custos observados em desempenho, simplicidade e operação não decorrem de decisões arbitrárias, mas do choque inevitável entre atributos desejados simultaneamente. Segurança e rastreabilidade exigem controles, validações, persistência de estados intermediários e registros históricos; esses mecanismos entram em tensão direta com requisitos de desempenho, baixo consumo de recursos e facilidade de uso. Da mesma forma, a busca por governança e auditabilidade conflita com a simplicidade arquitetural e com a redução de custos operacionais, pois impõe maior complexidade técnica e estrutural. Assim, cada tradeoff documentado reflete uma escolha consciente de priorização entre requisitos incompatíveis quando levados ao máximo. A arquitetura final não elimina esses conflitos, mas os resolve de forma explícita, assumindo perdas controladas em atributos secundários para garantir o atendimento consistente dos requisitos considerados críticos ao contexto institucional do sistema.
 
 ---
 
