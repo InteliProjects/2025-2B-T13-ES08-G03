@@ -546,25 +546,31 @@ Para mais informações sobre a implementação dos testes, consulte a documenta
 
 ## 🗃 Histórico de lançamentos
 
-- 0.1.0 - 24/10/2024
+- 0.1.0 - 24/10/2025
   - Arquitetura do Sistema Novo - Especificação de Requisitos
   - Arquitetura do Sistema Atual - Visão Negócio (versão 1) (Visão Arquitetural - ISO 10746)
   - Visão Modelo Comportamental (Simulação do Atual)
   - Gestão de Projeto e Configuração
-- 0.2.0 - 07/11/2024
+- 0.2.0 - 07/11/2025
   - Avaliação dos mecanismos utilizados no sistema atual (ATAM)
   - Especificação da solução técnica do sistema novo
   - Simulação do sistema novo
   - Gestão de Projetos Evolutiva
-- 0.3.0 - DD/MM/2024
-  - Artefato
-  - Artefato
-- 0.4.0 - DD/MM/2024
-  - Artefato
-  - Artefato
-- 0.5.0 - DD/MM/2024
-  - Artefato
-  - Artefato
+- 0.3.0 - 19/11/2025
+  - Implementação dos Mecanismos Arquiteturais
+  - Testes automatizados não funcionais
+  - Revisão do Modelo de Simulação do Sistema Novo
+  - Gestão de Projetos Evolutiva
+- 0.4.0 - 05/12/2025
+  - Ajustes de implementação
+  - Evidências de testes não funcionais para ajustes
+  - Medir o sistema novo
+  - Identificar os tradeoffs arquiteturais
+  - Gestão de Projetos Evolutiva e Análise de Viabilidade Financeira
+- 0.5.0 - DD/MM/2025
+  - Arquitetura do Sistema Novo (Storytelling de dados)
+  - Finalização do Projeto no Respositório
+  - Gestão de Projetos Evolutiva e Apresentação Final
 
 ## 📋 Licença/License
 
