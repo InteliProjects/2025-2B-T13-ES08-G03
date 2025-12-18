@@ -196,14 +196,14 @@ Preencha a tabela abaixo ao final de cada sprint. Valores atuais: Sprints 1–3 
 
 | Métrica / Sprint | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 |
 |---|:---:|:---:|:---:|:---:|:---:|
-| Comunicação | 2 | 4 | 5 | 5 |  |
-| Granularidade das tarefas | 2 | 3 | 3 | 4 |  |
-| Compreensão do artefato técnico | 2 | 3 | 3 | 3 |  |
-| Gestão de tempo / pontualidade | 2 | 4 | 3 | 4 |  |
-| Qualidade da entrega | 3 | 4 | 4 | 5 |  |
-| Revisão de PR / qualidade de código | 2 | 3 | 3 | 4 |  |
-| Documentação | 2 | 2 | 3 | 3 |  |
-| Balanceamento de carga | 2 | 3 | 3 | 4 |  |  |
+| Comunicação | 2 | 4 | 5 | 5 | 5 |
+| Granularidade das tarefas | 2 | 3 | 3 | 4 | 5 |
+| Compreensão do artefato técnico | 2 | 3 | 3 | 3 | 4 |
+| Gestão de tempo / pontualidade | 2 | 4 | 3 | 4 | 5 |
+| Qualidade da entrega | 3 | 4 | 4 | 5 | 5 |
+| Revisão de PR / qualidade de código | 2 | 3 | 3 | 4 | 4 |
+| Documentação | 2 | 2 | 3 | 3 | 5 |
+| Balanceamento de carga | 2 | 3 | 3 | 4 | 5 |
 
 Observações breves sobre preenchimento das notas acima:
 
@@ -211,6 +211,7 @@ Observações breves sobre preenchimento das notas acima:
 - Sprint 2: melhorias claras em organização e gestão do tempo (notas melhores), ainda com documentação insuficiente e sobrecarga em membros específicos.
 - Sprint 3: realizada. Nesta sprint a equipe consolidou diversas melhorias iniciadas na Sprint 2: a comunicação ficou mais estável, houve sessões técnicas para esclarecer o artefato de simulação (o que elevou a compreensão coletiva) e a divisão de tarefas apresentou melhor equilíbrio. A pontualidade e a qualidade das entregas mantiveram níveis aceitáveis, embora a documentação ainda precise de maior atenção. As notas da tabela refletem essa evolução (Comunicação: 3; Granularidade: 3; Compreensão do artefato: 3; Gestão de tempo: 3; Qualidade: 3–4; Revisão de PR: 3; Documentação: 3; Balanceamento de carga: 3).
 - Sprint 4: realizada. A sprint foi marcada por conquistas técnicas significativas: validação completa de 14 testes de segurança (TNT-03) e conclusão da Simulação de Markov (TNT-01) que comprovou os gargalos operacionais do PMO. A qualidade técnica das entregas atingiu excelência (nota 5), com comunicação e compreensão técnica também em níveis elevados. O ponto fraco identificado foi a percepção do cliente sobre a "abstração" da solução, que motivou o foco em deploy e tangibilização na Sprint 5.
+- Sprint 5: Nesta etapa final, o grupo atingiu o melhor nível de organização e entrosamento. A comunicação fluiu muito bem e a divisão de tarefas permitiu que todos participassem ativamente da finalização dos artefatos. O foco foi garantir que a documentação estivesse clara e que a apresentação final conseguisse explicar bem o valor técnico e prático do projeto para o Metrô.
 
 ## 2.1 Sprint 1
 
@@ -341,8 +342,39 @@ Para registrar de forma rastreável os riscos observados durante a Sprint 4, a t
 
 ## 2.5 Sprint 5
 
-_conteúdo_
-**Nota:** Insira informações sobre mudanças realizadas.
+Nesta fase de encerramento, o grupo focou em consolidar o que foi desenvolvido e garantir que os resultados ficassem claros para o parceiro. A prioridade foi organizar a documentação de cada etapa para que o entendimento fosse acessível e preparar uma apresentação final bem explicativa.
+
+### Pontos Fortes
+
+* **Evolução da Sinergia e Liderança:** No início do projeto, o grupo enfrentava dificuldades de comunicação, muitas vezes evitando cobrar responsabilidades uns dos outros para evitar desconfortos. Depois da aula de liderança sobre as "5 Disfunções de um Grupo" (Patrick Lencioni), identificamos que nosso erro principal era evitar a responsabilização. Então com uma atividade de *team building*, conseguimos perceber essas falhas e mudar a postura do grupo. Na Sprint 5, essa mudança foi visível: a comunicação funcionou, as responsabilidades foram bem distribuídas e o tempo foi otimizado para a entrega final.
+* **Qualidade dos Registros Técnicos:** O grupo conseguiu compreender melhor as implementações feitas ao longo do módulo e refinou os registros técnicos. Isso ajudou a garantir que a complexidade da simulação de Markov e dos testes de segurança fosse explicada de forma mais simples e organizada no documento de gestão.
+* **Fechamento da Dívida Técnica:** Conseguimos concluir todas as pendências técnicas, incluindo os testes de segurança. A divisão das tarefas permitiu que o grupo entregasse tudo no prazo, sem sobrecarregar membros  nesta reta final.
+
+### Pontos Fracos
+
+* **Dificuldades Técnicas Acumuladas:** Mesmo com o passar do tempo, o grupo ainda sentiu o peso das dificuldades técnicas que apareceram durante o módulo. Como gastamos tempo tentando simplificar e explicar esses pontos complexos para o parceiro, tivemos menos margem para criar funcionalidades extras ou inovações no código final.
+* **Gestão de Documentação Técnica:** Embora o resultado final esteja satisfatório, o grupo ainda sentiu dificuldade em manter um padrão de registro técnico fluido desde o começo, o que exigiu um esforço maior de revisão nesta última etapa para deixar tudo coerente.
+
+### Sugestões de Melhorias (Para Futuros Projetos)
+
+* **Dinâmicas de Grupo no Início:** O grupo avalia que realizar uma atividade de *team building* logo na Sprint 2 seria ideal. Fazer isso logo após identificar os primeiros erros da Sprint 1 ajudaria a corrigir a postura da equipe mais cedo, garantindo um desempenho alto por mais tempo no projeto.
+* **Padronização de Registros:** Adotar um formato fixo e simples para documentar decisões técnicas à medida que elas acontecem, evitando deixar refinamentos maiores para o final de cada ciclo.
+
+### 3. Acompanhamento Final de Riscos
+
+A tabela abaixo apresenta o fechamento dos riscos acompanhados ao longo do projeto e como eles terminaram ao final da Sprint 5:
+
+| Risco Identificado | Origem | Impacto | Status Final | Ação de Fechamento |
+| :--- | :---: | :---: | :---: | :--- |
+| **Decisões não comunicadas** | Sprint 4 | Baixo | **Evitado** | Resolvido com a melhora na comunicação e alinhamentos diários. |
+| **Sobrecarga na entrega final** | Sprint 4 | Médio | **Controlado** | Controlado através da divisão justa de tarefas e foco em documentação. |
+| **Documentação inconsistente** | Sprint 3 | Médio | **Mitigado** | Resolvido com o refinamento final e centralização das informações. |
+| **Falhas na Simulação/Segurança** | Sprint 3 | Baixo | **Resolvido** | Todos os testes e simulações foram concluídos e validados. |
+| **Dificuldade de entendimento técnico** | Sprint 2 | Médio | **Resolvido** | Sanado através de estudos em grupo e melhor detalhamento nos docs. |
+
+### Nota de Encerramento do Módulo
+
+O grupo termina este módulo com uma evoluçãona forma de trabalhar. Demoramos um pouco e precisamos passar por algumas dificuldades para entender como nos comunicar melhor e como dividir as tarefas de um jeito que funcionasse para todos. O aprendizado sobre as disfunções de grupo foi o ponto de virada; entender que precisávamos nos responsabilizar e cobrar uns aos outros nos ajudou a parar de perder tempo e a focar no que importava. No fim, a Sprint 5 reflete um time muito mais maduro, que conseguiu entregar um trabalho técnico sólido e bem documentado, pronto para ser apresentado ao parceiro.
 
 # 3. Análise de Riscos Geral
 
@@ -378,16 +410,36 @@ _conteúdo_
 
 # 4. Análise Post Mortem
 
-_conteúdo_
+&emsp;A análise Post Mortem tem como objetivo refletir sobre o processo de desenvolvimento do projeto, identificando os principais acertos, desafios enfrentados e lições aprendidas durante a execução. Essa prática é útil e nos ajuda a consolidar aprendizados, otimizar futuras iniciativas e fortalecer a capacidade de trabalho em equipe. Ao longo das cinco sprints do projeto Rastros Claros, foram observados pontos positivos, aspectos que exigiram adaptação e oportunidades claras de melhoria que serão apresentadas nas próximas subseções.
 
 ## 4.1 Sucessos do Projeto
 
-_conteúdo_
+&emsp;Ao longo das cinco sprints, a equipe apresentou uma evolução significativa tanto em aspectos técnicos quanto na dinâmica de trabalho em grupo. Houve um progresso visível na comunicação interna, que se fortaleceu sprint após sprint, permitindo decisões mais ágeis e bem alinhadas. A métrica de comunicação evoluiu de 2 na Sprint 1 para 5 nas Sprints 4 e 5, refletindo a maturidade alcançada pela equipe na coordenação de atividades e no compartilhamento de informações.
+
+&emsp;Outro destaque foi a melhoria consistente na qualidade das entregas técnicas. A equipe conseguiu validar completamente 14 testes de segurança (TNT-03), concluir a Simulação de Markov (TNT-01) que comprovou os gargalos operacionais do PMO, e explorar a implementação de rastreabilidade além do foco inicial em segurança. A qualidade da entrega evoluiu de 3 na Sprint 1 para 5 na Sprint 4, demonstrando excelência técnica e comprometimento com os requisitos do projeto.
+
+&emsp;A distribuição do conhecimento e o balanceamento de carga também melhoraram substancialmente. Na Sprint 4, diferentes membros da equipe realizaram testes na implementação de segurança, reduzindo a dependência de membros específicos e garantindo que ninguém ficasse sobrecarregado. O balanceamento de carga evoluiu de 2 na Sprint 1 para 4 na Sprint 4, indicando uma distribuição mais equilibrada das responsabilidades.
+
+&emsp;Por fim, a equipe demonstrou capacidade de adaptação e aprendizado contínuo. As sessões técnicas realizadas para esclarecer artefatos complexos, como a simulação e os testes, foram fundamentais para aumentar a compreensão coletiva. A evolução na granularidade das tarefas (de 2 para 4) e na gestão de tempo (de 2 para 4) refletiu a maturidade organizacional alcançada pelo grupo ao longo do projeto.
 
 ## 4.2 Oportunidades de Melhoria
 
-_conteúdo_
+&emsp;Apesar dos resultados positivos, alguns pontos ao longo do projeto surgiram como desafios que afetaram o andamento de certas entregas. Entre eles, destacou-se a documentação inconsistente e a ausência de registro sistemático de decisões técnicas. A métrica de documentação permaneceu em níveis baixos (2-3) ao longo de todas as sprints, indicando uma área que precisou de maior atenção. Decisões técnicas importantes ficaram apenas em conversas individuais ou chats, dificultando a rastreabilidade e o entendimento coletivo sobre os próximos passos.
+
+&emsp;Outro ponto foi a compreensão inicial de artefatos técnicos complexos. Nas Sprints 2 e 3, o grupo enfrentou dificuldades para compreender plenamente o artefato de simulação e de testes até o início da segunda semana das sprints, o que atrasou a execução de atividades dependentes e exigiu sessões técnicas extras para alinhamento. A métrica de compreensão do artefato técnico permaneceu em 3 durante a maior parte do projeto, sugerindo que um processo mais estruturado de estudo coletivo antes do início da execução teria sido benéfico.
+
+&emsp;Além disso, a qualidade inicial das revisões de PR foi um ponto de atenção, especialmente nas sprints iniciais. A métrica de revisão de PR evoluiu de 2 para 4, mas ainda revelou problemas recorrentes que consumiram tempo na fase de integração. A falta de padronização em checklists de PR (estilo, testes mínimos, descrição) gerou retrabalho e atrasos na conclusão de demandas importantes.
+
+&emsp;Por fim, houve momentos de sobrecarga em membros específicos, especialmente quando tarefas técnicas mais complexas se concentraram em poucas pessoas. Embora essa situação tenha melhorado significativamente nas sprints finais, nas sprints iniciais a distribuição desigual do esforço resultou em períodos de desequilíbrio produtivo que poderiam ter sido evitados com um planejamento mais antecipado.
 
 ## 4.3 Lições Aprendidas
 
-_conteúdo_
+&emsp;Uma das principais lições do projeto foi a necessidade de formalizar o registro de decisões técnicas desde o início. A experiência mostrou que decisões tomadas apenas em conversas individuais ou chats geram atrasos quando alguém precisa trabalhar em algo que depende de uma decisão não bem comunicada ou documentada. A criação de um processo simples onde toda decisão técnica relevante seja documentada em um local centralizado (ex.: ADR ou documento de decisões) e comunicada em reuniões de alinhamento se mostrou essencial para manter a equipe sincronizada.
+
+&emsp;Além disso, a experiência reforçou a relevância de sessões técnicas de alinhamento antes do início da execução de artefatos complexos. Quando bem aplicadas, essas sessões aumentam significativamente a compreensão coletiva, reduzem dúvidas que atrasam a implementação e permitem correções de rota com rapidez. A prática de reservar um período específico de estudo coletivo e esclarecimento de dúvidas, especialmente quando os artefatos são complexos ou inéditos, mostrou-se fundamental para o sucesso das entregas.
+
+&emsp;O projeto atingiu seus objetivos principais, entregando uma proposta arquitetural para uma arquitetura digital segura e tolerante a falhas que atende às necessidades do Metrô de São Paulo. Durante o desenvolvimento, foi possível validar a viabilidade técnica de componentes críticos como segurança (com 14 testes validados), simulação de Markov para identificação de gargalos operacionais, e rastreabilidade. O aumento de alinhamento e cadência na comunicação, a evolução na qualidade das entregas e a capacidade de entregar dentro do prazo com excelência técnica foram conquistas importantes do grupo.
+
+&emsp;Alguns desafios, como a documentação inconsistente, a compreensão inicial de artefatos técnicos complexos e a qualidade inicial das revisões de PR, trouxeram aprendizados relevantes para evoluções futuras. A experiência mostrou que investir tempo em padronização de processos (checklists de PR, templates de documentação, processos de registro de decisões) desde o início do projeto gera retornos significativos em produtividade e qualidade.
+
+&emsp;Por fim, o projeto cumpriu seu propósito, consolidou práticas de gestão de projetos e elevou a maturidade técnica e organizacional do time. Como próximos passos, recomenda-se institucionalizar o registro sistemático de decisões técnicas, manter sessões técnicas de alinhamento para artefatos complexos, padronizar checklists de PR e documentação, e continuar investindo na distribuição equilibrada de conhecimento entre os membros da equipe. Com essas melhorias, o grupo tende a manter o ritmo de excelência técnica alcançado, reduzir variações de entrega e ampliar o impacto das próximas iterações.

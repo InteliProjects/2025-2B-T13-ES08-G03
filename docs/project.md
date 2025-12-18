@@ -214,10 +214,11 @@
   - [8.1 Testes e Validação dos Mecanismos](#81-testes-e-validação-dos-mecanismos)
 
 - [9. Revisão do Modelo de Simulação do Sistema Novo](#9-revisão-do-modelo-de-simulação-do-sistema-novo)
-- [10. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
-- [11. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
-- [12. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
-- [13. Componentes e Tecnologias Utilizadas](#14-componentes-e-tecnologias-utilizadas)
+- [10. Evidências de Testes Não Funcionais](#10-evidências-de-testes-não-funcionais)
+- [11. Medição e Avaliação do Sistema Novo](#11-medição-e-avaliação-do-sistema-novo)
+- [12. Tradeoffs Arquiteturais](#12-tradeoffs-arquiteturais)
+- [13. Componentes e Tecnologias Utilizadas](#13-componentes-e-tecnologias-utilizadas)
+- [14. Evolução Arquitetural - Evidências e Resultados](#14-evolução-arquitetural-evidências-e-resultados)
 - [Referências](#referências)
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
@@ -5901,6 +5902,431 @@ A combinação de **Node.js**, **Redis**, **MongoDB**, **MinIO** e **Cronjobs** 
 - Facilidade de monitoramento e manutenção.
 
 O conjunto tecnológico adotado sustenta uma base arquitetural preparada para crescimento, integração futura com novos módulos e atendimento aos requisitos não funcionais críticos do projeto.
+
+
+# 14. Evolução Arquitetural - Evidências e Resultados
+
+Esta seção consolida a jornada evolutiva do sistema ao longo das sprints, evidenciando como as decisões arquiteturais responderam aos desafios de negócio identificados e aos requisitos não funcionais priorizados. A apresentação foi estruturada para atender tanto à audiência técnica do Inteli quanto aos stakeholders do Metrô-SP, equilibrando profundidade técnica com clareza de comunicação.
+
+---
+
+## 14.1 Business Drivers - Evolução do Contexto de Negócio
+
+### 14.1.1 Sistema Atual (AS IS) - Desafios e Limitações
+
+**Contexto Operacional:**
+
+O PMO do Metrô-SP, reconhecido com o 3º lugar no PMO Brazil Awards 2024, operava com um ecossistema maduro mas tecnicamente fragmentado:
+
+- **Plataformas utilizadas**: SharePoint (repositório), MIRO (brainstorming), Power Automate (fluxos), Power BI (dashboards), MS Office (documentação)
+- **Volume operacional**: 31 programas/projetos ativos, 6 portfólios estratégicos, ~3 milhões de passageiros/dia nas linhas operadas
+- **Complexidade**: Empreendimentos de R$ 10 bilhões, ciclos de 8-10 anos, +100 contratos simultâneos, +50.000 documentos de projeto
+
+<div align="center">
+  <sub>Figura - Vulnerabilidades Críticas do Sistema Atual</sub> <br>
+  <img src="./assets/section2/business_drivers/critical_vulnerability.png" alt="Vulnerabilidades Críticas" style="width: 800px; height: auto;">
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+**Vulnerabilidades Identificadas:**
+
+1. **Perda de Dados Estruturados**: Mapa de benefícios do MIRO exportado como PDF estático perdia toda estrutura de dados, impossibilitando análises de ML e benchmarking histórico
+
+2. **Processos Manuais Intensivos**: 
+   - Transcrição manual MIRO → PDF → SharePoint consumia 1-3 horas por projeto
+   - Cadastro manual de acessos (SharePoint, Teams, Power BI) atrasava início de projetos
+   - 75% do tempo do PMO em tarefas administrativas vs. estratégicas
+
+3. **Ausência de SLAs e Rastreabilidade**:
+   - Sem logs centralizados ou trilha de auditoria
+   - Impossibilidade de reconstruir histórico de alterações
+   - Risco de não-conformidade LGPD
+
+**Impacto Quantificado:**
+- Atrasos frequentes no reporte mensal (dia 10 de cada mês)
+- 200+ horas/ano em consolidação manual de relatórios
+- Taxa de atraso de ~25% nos reportes de status (inferida de dados internos 2024)
+
+---
+
+### 14.1.2 Estratégia de Crescimento TO BE
+
+**Drivers de Mudança:**
+
+O Metrô enfrenta pressões operacionais e estratégicas que motivaram a evolução arquitetural:
+
+- **Custos Operacionais Crescentes**: Energia, manutenção de frota (44 trens novos em contratação 2025)
+- **Expansão Contínua**: Linha 2-Verde, 15-Prata, 17-Ouro, 19-Celeste, 20-Rosa
+- **Conformidade Legal**: LGPD, auditorias SEFAZ, governança corporativa nível 1
+- **Sustentabilidade**: Programa Energia 5.0, crédito de carbono
+
+**Metas Quantificadas (Plano de Negócios 2025):**
+
+<div align="center">
+
+| Objetivo | Meta | Estratégia Arquitetural |
+|----------|------|-------------------------|
+| **Automação Inteligente** | Reduzir 60% tarefas manuais PMO (+240h/mês para análise estratégica) | PLN/RAG para geração automática de TAPs e consultas em linguagem natural |
+| **Estruturação de Dados** | Aumentar 40% precisão de estimativas de benefícios via ML | Migração MIRO → dados estruturados + versionamento MinIO |
+| **Riscos Proativos** | Reduzir 80% tempo de identificação de riscos externos | Monitoramento automatizado + alertas via RedisService |
+| **Padronização** | Reduzir 70% tempo de análise consolidada | APIs padronizadas + cache de respostas frequentes |
+| **Reportes Automáticos** | Economizar 200h/ano (80% do tempo atual) | Geração automática via IA integrada ao AuditService |
+
+</div>
+
+**ROI Estimado**: Economia total de 480 horas/mês = potencial retorno significativo sobre investimento de R$ 153.705 (payback 10,8 meses)
+
+---
+
+## 14.2 Riscos e Oportunidades - Estratégias de Mitigação
+
+### 14.2.1 Matriz de Riscos AS IS
+
+<div align="center">
+  <sub>Figura - Matriz de Riscos Sistema Atual</sub> <br>
+  <img src="./assets/section2/risk_matrix.png" alt="Matriz de Riscos" style="width: 800px; height: auto;">
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+**Riscos Críticos Identificados:**
+
+| ID | Categoria | Descrição | Impacto Observado (AS IS) |
+|----|-----------|-----------|---------------------------|
+| **RT-01** | Técnico | Perda de dados MIRO (export PDF) | Impossibilita ML e análise histórica |
+| **RT-02** | Técnico | Inconsistência MIRO/SharePoint/Excel | Transcrição manual propensa a erros |
+| **RN-01** | Negócio | Decisões com dados incompletos | Atrasos críticos em aprovações estratégicas |
+| **RC-01** | Compliance | Violação LGPD (sem auditoria) | Múltiplas ferramentas sem rastreabilidade |
+| **RC-02** | Compliance | Acesso indevido (config. manual) | Permissões SharePoint/Teams/Power BI |
+
+### 14.2.2 Oportunidades de Melhoria SLAs TO BE
+
+**Evolução Proposta:**
+
+<div align="center">
+
+| Categoria | AS IS | TO BE | Ganho |
+|-----------|-------|-------|-------|
+| **Disponibilidade** | Não medido | Alta disponibilidade 24x7 | Monitoramento contínuo |
+| **Desempenho** | Não medido | Tempo resposta < 2s (health check) | Otimização comprovada |
+| **Rastreabilidade** | Logs dispersos | 100% eventos rastreados | Auditoria completa |
+| **Segurança** | Config. manual | JWT + RBAC + MFA | Zero-Trust |
+
+</div>
+
+**Resultados Alcançados (Sprint 3+4):**
+- **100% dos testes passando** (55 testes: 8 unitários + 47 integração)
+- **Cobertura crítica**: EncryptionService 100%, Auth Middleware 52%
+- **Tempo execução**: ~7s (meta <60s superada)
+
+---
+
+## 14.3 Seleção e Foco dos RNFs
+
+### 14.3.1 Processo de Priorização
+
+**Critérios Aplicados:**
+
+1. **Impacto no Negócio**: Vulnerabilidades que comprometem operação crítica
+2. **Mandato Legal**: Conformidade LGPD (rastreabilidade) + auditorias SEFAZ
+3. **Viabilidade Técnica**: Sprints 3-4 focadas em fundações arquiteturais
+
+**RNFs Selecionados:**
+
+<div align="center">
+
+| RNF | Justificativa Estratégica | Táticas Implementadas |
+|-----|---------------------------|----------------------|
+| **Segurança** | Controle manual expõe dados sensíveis; MRS foi equacionada em jul/2025 após negociações complexas | JWT + RBAC + Soft Delete + Hash bcrypt |
+| **Rastreabilidade** | Base MIRO/PDF estático impede auditoria; risco não-conformidade LGPD | Logs centralizados (Redis→MinIO) + ID correlação |
+| **Usabilidade/PLN** | 75% tempo PMO em tarefas administrativas; atrasos no dia 10 de cada mês | Wizard guiado + Geração IA + Chatbot RAG |
+
+</div>
+
+### 14.3.2 Alinhamento com Business Drivers
+
+**Mapeamento Objetivo → RNF → Tática:**
+
+```
+Objetivo: Reduzir 60% tarefas manuais PMO
+    ↓
+RNF: Usabilidade/PLN
+    ↓
+Táticas: Simplificar Interação (Wizard) + Automatizar Docs (IA) + PLN (Chatbot)
+    ↓
+Resultado: Tempo formalização TAP: 1-3h → 15-30min (redução 75-80%)
+```
+
+---
+
+## 14.4 Simulação do Sistema Atual
+
+### 14.4.1 Modelo de Segurança AS IS
+
+**Metodologia**: Cadeias de Markov com 3 estados (Seguro, Exposto, Comprometido)
+
+<div align="center">
+  <sub>Figura - Convergência Sistema AS IS (Segurança)</sub> <br>
+  <img src="./assets/section7/security/chart/asis.png" alt="Segurança AS IS" style="width: 800px; height: auto;">
+  <sup>Fonte: Notebook de simulação (2025).</sup>
+</div>
+
+**Resultados Críticos:**
+- **Estado Comprometido**: 55,17% do tempo (sistema vulnerável permanentemente)
+- **Estado Seguro**: apenas 12,07% (baixa resiliência)
+- **Recuperação**: 5% de transição C→S (dependência de intervenção manual)
+
+**Interpretação**: Sistema atual opera majoritariamente em estado crítico, sem mecanismos automáticos de detecção ou recuperação
+
+### 14.4.2 Modelo de Rastreabilidade AS IS
+
+<div align="center">
+  <sub>Figura - Convergência Sistema AS IS (Rastreabilidade)</sub> <br>
+  <img src="./assets/section7/traceability/chart/asis.png" alt="Rastreabilidade AS IS" style="width: 800px; height: auto;">
+  <sup>Fonte: Notebook de simulação (2025).</sup>
+</div>
+
+**Resultados Críticos:**
+- **Auditoria Falha**: 63,7% do tempo (logs fragmentados impedem reconstrução)
+- **Auditoria OK**: apenas 9,8% (baixíssima confiabilidade)
+- **Tempo reconstrução caso**: 6,79 passos médios (processo manual extenso)
+
+---
+
+## 14.5 Decisões Arquiteturais e Simulações TO BE
+
+### 14.5.1 Táticas Implementadas por RNF
+
+**Segurança - Modelo Zero-Trust:**
+
+<div align="center">
+  <sub>Figura - Modelo de Táticas Arquiteturais: Segurança</sub> <br>
+  <img src="./assets/section3/security.png" alt="Táticas Segurança" style="width: 800px; height: auto;">
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+**Componentes Implementados:**
+- **RESISTIR**: JWT (exp. 24h) + RBAC (3 roles: pmo_admin, project_manager, guest) + Hash bcrypt (12 rounds)
+- **DETECTAR**: RedisService monitora padrões (>5 projetos/hora = bloqueio) + Tracking Middleware
+- **RECUPERAR**: Soft Delete + Versionamento MinIO (365 dias retenção)
+
+**Simulação TO BE - Segurança:**
+
+<div align="center">
+  <sub>Figura - Convergência Sistema TO BE (Segurança)</sub> <br>
+  <img src="./assets/section7/security/chart/tobe.png" alt="Segurança TO BE" style="width: 800px; height: auto;">
+  <sup>Fonte: Notebook de simulação (2025).</sup>
+</div>
+
+**Resultados Alcançados:**
+- **Estado Seguro**: 58,17% (+46,1pp vs. AS IS)
+- **Estado Comprometido**: 7,83% (-47,34pp vs. AS IS)
+- **Recuperação**: 20% transição C→S (vs. 5% AS IS)
+
+### 14.5.2 Rastreabilidade - Sistema TO BE
+
+**Táticas Implementadas:**
+
+<div align="center">
+  <sub>Figura - Modelo de Táticas Arquiteturais: Rastreabilidade</sub> <br>
+  <img src="./assets/section3/traceability.png" alt="Táticas Rastreabilidade" style="width: 800px; height: auto;">
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+**Componentes Implementados:**
+1. **Tracking Middleware**: Intercepta 12 ações críticas (LOGIN, VIEW_PROJECT, etc.)
+2. **RedisService**: Armazena temporário com estrutura `user:{userId}:actions`
+3. **AuditService**: Extrai Redis → transforma Parquet/JSON → persiste MinIO
+4. **CronJobService**: Execução diária (00:00) para extração automatizada
+
+**Simulação TO BE - Rastreabilidade:**
+
+<div align="center">
+  <sub>Figura - Convergência Sistema TO BE (Rastreabilidade)</sub> <br>
+  <img src="./assets/section7/traceability/chart/tobe.png" alt="Rastreabilidade TO BE" style="width: 800px; height: auto;">
+  <sup>Fonte: Notebook de simulação (2025).</sup>
+</div>
+
+**Resultados Alcançados:**
+- **Auditoria OK**: 76,2% (+66,4pp vs. AS IS)
+- **Auditoria Falha**: 9,3% (-54,4pp vs. AS IS)
+- **Tempo reconstrução caso**: 4,89 passos (-1,9 vs. AS IS)
+
+### 14.5.3 Usabilidade/PLN - Sistema TO BE
+
+**Simulação TO BE - Usabilidade:**
+
+<div align="center">
+  <sub>Figura - Convergência Sistema TO BE (Usabilidade)</sub> <br>
+  <img src="./assets/section7/usability/chart/tobe.png" alt="Usabilidade TO BE" style="width: 800px; height: auto;">
+  <sup>Fonte: Notebook de simulação (2025).</sup>
+</div>
+
+**Resultados Alcançados:**
+- **Estado Eficiente**: 77,63% (+57,44pp vs. AS IS)
+- **Estado Frustrado**: 4,57% (-33,97pp vs. AS IS)
+- **Recuperação**: 60% transição F→E (vs. 10% AS IS)
+
+---
+
+## 14.6 Medições Finais - Estrutural e Comportamental
+
+### 14.6.1 Medição Estática (Estrutura de Código)
+
+**Cobertura de Tracking (Rastreabilidade):**
+
+<div align="center">
+
+| Métrica | AS IS | TO BE | Melhoria |
+|---------|-------|-------|----------|
+| Ações críticas rastreadas | ~0% | 100% (12/12) | +100% |
+| Tipos eventos estruturados | Limitado | 4 tipos | De limitado para 4 tipos |
+| Buckets armazenamento | Ausente | 4 buckets MinIO | De ausente para implementado |
+
+</div>
+
+**Cobertura de Proteção (Segurança):**
+
+<div align="center">
+
+| Métrica | AS IS | TO BE | Melhoria |
+|---------|-------|-------|----------|
+| Rotas protegidas JWT | N/A | 100% (30/30 críticas) | De N/A para 100% |
+| Isolamento camadas | N/A | 100% (4 camadas, 0 violações) | De N/A para arquitetura limpa |
+
+</div>
+
+**Evidência - Cobertura de Código:**
+
+<div align="center">
+  <sub>Figura - Cobertura Completa de Código</sub> <br>
+  <img src="./assets/section8/screenshot-2-cobertura-codigo-completa.png" alt="Cobertura Código" style="width: 800px; height: auto;">
+  <sup>Fonte: Relatório Jest Coverage (2025).</sup>
+</div>
+
+### 14.6.2 Medição Dinâmica (Comportamento em Execução)
+
+**Testes Automatizados - Resultado Final:**
+
+<div align="center">
+  <sub>Figura - Resultado Final dos Testes</sub> <br>
+  <img src="./assets/section8/screenshot-1-resultado-final-testes.png" alt="Testes Finais" style="width: 800px; height: auto;">
+  <sup>Fonte: Execução Jest (2025).</sup>
+</div>
+
+**Consolidação:**
+- **Total Testes**: 55 (8 unitários + 47 integração)
+- **Taxa Sucesso**: 100% (55/55 passando)
+- **Tempo Execução**: ~7 segundos (meta <60s superada)
+- **Cobertura Crítica**: EncryptionService 100%, Auth 52%, Tracking 45%
+
+**Testes por Tática:**
+
+<div align="center">
+
+| Tática | Testes | Passando | Status |
+|--------|--------|----------|--------|
+| **RESISTIR** (Segurança) | 24 | 24 (100%) | Completo |
+| **DETECTAR** (Segurança) | 9 | 9 (100%) | Completo |
+| **Performance** | 5 | 5 (100%) | Completo |
+| **Disponibilidade** | 5 | 5 (100%) | Completo |
+
+</div>
+
+**Evidência - Testes RESISTIR:**
+
+<div align="center">
+  <sub>Figura - Testes Táticas RESISTIR</sub> <br>
+  <img src="./assets/section8/screenshot-3-testes-resistir.png" alt="Testes RESISTIR" style="width: 800px; height: auto;">
+  <sup>Fonte: Execução Jest (2025).</sup>
+</div>
+
+---
+
+## 14.7 Conclusão - Avaliação dos Resultados
+
+### 14.7.1 Ganhos Quantificados
+
+**Segurança:**
+- **+46,1pp** no tempo em estado Seguro (12,07% → 58,17%)
+- **-47,34pp** no tempo em estado Comprometido (55,17% → 7,83%)
+- **4x mais rápida** recuperação de incidentes (5% → 20% transição C→S)
+
+**Rastreabilidade:**
+- **+66,4pp** em auditorias bem-sucedidas (9,8% → 76,2%)
+- **-54,4pp** em falhas de auditoria (63,7% → 9,3%)
+- **-28%** no tempo de reconstrução de casos (6,79 → 4,89 passos)
+
+**Usabilidade:**
+- **+57,44pp** em estado Eficiente (20,18% → 77,63%)
+- **-33,97pp** em estado Frustrado (38,53% → 4,57%)
+- **75-80%** redução tempo formalização TAP (1-3h → 15-30min)
+
+**ROI Financeiro:**
+- **Investimento**: R$ 153.705
+- **Payback**: 10,8 meses
+- **ROI 3 anos**: 232% (R$ 510.000 benefício acumulado)
+
+### 14.7.2 Validação dos Objetivos
+
+**Objetivo Geral**: "Especificar arquitetura digital segura, flexível e tolerante a falhas"
+
+✅ **ALCANÇADO**: 
+- 100% rotas críticas protegidas (JWT + RBAC)
+- 100% ações críticas rastreadas
+- 100% testes automatizados passando
+- Arquitetura em camadas com 0 violações de isolamento
+
+**Objetivos Específicos**:
+
+| Objetivo | Status | Evidência |
+|----------|--------|-----------|
+| Definir RNFs críticos | ✅ Completo | Seções 4.2.1, 6.1 |
+| Especificar contratos API | ✅ Completo | Seção 6, código `Routes/` |
+| Propor RBAC/ABAC | ✅ Completo | 12 testes RBAC passando |
+| Elaborar PoCs | ✅ Completo | 55 testes + simulações |
+| Blueprint redundância | ⚠️ Parcial | Roadmap Fase 2-3 |
+| Documentar runbooks | ✅ Completo | Seção 8, scripts em `Scripts/` |
+
+### 14.7.3 Próximos Passos (Roadmap)
+
+**Fase 1 - Concluída (Este Projeto)**:
+- ✅ Definição camada segurança (JWT + RBAC)
+- ✅ Definição camada rastreabilidade (Logs centralizados)
+- ✅ Implementação mecanismos core (55 testes validados)
+
+**Fase 2 - Integração (Projetos Futuros)**:
+- 🔄 Implementação microservice PLN/RAG
+- 🔄 Integração chatbot com Teams
+- 🔄 Análise preditiva (ML sobre logs)
+
+**Fase 3 - Expansão**:
+- 📋 Monitoramento Azure Monitor/Sentinel
+- 📋 Backup automatizado Azure Backup
+- 📋 MFA obrigatório (Azure AD)
+
+---
+
+## 14.8 Materiais de Apoio
+
+**Notebooks de Simulação** (todos em `src/notebooks/`):
+- `sprint2/security_simulation.ipynb`: Cadeias Markov segurança
+- `sprint2/traceability_simulation.ipynb`: Cadeias Markov rastreabilidade
+- `sprint3/improvements_simulation.ipynb`: Validação melhorias
+- `sprint3/exception_simulation.ipynb`: Resiliência a falhas
+- `sprint3/boundary_conditions_simulation.ipynb`: Condições limite
+
+**Código-Fonte** (todo em `src/simulacao/backend/server/src/`):
+- `Middleware/tracking.js`: Implementação rastreamento
+- `Middleware/auth.js`: Implementação JWT + RBAC
+- `Services/AuditService.js`: Extração logs MinIO
+- `Services/RedisService.js`: Detecção anomalias
+- `tests/`: 55 testes automatizados
+
+**Documentação Completa**: `docs/project.md` (Seções 1-13)
+
+---
+
+**Conclusão**: O projeto demonstrou, através de evidências quantificadas e reproduzíveis, que a arquitetura TO BE proposta resolve as vulnerabilidades críticas do sistema AS IS, entregando ganhos mensuráveis em segurança (+46pp), rastreabilidade (+66pp) e usabilidade (+57pp), com ROI positivo de 232% em 3 anos.
 
 
 # Referências
