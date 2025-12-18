@@ -153,7 +153,7 @@
   - [2.3 Sprint 3](#21-sprint-3)
   - [2.4 Sprint 4](#21-sprint-4)
   - [2.5 Sprint 5](#21-sprint-5)
-- [3. Análise de Riscos](#3-análise-de-riscos)
+- [3. Análise de Riscos Geral](#3-análise-de-riscos-geral)
   - [3.1 Riscos identificados](#31-riscos-identificados)
   - [3.2 Mitigação de Riscos](#32-mitigação-de-riscos)
 - [4. Análise Post Mortem](#4-análise-post-mortem)
