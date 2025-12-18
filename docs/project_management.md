@@ -196,14 +196,14 @@ Preencha a tabela abaixo ao final de cada sprint. Valores atuais: Sprints 1–3 
 
 | Métrica / Sprint | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 |
 |---|:---:|:---:|:---:|:---:|:---:|
-| Comunicação | 2 | 4 | 5 | 5 |  |
-| Granularidade das tarefas | 2 | 3 | 3 | 4 |  |
-| Compreensão do artefato técnico | 2 | 3 | 3 | 3 |  |
-| Gestão de tempo / pontualidade | 2 | 4 | 3 | 4 |  |
-| Qualidade da entrega | 3 | 4 | 4 | 5 |  |
-| Revisão de PR / qualidade de código | 2 | 3 | 3 | 4 |  |
-| Documentação | 2 | 2 | 3 | 3 |  |
-| Balanceamento de carga | 2 | 3 | 3 | 4 |  |  |
+| Comunicação | 2 | 4 | 5 | 5 | 5 |
+| Granularidade das tarefas | 2 | 3 | 3 | 4 | 5 |
+| Compreensão do artefato técnico | 2 | 3 | 3 | 3 | 4 |
+| Gestão de tempo / pontualidade | 2 | 4 | 3 | 4 | 5 |
+| Qualidade da entrega | 3 | 4 | 4 | 5 | 5 |
+| Revisão de PR / qualidade de código | 2 | 3 | 3 | 4 | 4 |
+| Documentação | 2 | 2 | 3 | 3 | 5 |
+| Balanceamento de carga | 2 | 3 | 3 | 4 | 5 |
 
 Observações breves sobre preenchimento das notas acima:
 
@@ -211,6 +211,7 @@ Observações breves sobre preenchimento das notas acima:
 - Sprint 2: melhorias claras em organização e gestão do tempo (notas melhores), ainda com documentação insuficiente e sobrecarga em membros específicos.
 - Sprint 3: realizada. Nesta sprint a equipe consolidou diversas melhorias iniciadas na Sprint 2: a comunicação ficou mais estável, houve sessões técnicas para esclarecer o artefato de simulação (o que elevou a compreensão coletiva) e a divisão de tarefas apresentou melhor equilíbrio. A pontualidade e a qualidade das entregas mantiveram níveis aceitáveis, embora a documentação ainda precise de maior atenção. As notas da tabela refletem essa evolução (Comunicação: 3; Granularidade: 3; Compreensão do artefato: 3; Gestão de tempo: 3; Qualidade: 3–4; Revisão de PR: 3; Documentação: 3; Balanceamento de carga: 3).
 - Sprint 4: realizada. A sprint foi marcada por conquistas técnicas significativas: validação completa de 14 testes de segurança (TNT-03) e conclusão da Simulação de Markov (TNT-01) que comprovou os gargalos operacionais do PMO. A qualidade técnica das entregas atingiu excelência (nota 5), com comunicação e compreensão técnica também em níveis elevados. O ponto fraco identificado foi a percepção do cliente sobre a "abstração" da solução, que motivou o foco em deploy e tangibilização na Sprint 5.
+- Sprint 5: Nesta etapa final, o grupo atingiu o melhor nível de organização e entrosamento. A comunicação fluiu muito bem e a divisão de tarefas permitiu que todos participassem ativamente da finalização dos artefatos. O foco foi garantir que a documentação estivesse clara e que a apresentação final conseguisse explicar bem o valor técnico e prático do projeto para o Metrô.
 
 ## 2.1 Sprint 1
 
@@ -341,8 +342,39 @@ Para registrar de forma rastreável os riscos observados durante a Sprint 4, a t
 
 ## 2.5 Sprint 5
 
-_conteúdo_
-**Nota:** Insira informações sobre mudanças realizadas.
+Nesta fase de encerramento, o grupo focou em consolidar o que foi desenvolvido e garantir que os resultados ficassem claros para o parceiro. A prioridade foi organizar a documentação de cada etapa para que o entendimento fosse acessível e preparar uma apresentação final bem explicativa.
+
+### Pontos Fortes
+
+* **Evolução da Sinergia e Liderança:** No início do projeto, o grupo enfrentava dificuldades de comunicação, muitas vezes evitando cobrar responsabilidades uns dos outros para evitar desconfortos. Depois da aula de liderança sobre as "5 Disfunções de um Grupo" (Patrick Lencioni), identificamos que nosso erro principal era evitar a responsabilização. Então com uma atividade de *team building*, conseguimos perceber essas falhas e mudar a postura do grupo. Na Sprint 5, essa mudança foi visível: a comunicação funcionou, as responsabilidades foram bem distribuídas e o tempo foi otimizado para a entrega final.
+* **Qualidade dos Registros Técnicos:** O grupo conseguiu compreender melhor as implementações feitas ao longo do módulo e refinou os registros técnicos. Isso ajudou a garantir que a complexidade da simulação de Markov e dos testes de segurança fosse explicada de forma mais simples e organizada no documento de gestão.
+* **Fechamento da Dívida Técnica:** Conseguimos concluir todas as pendências técnicas, incluindo os testes de segurança. A divisão das tarefas permitiu que o grupo entregasse tudo no prazo, sem sobrecarregar membros  nesta reta final.
+
+### Pontos Fracos
+
+* **Dificuldades Técnicas Acumuladas:** Mesmo com o passar do tempo, o grupo ainda sentiu o peso das dificuldades técnicas que apareceram durante o módulo. Como gastamos tempo tentando simplificar e explicar esses pontos complexos para o parceiro, tivemos menos margem para criar funcionalidades extras ou inovações no código final.
+* **Gestão de Documentação Técnica:** Embora o resultado final esteja satisfatório, o grupo ainda sentiu dificuldade em manter um padrão de registro técnico fluido desde o começo, o que exigiu um esforço maior de revisão nesta última etapa para deixar tudo coerente.
+
+### Sugestões de Melhorias (Para Futuros Projetos)
+
+* **Dinâmicas de Grupo no Início:** O grupo avalia que realizar uma atividade de *team building* logo na Sprint 2 seria ideal. Fazer isso logo após identificar os primeiros erros da Sprint 1 ajudaria a corrigir a postura da equipe mais cedo, garantindo um desempenho alto por mais tempo no projeto.
+* **Padronização de Registros:** Adotar um formato fixo e simples para documentar decisões técnicas à medida que elas acontecem, evitando deixar refinamentos maiores para o final de cada ciclo.
+
+### 3. Acompanhamento Final de Riscos
+
+A tabela abaixo apresenta o fechamento dos riscos acompanhados ao longo do projeto e como eles terminaram ao final da Sprint 5:
+
+| Risco Identificado | Origem | Impacto | Status Final | Ação de Fechamento |
+| :--- | :---: | :---: | :---: | :--- |
+| **Decisões não comunicadas** | Sprint 4 | Baixo | **Evitado** | Resolvido com a melhora na comunicação e alinhamentos diários. |
+| **Sobrecarga na entrega final** | Sprint 4 | Médio | **Controlado** | Controlado através da divisão justa de tarefas e foco em documentação. |
+| **Documentação inconsistente** | Sprint 3 | Médio | **Mitigado** | Resolvido com o refinamento final e centralização das informações. |
+| **Falhas na Simulação/Segurança** | Sprint 3 | Baixo | **Resolvido** | Todos os testes e simulações foram concluídos e validados. |
+| **Dificuldade de entendimento técnico** | Sprint 2 | Médio | **Resolvido** | Sanado através de estudos em grupo e melhor detalhamento nos docs. |
+
+### Nota de Encerramento do Módulo
+
+O grupo termina este módulo com uma evoluçãona forma de trabalhar. Demoramos um pouco e precisamos passar por algumas dificuldades para entender como nos comunicar melhor e como dividir as tarefas de um jeito que funcionasse para todos. O aprendizado sobre as disfunções de grupo foi o ponto de virada; entender que precisávamos nos responsabilizar e cobrar uns aos outros nos ajudou a parar de perder tempo e a focar no que importava. No fim, a Sprint 5 reflete um time muito mais maduro, que conseguiu entregar um trabalho técnico sólido e bem documentado, pronto para ser apresentado ao parceiro.
 
 # 3. Análise de Riscos Geral
 
