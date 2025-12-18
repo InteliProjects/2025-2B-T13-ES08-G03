@@ -218,7 +218,7 @@
 - [11. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
 - [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
 - [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
-- [14. [A construir]](#14-a-construir)
+- [14. Componentes e Tecnologias Utilizadas](#14-componentes-e-tecnologias-utilizadas)
 - [Referências](#referências)
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
@@ -5840,9 +5840,66 @@ Embora os tradeoffs tenham sido apresentados ao longo desta seção, é importan
 
 ---
 
-# 14. [A construir]
+# 14. Componentes e Tecnologias Utilizadas
 
-_(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
+A definição dos componentes e tecnologias do sistema foi orientada pela necessidade de **escalabilidade**, **tolerância a falhas**, **desacoplamento arquitetural** e **eficiência operacional**, em consonância com os requisitos não funcionais críticos identificados (desempenho, rastreabilidade, disponibilidade e segurança). As tecnologias selecionadas priorizam maturidade de mercado, integração entre componentes e suporte a arquiteturas distribuídas.
+
+## 14.1 Backend – Node.js
+
+O **Node.js** foi adotado como base do backend por seu modelo de execução assíncrono e orientado a eventos, que favorece aplicações com alto volume de operações de I/O e integração entre múltiplos serviços. Sua arquitetura *non-blocking* permite lidar de forma eficiente com requisições concorrentes, processamento de eventos e comunicação com sistemas externos.
+
+Além disso, o ecossistema consolidado de bibliotecas e frameworks reduz o esforço de implementação, facilita a manutenção e acelera a evolução da solução, atendendo à necessidade de entregas incrementais do projeto.
+
+## 14.2 Cache e Mensageria Leve – Redis
+
+O **Redis** é utilizado como componente de cache em memória e mecanismo de apoio à performance do sistema. Sua adoção visa:
+
+- Reduzir latência em consultas frequentes.
+- Diminuir carga sobre bancos de dados persistentes.
+- Apoiar controle de sessões, *rate limiting* e filas leves.
+
+O Redis contribui diretamente para os requisitos de **desempenho** e **escalabilidade**, além de auxiliar na prevenção de falhas em cascata ao desacoplar componentes críticos do sistema.
+
+## 14.3 Banco de Dados Não Relacional – MongoDB
+
+O **MongoDB** foi escolhido para armazenamento de dados semiestruturados e documentos, especialmente aqueles com esquemas flexíveis ou sujeitos a evolução frequente. Seu modelo orientado a documentos facilita:
+
+- Persistência de dados heterogêneos.
+- Evolução incremental do modelo de dados sem migrações complexas.
+- Alta performance em leituras e escritas distribuídas.
+
+Essa escolha é coerente com cenários em que a estrutura dos dados pode variar ao longo do tempo, apoiando a adaptabilidade do sistema sem comprometer a escalabilidade.
+
+## 14.4 Armazenamento de Objetos – MinIO
+
+O **MinIO** é utilizado como solução de armazenamento de objetos compatível com o padrão S3, sendo responsável pelo gerenciamento de arquivos, documentos e artefatos digitais do sistema. Sua adoção oferece:
+
+- Armazenamento escalável e desacoplado do backend.
+- Controle de versionamento e políticas de retenção.
+- Facilidade de integração com serviços de processamento e auditoria.
+
+O uso do MinIO reforça os requisitos de **durabilidade**, **recuperação de falhas** e **rastreabilidade**, permitindo controle preciso sobre documentos e ativos digitais.
+
+## 14.5 Agendamento de Tarefas – Cronjob
+
+Os **Cronjobs** são empregados para execução de tarefas agendadas e rotinas automáticas, como:
+
+- Processamentos periódicos.
+- Limpeza e manutenção de dados.
+- Sincronizações e verificações programadas.
+
+Esse mecanismo garante previsibilidade operacional e reduz dependência de execução manual, contribuindo para a **confiabilidade** e **automação dos processos internos** do sistema.
+
+## 14.6 Integração dos Componentes
+
+A combinação de **Node.js**, **Redis**, **MongoDB**, **MinIO** e **Cronjobs** resulta em uma arquitetura modular e desacoplada, onde cada componente atende a uma responsabilidade específica. Essa separação favorece:
+
+- Evolução independente dos serviços.
+- Isolamento de falhas e degradação graciosa.
+- Facilidade de monitoramento e manutenção.
+
+O conjunto tecnológico adotado sustenta uma base arquitetural preparada para crescimento, integração futura com novos módulos e atendimento aos requisitos não funcionais críticos do projeto.
+
 
 # Referências
 
