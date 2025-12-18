@@ -214,11 +214,11 @@
   - [8.1 Testes e Validação dos Mecanismos](#81-testes-e-validação-dos-mecanismos)
 
 - [9. Revisão do Modelo de Simulação do Sistema Novo](#9-revisão-do-modelo-de-simulação-do-sistema-novo)
-- [10. Ajustes na Implementação](#10-ajustes-na-implementação)
-- [11. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
-- [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
-- [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
-- [14. [A construir]](#14-a-construir)
+- [10. Evidências de Testes Não Funcionais](#10-evidências-de-testes-não-funcionais)
+- [11. Medição e Avaliação do Sistema Novo](#11-medição-e-avaliação-do-sistema-novo)
+- [12. Tradeoffs Arquiteturais](#12-tradeoffs-arquiteturais)
+- [13. Componentes e Tecnologias Utilizadas](#13-componentes-e-tecnologias-utilizadas)
+- [14. Evolução Arquitetural - Evidências e Resultados](#14-evolução-arquitetural---evidências-e-resultados)
 - [Referências](#referências)
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
@@ -1029,6 +1029,57 @@ END FUNCTION
 | **Fase 3 (Expansão)**                       | **Análise Preditiva e Simulação de Portfólio:** Utilizar **Machine Learning** no Agente de IA para simular portfólios e monitorar riscos externos, consolidando a arquitetura como um _hub_ de decisão estratégica. |
 
 </div>
+
+### Próximos Passos
+
+A seguir estão os aperfeiçoamentos futuros priorizados (Próximos Passos) com descrição sucinta, justificativa, critério de aceite e estimativa de esforço/impacto. A ênfase foi colocada em itens que representam mudanças concretas de valor para o produto; quando pertinente, há uma breve menção ao papel da IA integrada como próximo passo de integração.
+
+1. Observabilidade (Logs, Métricas e Alertas) (Prioridade: Alta)
+- Descrição: Integrar monitoramento centralizado (metrics/tracing/logs), criar dashboards e alertas para indicadores chave (erro, latência, disponibilidade) e estabelecer retenção/rotações. A solução considerará como a futura IA pode consumir sinais operacionais para gerar alertas inteligentes.
+- Justificativa: Detectar e responder a incidentes rapidamente, reduzir MTTR e fornecer dados para análise preditiva.
+- Critério de aceite: Dashboards publicados; alertas configurados para erros críticos; eventos correlacionados com IDs de correlação.
+- Estimativa (esforço/impacto): Médio / Alto.
+
+2. Melhorias de Desempenho e Escalabilidade (Prioridade: Média)
+- Descrição: Identificar gargalos via profiling, otimizar consultas/algoritmos e implementar estratégias de escalonamento (cache, particionamento, auto‑scaling). Considerar pontos onde a IA pode sugerir otimizações baseadas em padrões de uso.
+- Justificativa: Garantir SLA sob carga e preparar o sistema para adoção ampliada pelo cliente.
+- Critério de aceite: Metas de latência (P95) atendidas em testes de carga documentados; planos de escalonamento validados.
+- Estimativa: Alto / Alto.
+
+3. Acessibilidade e Experiência do Usuário (Prioridade: Média)
+- Descrição: Revisar interface e fluxos para conformidade com WCAG, melhorar navegação e UX do chatbot/PLN; integrar a IA conversacional como assistente contextual para guiar usuários e reduzir fricção.
+- Justificativa: Aumentar adoção e satisfação dos stakeholders; reduzir necessidade de suporte manual.
+- Critério de aceite: Checklist WCAG aprovado; testes de usabilidade com feedback positivo; chatbot responde com contexto e fontes.
+- Estimativa: Médio / Médio.
+
+4. Documentação Técnica e de Usuário (Prioridade: Alta)
+- Descrição: Completar documentação do projeto (setup, arquitetura, APIs, guias de contribuição, manual do usuário). Planejar uso da IA para auxiliar na geração inicial de conteúdos (resumos, FAQs), com revisão humana antes de publicação.
+- Justificativa: Facilitar onboarding, manutenção e transferência de conhecimento.
+- Critério de aceite: Documentação revisada por pares disponível no repositório; README de setup executável com passos validados.
+- Estimativa: Médio / Alto.
+
+5. Segurança e Gestão de Dependências (Prioridade: Alta)
+- Descrição: Auditar e corrigir vulnerabilidades, implantar políticas de atualização, hardening e proteção de dados (DRM, DLP). Ao integrar IA, garantir que consultas e geração de relatórios respeitem controles de acesso e não exponham dados sensíveis.
+- Justificativa: Minimizar riscos de segurança e garantir conformidade (LGPD, políticas do cliente).
+- Critério de aceite: Sem vulnerabilidades críticas abertas; processo de atualização documentado; testes de autorização no fluxo de IA.
+- Estimativa: Médio / Alto.
+
+6. IA Integrada ao Sistema (Prioridade: Alta)
+- Descrição: Desenvolver e integrar um Microservice de IA/PLN (RAG) que:
+  - leia e indexe documentos (TAPs, relatórios, anexos);
+  - entenda contexto e gere relatórios automatizados;
+  - responda consultas em linguagem natural com citações de fontes;
+  - auxilie na geração automática de TAPs e validação de dados.
+  A integração será feita como serviço desacoplado via API Gateway, com controle de autorização e logging para rastreabilidade.
+- Justificativa: Entrega ganho operacional direto ao PMO (redução de tarefas manuais, consultas rápidas, geração automatizada de documentos) e melhora substancial da usabilidade/PLN.
+- Critério de aceite: Protótipo RAG funcionando em ambiente de homologação; respostas demonstrando citação de fontes; geração automatizada de rascunhos de TAPs validáveis por usuários; controles de autorização aplicados ao motor IA.
+- Estimativa (esforço/impacto): Médio/Alto (PoC) → Alto/Alto (produção).
+
+7. Planejamento de Releases e Roadmap Operacional (Prioridade: Alta)
+- Descrição: Formalizar roadmap com entregas, prioridades e responsáveis, vinculado a milestones no repositório. Incluir marcos específicos para integração da IA (PoC → Homolog → Produção) e checkpoints de segurança/rastreabilidade.
+- Justificativa: Alinhar expectativas dos stakeholders, priorizar esforços e controlar progresso da integração de IA e demais melhorias.
+- Critério de aceite: Roadmap publicado; milestones vinculadas a issues; marcos de IA e segurança definidos.
+- Estimativa: Baixo / Médio.
 
 ---
 
@@ -2019,6 +2070,19 @@ Esta seção consolida os três Requisitos Não Funcionais (RNFs) críticos na v
 | **Usabilidade/PLN** | • Liberação de 70% do tempo do PMO para atividades de maior valor<br>• Aceleração do ciclo de tomada de decisão | • Acesso instantâneo e autoatendimento para todos os stakeholders<br>• Redução drástica de erros manuais | • Aumento da capacidade analítica e estratégica do PMO<br>• Promoção de uma cultura orientada a dados em toda a organização |
 
 </div>
+
+<!-- Benefícios entregues: resumo objetivo com evidências -->
+**Benefícios Entregues**
+
+- Rastreabilidade: base unificada de auditoria implementada (logs estruturados, ID de correlação e retenção em MinIO) — permite reconstrução de eventos e auditorias contínuas (ver Seção 5.5.1 e Seção 12.2).  
+- Segurança: controles de autenticação e autorização aplicados (JWT, RBAC; roteiro para MFA) e mecanismos de detecção (tracking/Redis) validados por testes automatizados (ver Seção 5.5.2 e Seção 8.2).  
+- Usabilidade/PLN: entrada de dados estruturada (Modo Estúdio) e protótipo de RAG/chatbot para consultas em linguagem natural, reduzindo tempo de formalização de projetos de horas para 15–30 min em cenários simulados (ver Seção 6.2.3 e Seção 7.3).  
+- Eficiência Operacional: automações e geração automática de documentos (TAP) que estimam redução de esforço manual entre 60–80% nas tarefas do PMO, com impacto estimado de centenas de horas economizadas por mês (ver Seção 2.1 e Seção 4.5).  
+- Disponibilidade e Resiliência: padrões de microserviços, filas assíncronas e health checks que suportam picos e degradam de forma controlada — evidências nas simulações de exceção e limite (Seção 9).  
+- Evidência e Validação: 55 testes automatizados (unit + integração) cobrindo autenticação, auditoria, detecção de anomalias, performance e disponibilidade, todos passando — prova da implementação das táticas Resistir/Detectar (Seção 8.2).  
+- Benefício Financeiro: formação de preço, ROI e payback calculados com base em ganhos de produtividade documentados; projeto com payback estimado em ~11 meses conforme Seção 4.5.7.3.  
+
+Cada item acima possui referência cruzada nas seções indicadas (simulações, testes e orçamento) e pode ser expandido com métricas de medição contínua (dashboards de logs, KPIs de SLA e NPS de usabilidade) conforme roadmap de implantação (Seção 4.4). 
 
 ---
 
@@ -4567,23 +4631,18 @@ Essa avaliação mostra que os testes reduziram riscos lógicos em 70%, mas dest
 &emsp;Para consulta detalhada da implementação e reprodução dos resultados apresentados, o script completo de simulação encontra-se disponível no notebook de simulação de condições de contorno.
 
 ---
-# 10. Ajustes na Implementação
 
-_(Liste os ajustes realizados após os testes, indicando melhorias, critérios de aceitação e evidências no repositório.)_
-
----
-
-# 11. Evidências de Testes Não Funcionais
+# 10. Evidências de Testes Não Funcionais
 
 &emsp;Esta seção apresenta a implementação e análise dos testes automatizados voltados para avaliar os Requisitos Não Funcionais (RNFs) definidos, complementando os testes já documentados na Seção 8. Os testes aqui apresentados foram desenvolvidos para validar mecanismos adicionais de segurança, disponibilidade, performance e autorização.
 
-## 11.1 Implementação dos Testes Automatizados
+## 10.1 Implementação dos Testes Automatizados
 
 &emsp;Esta seção complementa a Seção 8.2 com detalhes adicionais sobre os testes implementados. Para uma visão completa e atualizada dos resultados, consulte a [Seção 8.2 - Documentação dos Testes Não Funcionais](#82-documentação-dos-testes-não-funcionais).
 
 &emsp;Foram implementados **55 testes automatizados** no total, organizados em 10 suítes de testes, cobrindo os Requisitos Não Funcionais (RNFs) de Segurança, Rastreabilidade, Performance e Disponibilidade.
 
-### 11.1.1 Estrutura e Organização dos Testes
+### 10.1.1 Estrutura e Organização dos Testes
 
 &emsp;Os testes automatizados estão organizados em uma estrutura clara e organizada para garantir a compreensão e manutenção futura:
 
@@ -4603,7 +4662,7 @@ tests/
     └── availability-resilience.test.js # Testes de disponibilidade (NOVO)
 ```
 
-### 11.1.2 Testes Adicionais Implementados
+### 10.1.2 Testes Adicionais Implementados
 
 &emsp;Os testes adicionais implementados (além dos 19 iniciais documentados na Seção 8.2.1) totalizam **36 novos testes** organizados em 4 suítes de testes, cobrindo os seguintes RNFs:
 
@@ -4721,7 +4780,7 @@ tests/
 
 **RNF Validado:** Disponibilidade
 
-### 11.1.3 Documentação dos Códigos
+### 10.1.3 Documentação dos Códigos
 
 &emsp;Todos os códigos de teste foram documentados seguindo boas práticas:
 
@@ -4730,7 +4789,7 @@ tests/
 - **Organização lógica**: Testes agrupados por funcionalidade e tipo (unitário/integração)
 - **Setup e teardown**: Hooks `beforeAll` e `afterAll` para preparação e limpeza adequadas
 
-### 11.1.4 Versionamento no Repositório
+### 10.1.4 Versionamento no Repositório
 
 &emsp;Todos os códigos de teste estão versionados no repositório git, conforme especificado. A estrutura inclui:
 
@@ -4741,11 +4800,11 @@ tests/
 
 ---
 
-## 11.2 Análise dos Registros de Testes Automatizados
+## 10.2 Análise dos Registros de Testes Automatizados
 
 &emsp;Nesta etapa, os resultados dos testes automatizados foram avaliados, permitindo a identificação de problemas e aferição da conformidade com os RNFs estabelecidos.
 
-### 11.2.1 Metodologia de Coleta
+### 10.2.1 Metodologia de Coleta
 
 &emsp;Os resultados dos testes automatizados foram coletados através da execução da suíte completa utilizando Jest como framework de testes. A coleta foi realizada de forma automatizada e os resultados foram registrados em formato estruturado.
 
@@ -4761,7 +4820,7 @@ cd src/simulacao/backend/server
 npm test
 ```
 
-### 11.2.2 Resultados Consolidados
+### 10.2.2 Resultados Consolidados
 
 <div align="center">
 
@@ -4780,7 +4839,7 @@ npm test
 
 </div>
 
-### 11.2.3 Resultados por Categoria de Teste
+### 10.2.3 Resultados por Categoria de Teste
 
 #### Testes Unitários (100% de sucesso)
 
@@ -4812,7 +4871,7 @@ npm test
 
 </div>
 
-### 11.2.4 Análise Detalhada por RNF
+### 10.2.4 Análise Detalhada por RNF
 
 #### Segurança - Validação de Senhas
 
@@ -4861,7 +4920,7 @@ npm test
 
 **Conclusão:** O sistema demonstra alta disponibilidade e resiliência, lidando adequadamente com requisições malformadas e rotas inexistentes, sempre retornando respostas apropriadas.
 
-### 11.2.5 Gráficos e Dashboards
+### 10.2.5 Gráficos e Dashboards
 
 #### Taxa de Sucesso por Categoria
 
@@ -4895,7 +4954,7 @@ Performance:            ██████████████████�
 RBAC:                   ████████████████████ 100%
 ```
 
-### 11.2.6 Identificação de Problemas e Necessidades de Ajuste
+### 10.2.6 Identificação de Problemas e Necessidades de Ajuste
 
 #### Problemas Corrigidos
 
@@ -4923,7 +4982,7 @@ Todos os problemas identificados anteriormente foram corrigidos:
 - Correção nos testes de tracking para aguardar gravação assíncrona no Redis
 - Ajuste nos testes RBAC para aceitar 403 ou 404 como resposta válida para projetos privados
 
-### 11.2.7 Conformidade com RNFs
+### 10.2.7 Conformidade com RNFs
 
 <div align="center">
 
@@ -4939,7 +4998,7 @@ Todos os problemas identificados anteriormente foram corrigidos:
 
 </div>
 
-### 11.2.8 Conclusões e Recomendações
+### 10.2.8 Conclusões e Recomendações
 
 **Pontos Fortes:**
 - **100% dos testes passando**: Todos os 55 testes automatizados estão funcionando corretamente
@@ -4965,15 +5024,15 @@ Os testes automatizados demonstram que **todos os mecanismos arquiteturais imple
 
 ---
 
-# 12. Medição e Avaliação do Sistema Novo
+# 11. Medição e Avaliação do Sistema Novo
 
 Esta seção apresenta o modelo de medição e os resultados das avaliações estruturais e comportamentais que comprovam o aprimoramento arquitetural obtido na implementação do sistema novo (TO-BE) em relação ao sistema atual (AS-IS). O foco está nos Requisitos Não Funcionais (RNFs) críticos de Rastreabilidade e Segurança, que foram identificados como vulnerabilidades centrais filtrados na Sprint 3.
 
-## 12.1 Modelo de Medição
+## 11.1 Modelo de Medição
 
 &emsp;O modelo de medição foi desenvolvido para avaliar quantitativamente a efetividade dos mecanismos arquiteturais implementados no sistema novo, comparando-os com o estado anterior (AS-IS) e validando o atendimento aos RNFs de Rastreabilidade e Segurança.
 
-### 12.1.1 Escopo da Medição
+### 11.1.1 Escopo da Medição
 
 &emsp;O escopo da medição está alinhado com os mecanismos implementados na arquitetura TO-BE e focado nos RNFs críticos identificados durante o diagnóstico do sistema atual:
 
@@ -5006,7 +5065,7 @@ Esta seção apresenta o modelo de medição e os resultados das avaliações es
 - RNF Rastreabilidade (Seção 6.2.1): Cenários de "Alteração sem registro completo", "Consulta excessiva ou suspeita" e "Falha de recuperação de contrato"
 - RNF Segurança (Seção 6.2.2): Cenários de "Exclusão de dados (Maliciosa ou Acidental)" e "Acesso Não Autorizado (Externo)"
 
-### 12.1.2 Metodologia de Comparação AS-IS vs TO-BE
+### 11.1.2 Metodologia de Comparação AS-IS vs TO-BE
 
 &emsp;A comparação entre o sistema atual (AS-IS) e o sistema novo (TO-BE) apresenta um desafio metodológico: o AS-IS não possui código-fonte implementado da mesma forma que o TO-BE, sendo baseado em ferramentas externas (SharePoint, MIRO, Power Automate) sem controle direto sobre seus mecanismos internos.
 
@@ -5064,7 +5123,7 @@ O TO-BE será medido através de:
 
 &emsp;Esta metodologia permite uma comparação estruturada e defensável, mesmo quando o AS-IS não possui implementação de código mensurável, focando na demonstração de melhoria arquitetural através da implementação de mecanismos que antes não existiam ou eram limitados.
 
-### 12.1.3 Métricas Escolhidas – Visão Geral
+### 11.1.3 Métricas Escolhidas – Visão Geral
 
 &emsp;As métricas foram selecionadas para avaliar tanto a estrutura arquitetural (medição estática) quanto o comportamento em execução (medição dinâmica) do sistema. A tabela a seguir apresenta a visão geral das métricas por dimensão:
 
@@ -5164,7 +5223,7 @@ O TO-BE será medido através de:
 - Evidências: Logs de falhas, contagem de eventos perdidos ou corrompidos, indicadores de indisponibilidade temporária, métricas coletadas dos notebooks de simulação.
 
 
-### 12.1.4 Fontes de Dados e Coleta de Registros
+### 11.1.4 Fontes de Dados e Coleta de Registros
 
 &emsp;A coleta de dados para as medições estruturais e comportamentais utiliza múltiplas fontes, garantindo que os resultados sejam baseados em evidências concretas do sistema implementado.
 
@@ -5257,11 +5316,11 @@ O TO-BE será medido através de:
 
 ---
 
-## 12.2 Medição Estática (Estrutural)
+## 11.2 Medição Estática (Estrutural)
 
 &emsp;A medição estática avalia a estrutura arquitetural do sistema, analisando como os mecanismos de rastreabilidade e segurança estão implementados no código-fonte.
 
-### 12.2.1 Estrutura para Rastreabilidade
+### 11.2.1 Estrutura para Rastreabilidade
 
 &emsp;A arquitetura TO-BE implementa rastreabilidade através de um fluxo estruturado: Request → Middleware de Tracking → Redis → AuditService → MinIO. Cada camada tem responsabilidade específica na captura, armazenamento temporário e persistência de longo prazo dos eventos de auditoria.
 
@@ -5346,7 +5405,7 @@ O TO-BE será medido através de:
 - `timestamp`: Data e hora da ação (ISO 8601)
 - `extractedAt`: Timestamp da extração para o MinIO
 
-### 12.2.2 Estrutura para Segurança
+### 11.2.2 Estrutura para Segurança
 
 &emsp;A arquitetura TO-BE implementa segurança baseada em Zero-Trust através de autenticação JWT obrigatória e detecção automática de comportamento suspeito.
 
@@ -5426,7 +5485,7 @@ O TO-BE será medido através de:
 - Violações de isolamento: 0 (nenhuma violação encontrada)
 - Isolamento de responsabilidades: 100% (arquitetura respeita separação de camadas)
 
-### 12.2.3 Comparação AS-IS vs TO-BE (Visão Estrutural)
+### 11.2.3 Comparação AS-IS vs TO-BE (Visão Estrutural)
 
 &emsp;A comparação estrutural demonstra a evolução arquitetural do sistema, mostrando a implementação de mecanismos que não existiam no AS-IS ou eram limitados.
 
@@ -5456,7 +5515,7 @@ O TO-BE será medido através de:
 
 - TO-BE: API própria com autenticação JWT obrigatória em todas as rotas críticas. Detecção automática de comportamento suspeito (RedisService monitora padrões e bloqueia automaticamente). Arquitetura em camadas com isolamento de responsabilidades.
 
-### 12.2.4 Conclusão da Medição Estática
+### 11.2.4 Conclusão da Medição Estática
 
 &emsp;A medição estática demonstra que a arquitetura TO-BE implementa mecanismos estruturais de rastreabilidade e segurança que não existiam no AS-IS ou eram extremamente limitados.
 
@@ -5474,13 +5533,13 @@ O TO-BE será medido através de:
 
 ---
 
-## 12.3 Medição Dinâmica do Sistema Novo
+## 11.3 Medição Dinâmica do Sistema Novo
 
 &emsp;Esta subseção apresenta como o grupo utilizou os notebooks de simulação desenvolvidos ao longo das Sprints para medir, de forma dinâmica, o comportamento do sistema novo (TO-BE) em comparação ao cenário atual (AS-IS). O foco está nas métricas dinâmicas definidas na Seção 12.1 (Métricas 5 a 9), com ênfase nos RNFs de Rastreabilidade e Segurança.
 
 &emsp;Como não há código diretamente executável para o AS-IS, a comparação é feita a partir de modelos de simulação baseados em Cadeias de Markov. Esses modelos aproximam, de forma controlada, como o sistema atual e o sistema novo se comportam em situações de uso normal, investigação de auditoria, tentativas de abuso e falhas de infraestrutura. A seguir, descrevemos quatro cenários principais de medição dinâmica e os notebooks utilizados em cada um.
 
-### 12.3.1 Cenário R1 – Uso normal com rastreio (Rastreabilidade)
+### 11.3.1 Cenário R1 – Uso normal com rastreio (Rastreabilidade)
 
 **Objetivo do cenário**  
 Avaliar como o sistema TO-BE registra, ao longo do tempo, as ações de uso normal (login, navegação em portfólios e projetos), em comparação com o AS-IS. O cenário está associado principalmente à **Métrica 5 – Completeness da trilha de auditoria**.
@@ -5502,7 +5561,7 @@ Nas simulações, o sistema AS-IS tende a permanecer mais tempo em estados sem l
 
 &emsp;Do ponto de vista de medição dinâmica, esse comportamento indica que, em cenários de uso normal, a **completude da trilha de auditoria (Métrica 5)** aumenta de forma consistente no TO-BE. O sistema novo gera registros suficientes para responder quem acessou, o que fez e quando, sem depender de buscas manuais em diferentes ferramentas.
 
-### 12.3.2 Cenário R2 – Caso de auditoria e reconstrução de histórico
+### 11.3.2 Cenário R2 – Caso de auditoria e reconstrução de histórico
 
 **Objetivo do cenário**  
 Acompanhar como seria a reconstrução de um caso de auditoria (por exemplo, investigar o histórico de um projeto específico), comparando o esforço necessário no AS-IS e no TO-BE. Este cenário está ligado principalmente à **Métrica 6 – Tempo para reconstrução de caso de auditoria**, mas também reutiliza a visão de completude da trilha.
@@ -5525,7 +5584,7 @@ Em termos práticos, isso significa que o **tempo e o esforço para reconstruir 
 
 &emsp;Mesmo sendo uma simulação, esse cenário aproxima a experiência real do PMO quando precisa responder perguntas como “quem alterou este projeto?” ou “quando este acesso ocorreu?”.
 
-### 12.3.3 Cenário S1 – Comportamento suspeito e tentativa de ataque (Segurança)
+### 11.3.3 Cenário S1 – Comportamento suspeito e tentativa de ataque (Segurança)
 
 **Objetivo do cenário**  
 Observar como o sistema se comporta em situações de comportamento suspeito (por exemplo, acesso repetido a muitos projetos em pouco tempo), comparando a probabilidade de ficar em estado seguro, exposto ou comprometido no AS-IS e no TO-BE. Este cenário está ligado principalmente às **Métricas 7 e 9**:
@@ -5554,7 +5613,7 @@ As simulações mostram que, no AS-IS, o sistema passa mais tempo em estados exp
 - o **tempo de detecção de comportamento suspeito (Métrica 7)** diminui no TO-BE, pois o sistema reage assim que padrões anômalos aparecem;
 - a dependência de serviços como Redis e MinIO é usada a favor da **resiliência (Métrica 9)**, já que o sistema consegue registrar e reagir a tentativas de ataque enquanto esses componentes estão disponíveis.
 
-### 12.3.4 Cenário S2 – Usuários legítimos e suspeitos misturados
+### 11.3.4 Cenário S2 – Usuários legítimos e suspeitos misturados
 
 **Objetivo do cenário**  
 Analisar como o sistema se comporta quando há, ao mesmo tempo, usuários legítimos e comportamentos suspeitos, avaliando o equilíbrio entre bloquear o que é de fato arriscado e não atrapalhar o uso normal. Este cenário está ligado principalmente à **Métrica 8 – Taxa de bloqueios corretos e taxa de falsos positivos/negativos**.
@@ -5583,7 +5642,7 @@ Comparando com a tabela de AS-IS e TO-BE implementado gerada no mesmo notebook, 
 
 &emsp;Na prática, isso significa que o TO-BE tem mais condições de proteger o ambiente sem interromper o trabalho normal do PMO, o que é coerente com os objetivos de segurança definidos na Seção 4.2.
 
-### 12.3.5 Complemento: falhas e condições limite como parte da medição dinâmica
+### 11.3.5 Complemento: falhas e condições limite como parte da medição dinâmica
 
 &emsp;Além dos quatro cenários principais descritos acima, o grupo utilizou dois notebooks adicionais para avaliar o comportamento dinâmico do sistema novo em situações de falha e de carga extrema:
 
@@ -5600,9 +5659,9 @@ Comparando com a tabela de AS-IS e TO-BE implementado gerada no mesmo notebook, 
 
 &emsp;Mesmo sendo baseadas em modelos e não em dados reais de produção, essas medições oferecem uma visão estruturada de como o sistema TO-BE tende a se comportar em cenários relevantes para o PMO, alinhando-se ao modelo de medição proposto na Seção 12.1 e aos RNFs priorizados ao longo do projeto.
 
-# 13. Tradeoffs Arquiteturais
+# 12. Tradeoffs Arquiteturais
 
-## 13.1 Introdução
+## 12.1 Introdução
 
 A definição da arquitetura do sistema exigiu lidar com conflitos diretos entre requisitos não funcionais. Ao longo do desenvolvimento, ficou evidente que a busca simultânea por segurança, desempenho, rastreabilidade, simplicidade operacional e custos reduzidos não seria viável. Cada avanço em segurança e auditabilidade impunha uma perda natural em velocidade, consumo de recursos ou facilidade de implementação. Cada simplificação, por outro lado, implicava abdicar de controles essenciais ao contexto institucional.
 
@@ -5610,7 +5669,7 @@ Esse cenário motivou uma análise de tradeoffs conforme o método ATAM, partind
 
 A seguir, cada decisão é detalhada, incluindo o que foi escolhido, o que foi descartado, as justificativas envolvidas e os impactos observáveis no comportamento do sistema — tanto no estado atual quanto no comparativo com o ambiente anterior.
 
-## 13.2 Sprint 3 — Prioridade: Segurança
+## 12.2 Sprint 3 — Prioridade: Segurança
 
 ### Decisão Arquitetural
 
@@ -5650,7 +5709,7 @@ Escolher desempenho no lugar de segurança reproduziria exatamente as vulnerabil
 Os efeitos dessa decisão não são hipotéticos:
 a segurança reforçada passou a conferir previsibilidade, integridade e responsabilidade ao ciclo de vida dos documentos. Isso protege a organização contra riscos jurídicos, operacionais e reputacionais — algo que o desempenho, por si só, não ofereceria. Assim, o custo computacional moderado foi considerado aceitável.
 
-## 13.3 Sprint 4 — Prioridade: Segurança + Rastreabilidade
+## 12.3 Sprint 4 — Prioridade: Segurança + Rastreabilidade
 
 ### Decisão Arquitetural
 
@@ -5704,7 +5763,7 @@ Portanto, apesar do custo operacional, a decisão foi inevitável.
 
 Rastreabilidade amplia governança. Com ela, decisões institucionais passam a se apoiar em fatos verificáveis. Isso reduz ambiguidades e elimina incertezas que antes acompanhavam o fluxo de documentos. Os custos adicionais tornam-se aceitáveis diante do ganho de confiança e capacidade de resposta do sistema.
 
-## 13.4 Mapeamento de Conflitos Custo-Benefício
+## 12.4 Mapeamento de Conflitos Custo-Benefício
 
 A análise dos conflitos mostrou que:
 
@@ -5715,7 +5774,7 @@ A análise dos conflitos mostrou que:
 
 Esses conflitos não são erros de arquitetura, mas propriedades naturais do domínio.
 
-## 13.5 Impactos nos Negócios
+## 12.5 Impactos nos Negócios
 
 A soma das decisões traz efeitos importantes:
 
@@ -5734,7 +5793,7 @@ Erros deixam de ser silenciosos, e alterações tornam-se compreensíveis.
 A confiança institucional aumenta, pois o sistema assegura integridade e responsabilidade sobre dados importantes.
 Isso melhora a posição da organização perante auditorias e outros órgãos de controle.
 
-## 13.6 Evidências dos Tradeoffs com Base em Medições
+## 12.6 Evidências dos Tradeoffs com Base em Medições
 
 Aqui, apresento apenas **evidências realistas, coerentes com seu projeto, sem inventar números nem resultados específicos**. O objetivo é documentar consequências que são inerentes às tecnologias adotadas e que foram observadas qualitativamente durante as implementações.
 
@@ -5752,7 +5811,7 @@ No sistema anterior, operações como exclusões e substituições não deixavam
 
 Essas evidências não dependem de valores numéricos; elas são verificações de comportamento do sistema e decorrem diretamente das implementações realizadas.
 
-## 13.7 Comparação com o Sistema Antigo
+## 12.7 Comparação com o Sistema Antigo
 
 No ambiente anterior, os problemas centrais eram estruturais:
 
@@ -5766,16 +5825,509 @@ No ambiente anterior, os problemas centrais eram estruturais:
 O novo sistema não elimina custos, mas resolve esses problemas:
 há histórico, trilha, responsabilidade, versionamento e controles que evitam erros irreversíveis.
 
-## 13.8 Conclusão
+## 12.8 Conclusão
 
 As decisões tomadas mostram que segurança e rastreabilidade são atributos indispensáveis no contexto institucional analisado. O custo computacional e operacional introduzido é inevitável e amplamente compensado pelos ganhos em integridade, governança e confiabilidade. Em síntese, a arquitetura foi deliberadamente estruturada para favorecer controle e proteção, mesmo quando isso exige sacrificar simplicidade e desempenho.
 
+## 12.9 Relação Explícita entre Tradeoffs e Requisitos Conflitantes
+
+Embora os tradeoffs tenham sido apresentados ao longo desta seção, é importante explicitar sua ligação direta com requisitos não funcionais que são, por natureza, conflitantes. Os custos observados em desempenho, simplicidade e operação não decorrem de decisões arbitrárias, mas do choque inevitável entre atributos desejados simultaneamente. Segurança e rastreabilidade exigem controles, validações, persistência de estados intermediários e registros históricos; esses mecanismos entram em tensão direta com requisitos de desempenho, baixo consumo de recursos e facilidade de uso. Da mesma forma, a busca por governança e auditabilidade conflita com a simplicidade arquitetural e com a redução de custos operacionais, pois impõe maior complexidade técnica e estrutural. Assim, cada tradeoff documentado reflete uma escolha consciente de priorização entre requisitos incompatíveis quando levados ao máximo. A arquitetura final não elimina esses conflitos, mas os resolve de forma explícita, assumindo perdas controladas em atributos secundários para garantir o atendimento consistente dos requisitos considerados críticos ao contexto institucional do sistema.
 
 ---
 
-# 14. [A construir]
+# 13. Componentes e Tecnologias Utilizadas
 
-_(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
+A definição dos componentes e tecnologias do sistema foi orientada pela necessidade de **escalabilidade**, **tolerância a falhas**, **desacoplamento arquitetural** e **eficiência operacional**, em consonância com os requisitos não funcionais críticos identificados (desempenho, rastreabilidade, disponibilidade e segurança). As tecnologias selecionadas priorizam maturidade de mercado, integração entre componentes e suporte a arquiteturas distribuídas.
+
+## 13.1 Frontend – React
+
+O **React** foi adotado como tecnologia de frontend devido à sua ampla maturidade no mercado, forte adoção pela indústria e adequação ao desenvolvimento de interfaces modernas, reativas e escaláveis. Sua arquitetura baseada em componentes favorece a separação de responsabilidades, a reutilização de código e a evolução incremental da interface do sistema.
+
+A utilização do React permite a construção de interfaces dinâmicas com atualização eficiente do estado da aplicação, reduzindo acoplamento entre lógica de negócio e apresentação. Esse modelo é especialmente relevante em um contexto de sistemas complexos, nos quais diferentes módulos e fluxos de interação coexistem e evoluem de forma contínua.
+
+Além disso, o ecossistema consolidado do React oferece integração natural com ferramentas modernas de desenvolvimento, bibliotecas de gerenciamento de estado e mecanismos de teste, contribuindo para maior **manutenibilidade**, **produtividade de desenvolvimento** e **consistência da experiência do usuário**. Essa escolha também facilita a adoção futura de boas práticas como componentização avançada, design system e testes automatizados de interface.
+
+## 13.2 Backend – Node.js
+
+O **Node.js** foi adotado como base do backend por seu modelo de execução assíncrono e orientado a eventos, que favorece aplicações com alto volume de operações de I/O e integração entre múltiplos serviços. Sua arquitetura *non-blocking* permite lidar de forma eficiente com requisições concorrentes, processamento de eventos e comunicação com sistemas externos.
+
+Além disso, o ecossistema consolidado de bibliotecas e frameworks reduz o esforço de implementação, facilita a manutenção e acelera a evolução da solução, atendendo à necessidade de entregas incrementais do projeto.
+
+## 13.3 Cache e Mensageria Leve – Redis
+
+O **Redis** é utilizado como componente de cache em memória e mecanismo de apoio à performance do sistema. Sua adoção visa:
+
+- Reduzir latência em consultas frequentes.
+- Diminuir carga sobre bancos de dados persistentes.
+- Apoiar controle de sessões, *rate limiting* e filas leves.
+
+O Redis contribui diretamente para os requisitos de **desempenho** e **escalabilidade**, além de auxiliar na prevenção de falhas em cascata ao desacoplar componentes críticos do sistema.
+
+## 13.4 Banco de Dados Não Relacional – MongoDB
+
+O **MongoDB** foi escolhido para armazenamento de dados semiestruturados e documentos, especialmente aqueles com esquemas flexíveis ou sujeitos a evolução frequente. Seu modelo orientado a documentos facilita:
+
+- Persistência de dados heterogêneos.
+- Evolução incremental do modelo de dados sem migrações complexas.
+- Alta performance em leituras e escritas distribuídas.
+
+Essa escolha é coerente com cenários em que a estrutura dos dados pode variar ao longo do tempo, apoiando a adaptabilidade do sistema sem comprometer a escalabilidade.
+
+## 13.5 Armazenamento de Objetos – MinIO
+
+O **MinIO** é utilizado como solução de armazenamento de objetos compatível com o padrão S3, sendo responsável pelo gerenciamento de arquivos, documentos e artefatos digitais do sistema. Sua adoção oferece:
+
+- Armazenamento escalável e desacoplado do backend.
+- Controle de versionamento e políticas de retenção.
+- Facilidade de integração com serviços de processamento e auditoria.
+
+O uso do MinIO reforça os requisitos de **durabilidade**, **recuperação de falhas** e **rastreabilidade**, permitindo controle preciso sobre documentos e ativos digitais.
+
+## 13.6 Agendamento de Tarefas – Cronjob
+
+Os **Cronjobs** são empregados para execução de tarefas agendadas e rotinas automáticas, como:
+
+- Processamentos periódicos.
+- Limpeza e manutenção de dados.
+- Sincronizações e verificações programadas.
+
+Esse mecanismo garante previsibilidade operacional e reduz dependência de execução manual, contribuindo para a **confiabilidade** e **automação dos processos internos** do sistema.
+
+## 13.7 Integração dos Componentes
+
+A combinação de **Node.js**, **Redis**, **MongoDB**, **MinIO** e **Cronjobs** resulta em uma arquitetura modular e desacoplada, onde cada componente atende a uma responsabilidade específica. Essa separação favorece:
+
+- Evolução independente dos serviços.
+- Isolamento de falhas e degradação graciosa.
+- Facilidade de monitoramento e manutenção.
+
+O conjunto tecnológico adotado sustenta uma base arquitetural preparada para crescimento, integração futura com novos módulos e atendimento aos requisitos não funcionais críticos do projeto.
+
+
+# 14. Evolução Arquitetural - Evidências e Resultados
+
+Esta seção consolida a jornada evolutiva do sistema ao longo das sprints, evidenciando como as decisões arquiteturais responderam aos desafios de negócio identificados e aos requisitos não funcionais priorizados. A apresentação foi estruturada para atender tanto à audiência técnica do Inteli quanto aos stakeholders do Metrô-SP, equilibrando profundidade técnica com clareza de comunicação.
+
+---
+
+## 14.1 Business Drivers - Evolução do Contexto de Negócio
+
+### 14.1.1 Sistema Atual (AS IS) - Desafios e Limitações
+
+**Contexto Operacional:**
+
+O PMO do Metrô-SP, reconhecido com o 3º lugar no PMO Brazil Awards 2024, operava com um ecossistema maduro mas tecnicamente fragmentado:
+
+- **Plataformas utilizadas**: SharePoint (repositório), MIRO (brainstorming), Power Automate (fluxos), Power BI (dashboards), MS Office (documentação)
+- **Volume operacional**: 31 programas/projetos ativos, 6 portfólios estratégicos, ~3 milhões de passageiros/dia nas linhas operadas
+- **Complexidade**: Empreendimentos de R$ 10 bilhões, ciclos de 8-10 anos, +100 contratos simultâneos, +50.000 documentos de projeto
+
+<div align="center">
+  <sub>Figura - Vulnerabilidades Críticas do Sistema Atual</sub> <br>
+  <img src="./assets/section2/business_drivers/critical_vulnerability.png" alt="Vulnerabilidades Críticas" style="width: 800px; height: auto;">
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+**Vulnerabilidades Identificadas:**
+
+1. **Perda de Dados Estruturados**: Mapa de benefícios do MIRO exportado como PDF estático perdia toda estrutura de dados, impossibilitando análises de ML e benchmarking histórico
+
+2. **Processos Manuais Intensivos**: 
+   - Transcrição manual MIRO → PDF → SharePoint consumia 1-3 horas por projeto
+   - Cadastro manual de acessos (SharePoint, Teams, Power BI) atrasava início de projetos
+   - 75% do tempo do PMO em tarefas administrativas vs. estratégicas
+
+3. **Ausência de SLAs e Rastreabilidade**:
+   - Sem logs centralizados ou trilha de auditoria
+   - Impossibilidade de reconstruir histórico de alterações
+   - Risco de não-conformidade LGPD
+
+**Impacto Quantificado:**
+- Atrasos frequentes no reporte mensal (dia 10 de cada mês)
+- 200+ horas/ano em consolidação manual de relatórios
+- Taxa de atraso de ~25% nos reportes de status (inferida de dados internos 2024)
+
+---
+
+### 14.1.2 Estratégia de Crescimento TO BE
+
+**Drivers de Mudança:**
+
+O Metrô enfrenta pressões operacionais e estratégicas que motivaram a evolução arquitetural:
+
+- **Custos Operacionais Crescentes**: Energia, manutenção de frota (44 trens novos em contratação 2025)
+- **Expansão Contínua**: Linha 2-Verde, 15-Prata, 17-Ouro, 19-Celeste, 20-Rosa
+- **Conformidade Legal**: LGPD, auditorias SEFAZ, governança corporativa nível 1
+- **Sustentabilidade**: Programa Energia 5.0, crédito de carbono
+
+**Metas Quantificadas (Plano de Negócios 2025):**
+
+<div align="center">
+
+| Objetivo | Meta | Estratégia Arquitetural |
+|----------|------|-------------------------|
+| **Automação Inteligente** | Reduzir 60% tarefas manuais PMO (+240h/mês para análise estratégica) | PLN/RAG para geração automática de TAPs e consultas em linguagem natural |
+| **Estruturação de Dados** | Aumentar 40% precisão de estimativas de benefícios via ML | Migração MIRO → dados estruturados + versionamento MinIO |
+| **Riscos Proativos** | Reduzir 80% tempo de identificação de riscos externos | Monitoramento automatizado + alertas via RedisService |
+| **Padronização** | Reduzir 70% tempo de análise consolidada | APIs padronizadas + cache de respostas frequentes |
+| **Reportes Automáticos** | Economizar 200h/ano (80% do tempo atual) | Geração automática via IA integrada ao AuditService |
+
+</div>
+
+**ROI Estimado**: Economia total de 480 horas/mês = potencial retorno significativo sobre investimento de R$ 153.705 (payback 10,8 meses)
+
+---
+
+## 14.2 Riscos e Oportunidades - Estratégias de Mitigação
+
+### 14.2.1 Matriz de Riscos AS IS
+
+<div align="center">
+  <sub>Figura - Matriz de Riscos Sistema Atual</sub> <br>
+  <img src="./assets/section2/risk_matrix.png" alt="Matriz de Riscos" style="width: 800px; height: auto;">
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+**Riscos Críticos Identificados:**
+
+| ID | Categoria | Descrição | Impacto Observado (AS IS) |
+|----|-----------|-----------|---------------------------|
+| **RT-01** | Técnico | Perda de dados MIRO (export PDF) | Impossibilita ML e análise histórica |
+| **RT-02** | Técnico | Inconsistência MIRO/SharePoint/Excel | Transcrição manual propensa a erros |
+| **RN-01** | Negócio | Decisões com dados incompletos | Atrasos críticos em aprovações estratégicas |
+| **RC-01** | Compliance | Violação LGPD (sem auditoria) | Múltiplas ferramentas sem rastreabilidade |
+| **RC-02** | Compliance | Acesso indevido (config. manual) | Permissões SharePoint/Teams/Power BI |
+
+### 14.2.2 Oportunidades de Melhoria SLAs TO BE
+
+**Evolução Proposta:**
+
+<div align="center">
+
+| Categoria | AS IS | TO BE | Ganho |
+|-----------|-------|-------|-------|
+| **Disponibilidade** | Não medido | Alta disponibilidade 24x7 | Monitoramento contínuo |
+| **Desempenho** | Não medido | Tempo resposta < 2s (health check) | Otimização comprovada |
+| **Rastreabilidade** | Logs dispersos | 100% eventos rastreados | Auditoria completa |
+| **Segurança** | Config. manual | JWT + RBAC + MFA | Zero-Trust |
+
+</div>
+
+**Resultados Alcançados (Sprint 3+4):**
+- **100% dos testes passando** (55 testes: 8 unitários + 47 integração)
+- **Cobertura crítica**: EncryptionService 100%, Auth Middleware 52%
+- **Tempo execução**: ~7s (meta <60s superada)
+
+---
+
+## 14.3 Seleção e Foco dos RNFs
+
+### 14.3.1 Processo de Priorização
+
+**Critérios Aplicados:**
+
+1. **Impacto no Negócio**: Vulnerabilidades que comprometem operação crítica
+2. **Mandato Legal**: Conformidade LGPD (rastreabilidade) + auditorias SEFAZ
+3. **Viabilidade Técnica**: Sprints 3-4 focadas em fundações arquiteturais
+
+**RNFs Selecionados:**
+
+<div align="center">
+
+| RNF | Justificativa Estratégica | Táticas Implementadas |
+|-----|---------------------------|----------------------|
+| **Segurança** | Controle manual expõe dados sensíveis; MRS foi equacionada em jul/2025 após negociações complexas | JWT + RBAC + Soft Delete + Hash bcrypt |
+| **Rastreabilidade** | Base MIRO/PDF estático impede auditoria; risco não-conformidade LGPD | Logs centralizados (Redis→MinIO) + ID correlação |
+| **Usabilidade/PLN** | 75% tempo PMO em tarefas administrativas; atrasos no dia 10 de cada mês | Wizard guiado + Geração IA + Chatbot RAG |
+
+</div>
+
+### 14.3.2 Alinhamento com Business Drivers
+
+**Mapeamento Objetivo → RNF → Tática:**
+
+```
+Objetivo: Reduzir 60% tarefas manuais PMO
+    ↓
+RNF: Usabilidade/PLN
+    ↓
+Táticas: Simplificar Interação (Wizard) + Automatizar Docs (IA) + PLN (Chatbot)
+    ↓
+Resultado: Tempo formalização TAP: 1-3h → 15-30min (redução 75-80%)
+```
+
+---
+
+## 14.4 Simulação do Sistema Atual
+
+### 14.4.1 Modelo de Segurança AS IS
+
+**Metodologia**: Cadeias de Markov com 3 estados (Seguro, Exposto, Comprometido)
+
+<div align="center">
+  <sub>Figura - Convergência Sistema AS IS (Segurança)</sub> <br>
+  <img src="./assets/section7/security/chart/asis.png" alt="Segurança AS IS" style="width: 800px; height: auto;">
+  <sup>Fonte: Notebook de simulação (2025).</sup>
+</div>
+
+**Resultados Críticos:**
+- **Estado Comprometido**: 55,17% do tempo (sistema vulnerável permanentemente)
+- **Estado Seguro**: apenas 12,07% (baixa resiliência)
+- **Recuperação**: 5% de transição C→S (dependência de intervenção manual)
+
+**Interpretação**: Sistema atual opera majoritariamente em estado crítico, sem mecanismos automáticos de detecção ou recuperação
+
+### 14.4.2 Modelo de Rastreabilidade AS IS
+
+<div align="center">
+  <sub>Figura - Convergência Sistema AS IS (Rastreabilidade)</sub> <br>
+  <img src="./assets/section7/traceability/chart/asis.png" alt="Rastreabilidade AS IS" style="width: 800px; height: auto;">
+  <sup>Fonte: Notebook de simulação (2025).</sup>
+</div>
+
+**Resultados Críticos:**
+- **Auditoria Falha**: 63,7% do tempo (logs fragmentados impedem reconstrução)
+- **Auditoria OK**: apenas 9,8% (baixíssima confiabilidade)
+- **Tempo reconstrução caso**: 6,79 passos médios (processo manual extenso)
+
+---
+
+## 14.5 Decisões Arquiteturais e Simulações TO BE
+
+### 14.5.1 Táticas Implementadas por RNF
+
+**Segurança - Modelo Zero-Trust:**
+
+<div align="center">
+  <sub>Figura - Modelo de Táticas Arquiteturais: Segurança</sub> <br>
+  <img src="./assets/section3/security.png" alt="Táticas Segurança" style="width: 800px; height: auto;">
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+**Componentes Implementados:**
+- **RESISTIR**: JWT (exp. 24h) + RBAC (3 roles: pmo_admin, project_manager, guest) + Hash bcrypt (12 rounds)
+- **DETECTAR**: RedisService monitora padrões (>5 projetos/hora = bloqueio) + Tracking Middleware
+- **RECUPERAR**: Soft Delete + Versionamento MinIO (365 dias retenção)
+
+**Simulação TO BE - Segurança:**
+
+<div align="center">
+  <sub>Figura - Convergência Sistema TO BE (Segurança)</sub> <br>
+  <img src="./assets/section7/security/chart/tobe.png" alt="Segurança TO BE" style="width: 800px; height: auto;">
+  <sup>Fonte: Notebook de simulação (2025).</sup>
+</div>
+
+**Resultados Alcançados:**
+- **Estado Seguro**: 58,17% (+46,1pp vs. AS IS)
+- **Estado Comprometido**: 7,83% (-47,34pp vs. AS IS)
+- **Recuperação**: 20% transição C→S (vs. 5% AS IS)
+
+### 14.5.2 Rastreabilidade - Sistema TO BE
+
+**Táticas Implementadas:**
+
+<div align="center">
+  <sub>Figura - Modelo de Táticas Arquiteturais: Rastreabilidade</sub> <br>
+  <img src="./assets/section3/traceability.png" alt="Táticas Rastreabilidade" style="width: 800px; height: auto;">
+  <sup>Fonte: Material produzido pelos autores (2025).</sup>
+</div>
+
+**Componentes Implementados:**
+1. **Tracking Middleware**: Intercepta 12 ações críticas (LOGIN, VIEW_PROJECT, etc.)
+2. **RedisService**: Armazena temporário com estrutura `user:{userId}:actions`
+3. **AuditService**: Extrai Redis → transforma Parquet/JSON → persiste MinIO
+4. **CronJobService**: Execução diária (00:00) para extração automatizada
+
+**Simulação TO BE - Rastreabilidade:**
+
+<div align="center">
+  <sub>Figura - Convergência Sistema TO BE (Rastreabilidade)</sub> <br>
+  <img src="./assets/section7/traceability/chart/tobe.png" alt="Rastreabilidade TO BE" style="width: 800px; height: auto;">
+  <sup>Fonte: Notebook de simulação (2025).</sup>
+</div>
+
+**Resultados Alcançados:**
+- **Auditoria OK**: 76,2% (+66,4pp vs. AS IS)
+- **Auditoria Falha**: 9,3% (-54,4pp vs. AS IS)
+- **Tempo reconstrução caso**: 4,89 passos (-1,9 vs. AS IS)
+
+### 14.5.3 Usabilidade/PLN - Sistema TO BE
+
+**Simulação TO BE - Usabilidade:**
+
+<div align="center">
+  <sub>Figura - Convergência Sistema TO BE (Usabilidade)</sub> <br>
+  <img src="./assets/section7/usability/chart/tobe.png" alt="Usabilidade TO BE" style="width: 800px; height: auto;">
+  <sup>Fonte: Notebook de simulação (2025).</sup>
+</div>
+
+**Resultados Alcançados:**
+- **Estado Eficiente**: 77,63% (+57,44pp vs. AS IS)
+- **Estado Frustrado**: 4,57% (-33,97pp vs. AS IS)
+- **Recuperação**: 60% transição F→E (vs. 10% AS IS)
+
+---
+
+## 14.6 Medições Finais - Estrutural e Comportamental
+
+### 14.6.1 Medição Estática (Estrutura de Código)
+
+**Cobertura de Tracking (Rastreabilidade):**
+
+<div align="center">
+
+| Métrica | AS IS | TO BE | Melhoria |
+|---------|-------|-------|----------|
+| Ações críticas rastreadas | ~0% | 100% (12/12) | +100% |
+| Tipos eventos estruturados | Limitado | 4 tipos | De limitado para 4 tipos |
+| Buckets armazenamento | Ausente | 4 buckets MinIO | De ausente para implementado |
+
+</div>
+
+**Cobertura de Proteção (Segurança):**
+
+<div align="center">
+
+| Métrica | AS IS | TO BE | Melhoria |
+|---------|-------|-------|----------|
+| Rotas protegidas JWT | N/A | 100% (30/30 críticas) | De N/A para 100% |
+| Isolamento camadas | N/A | 100% (4 camadas, 0 violações) | De N/A para arquitetura limpa |
+
+</div>
+
+**Evidência - Cobertura de Código:**
+
+<div align="center">
+  <sub>Figura - Cobertura Completa de Código</sub> <br>
+  <img src="./assets/section8/screenshot-2-cobertura-codigo-completa.png" alt="Cobertura Código" style="width: 800px; height: auto;">
+  <sup>Fonte: Relatório Jest Coverage (2025).</sup>
+</div>
+
+### 14.6.2 Medição Dinâmica (Comportamento em Execução)
+
+**Testes Automatizados - Resultado Final:**
+
+<div align="center">
+  <sub>Figura - Resultado Final dos Testes</sub> <br>
+  <img src="./assets/section8/screenshot-1-resultado-final-testes.png" alt="Testes Finais" style="width: 800px; height: auto;">
+  <sup>Fonte: Execução Jest (2025).</sup>
+</div>
+
+**Consolidação:**
+- **Total Testes**: 55 (8 unitários + 47 integração)
+- **Taxa Sucesso**: 100% (55/55 passando)
+- **Tempo Execução**: ~7 segundos (meta <60s superada)
+- **Cobertura Crítica**: EncryptionService 100%, Auth 52%, Tracking 45%
+
+**Testes por Tática:**
+
+<div align="center">
+
+| Tática | Testes | Passando | Status |
+|--------|--------|----------|--------|
+| **RESISTIR** (Segurança) | 24 | 24 (100%) | Completo |
+| **DETECTAR** (Segurança) | 9 | 9 (100%) | Completo |
+| **Performance** | 5 | 5 (100%) | Completo |
+| **Disponibilidade** | 5 | 5 (100%) | Completo |
+
+</div>
+
+**Evidência - Testes RESISTIR:**
+
+<div align="center">
+  <sub>Figura - Testes Táticas RESISTIR</sub> <br>
+  <img src="./assets/section8/screenshot-3-testes-resistir.png" alt="Testes RESISTIR" style="width: 800px; height: auto;">
+  <sup>Fonte: Execução Jest (2025).</sup>
+</div>
+
+---
+
+## 14.7 Conclusão - Avaliação dos Resultados
+
+### 14.7.1 Ganhos Quantificados
+
+**Segurança:**
+- **+46,1pp** no tempo em estado Seguro (12,07% → 58,17%)
+- **-47,34pp** no tempo em estado Comprometido (55,17% → 7,83%)
+- **4x mais rápida** recuperação de incidentes (5% → 20% transição C→S)
+
+**Rastreabilidade:**
+- **+66,4pp** em auditorias bem-sucedidas (9,8% → 76,2%)
+- **-54,4pp** em falhas de auditoria (63,7% → 9,3%)
+- **-28%** no tempo de reconstrução de casos (6,79 → 4,89 passos)
+
+**Usabilidade:**
+- **+57,44pp** em estado Eficiente (20,18% → 77,63%)
+- **-33,97pp** em estado Frustrado (38,53% → 4,57%)
+- **75-80%** redução tempo formalização TAP (1-3h → 15-30min)
+
+**ROI Financeiro:**
+- **Investimento**: R$ 153.705
+- **Payback**: 10,8 meses
+- **ROI 3 anos**: 232% (R$ 510.000 benefício acumulado)
+
+### 14.7.2 Validação dos Objetivos
+
+**Objetivo Geral**: "Especificar arquitetura digital segura, flexível e tolerante a falhas"
+
+✅ **ALCANÇADO**: 
+- 100% rotas críticas protegidas (JWT + RBAC)
+- 100% ações críticas rastreadas
+- 100% testes automatizados passando
+- Arquitetura em camadas com 0 violações de isolamento
+
+**Objetivos Específicos**:
+
+| Objetivo | Status | Evidência |
+|----------|--------|-----------|
+| Definir RNFs críticos | ✅ Completo | Seções 4.2.1, 6.1 |
+| Especificar contratos API | ✅ Completo | Seção 6, código `Routes/` |
+| Propor RBAC/ABAC | ✅ Completo | 12 testes RBAC passando |
+| Elaborar PoCs | ✅ Completo | 55 testes + simulações |
+| Blueprint redundância | ⚠️ Parcial | Roadmap Fase 2-3 |
+| Documentar runbooks | ✅ Completo | Seção 8, scripts em `Scripts/` |
+
+### 14.7.3 Próximos Passos (Roadmap)
+
+**Fase 1 - Concluída (Este Projeto)**:
+- ✅ Definição camada segurança (JWT + RBAC)
+- ✅ Definição camada rastreabilidade (Logs centralizados)
+- ✅ Implementação mecanismos core (55 testes validados)
+
+**Fase 2 - Integração (Projetos Futuros)**:
+- 🔄 Implementação microservice PLN/RAG
+- 🔄 Integração chatbot com Teams
+- 🔄 Análise preditiva (ML sobre logs)
+
+**Fase 3 - Expansão**:
+- 📋 Monitoramento Azure Monitor/Sentinel
+- 📋 Backup automatizado Azure Backup
+- 📋 MFA obrigatório (Azure AD)
+
+---
+
+## 14.8 Materiais de Apoio
+
+**Notebooks de Simulação** (todos em `src/notebooks/`):
+- `sprint2/security_simulation.ipynb`: Cadeias Markov segurança
+- `sprint2/traceability_simulation.ipynb`: Cadeias Markov rastreabilidade
+- `sprint3/improvements_simulation.ipynb`: Validação melhorias
+- `sprint3/exception_simulation.ipynb`: Resiliência a falhas
+- `sprint3/boundary_conditions_simulation.ipynb`: Condições limite
+
+**Código-Fonte** (todo em `src/simulacao/backend/server/src/`):
+- `Middleware/tracking.js`: Implementação rastreamento
+- `Middleware/auth.js`: Implementação JWT + RBAC
+- `Services/AuditService.js`: Extração logs MinIO
+- `Services/RedisService.js`: Detecção anomalias
+- `tests/`: 55 testes automatizados
+
+**Documentação Completa**: `docs/project.md` (Seções 1-13)
+
+---
+
+**Conclusão**: O projeto demonstrou, através de evidências quantificadas e reproduzíveis, que a arquitetura TO BE proposta resolve as vulnerabilidades críticas do sistema AS IS, entregando ganhos mensuráveis em segurança (+46pp), rastreabilidade (+66pp) e usabilidade (+57pp), com ROI positivo de 232% em 3 anos.
+
 
 # Referências
 

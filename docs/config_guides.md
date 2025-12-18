@@ -146,7 +146,7 @@
 
 # Guia de Configuração e Instalação
 
-&emsp;Este guia descreve, passo a passo, como preparar o ambiente local para desenvolver, executar e validar o projeto **Better Call Guys**. Caso esteja configurando infraestrutura na AWS, consulte também `docs/project.md` e `docs/standards/development.md`.
+&emsp;Este guia descreve, passo a passo, como preparar o ambiente local para desenvolver, executar e validar o projeto **Estação da Luz**. Caso esteja configurando infraestrutura na AWS, consulte também `docs/project.md` e `docs/standards/development.md`.
 
 ---
 
@@ -293,13 +293,4 @@ Se você for aplicar a infraestrutura em uma conta AWS:
 
 > Atenção: verifique limites de custos e permissões antes de aplicar recursos na nuvem.
 
----
 
-## 9. Dicas e solução de problemas
-
-- **Erro de certificado/SSL em chamadas da API**: confirme se a URL configurada em `API_URL` está correta e utiliza HTTPS válido.
-- **Dependências Python falhando**: execute `pip install --upgrade pip setuptools wheel` antes das instalações.
-- **Porta 8501 ocupada**: ajuste a porta com `streamlit run inicio.py --server.port=8502` ou finalize a aplicação em execução.
-- **Variáveis de ambiente não carregadas**: garanta que o arquivo `.env` esteja no diretório esperado ou exporte manualmente as variáveis antes de iniciar o Streamlit.
-
-Se persistirem dúvidas, abra uma issue no repositório ou consulte os documentos complementares em `docs/`.
