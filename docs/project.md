@@ -5844,13 +5844,21 @@ Embora os tradeoffs tenham sido apresentados ao longo desta seção, é importan
 
 A definição dos componentes e tecnologias do sistema foi orientada pela necessidade de **escalabilidade**, **tolerância a falhas**, **desacoplamento arquitetural** e **eficiência operacional**, em consonância com os requisitos não funcionais críticos identificados (desempenho, rastreabilidade, disponibilidade e segurança). As tecnologias selecionadas priorizam maturidade de mercado, integração entre componentes e suporte a arquiteturas distribuídas.
 
-## 14.1 Backend – Node.js
+## 14.1 Frontend – React
+
+O **React** foi adotado como tecnologia de frontend devido à sua ampla maturidade no mercado, forte adoção pela indústria e adequação ao desenvolvimento de interfaces modernas, reativas e escaláveis. Sua arquitetura baseada em componentes favorece a separação de responsabilidades, a reutilização de código e a evolução incremental da interface do sistema.
+
+A utilização do React permite a construção de interfaces dinâmicas com atualização eficiente do estado da aplicação, reduzindo acoplamento entre lógica de negócio e apresentação. Esse modelo é especialmente relevante em um contexto de sistemas complexos, nos quais diferentes módulos e fluxos de interação coexistem e evoluem de forma contínua.
+
+Além disso, o ecossistema consolidado do React oferece integração natural com ferramentas modernas de desenvolvimento, bibliotecas de gerenciamento de estado e mecanismos de teste, contribuindo para maior **manutenibilidade**, **produtividade de desenvolvimento** e **consistência da experiência do usuário**. Essa escolha também facilita a adoção futura de boas práticas como componentização avançada, design system e testes automatizados de interface.
+
+## 14.2 Backend – Node.js
 
 O **Node.js** foi adotado como base do backend por seu modelo de execução assíncrono e orientado a eventos, que favorece aplicações com alto volume de operações de I/O e integração entre múltiplos serviços. Sua arquitetura *non-blocking* permite lidar de forma eficiente com requisições concorrentes, processamento de eventos e comunicação com sistemas externos.
 
 Além disso, o ecossistema consolidado de bibliotecas e frameworks reduz o esforço de implementação, facilita a manutenção e acelera a evolução da solução, atendendo à necessidade de entregas incrementais do projeto.
 
-## 14.2 Cache e Mensageria Leve – Redis
+## 14.3 Cache e Mensageria Leve – Redis
 
 O **Redis** é utilizado como componente de cache em memória e mecanismo de apoio à performance do sistema. Sua adoção visa:
 
@@ -5860,7 +5868,7 @@ O **Redis** é utilizado como componente de cache em memória e mecanismo de apo
 
 O Redis contribui diretamente para os requisitos de **desempenho** e **escalabilidade**, além de auxiliar na prevenção de falhas em cascata ao desacoplar componentes críticos do sistema.
 
-## 14.3 Banco de Dados Não Relacional – MongoDB
+## 14.4 Banco de Dados Não Relacional – MongoDB
 
 O **MongoDB** foi escolhido para armazenamento de dados semiestruturados e documentos, especialmente aqueles com esquemas flexíveis ou sujeitos a evolução frequente. Seu modelo orientado a documentos facilita:
 
@@ -5870,7 +5878,7 @@ O **MongoDB** foi escolhido para armazenamento de dados semiestruturados e docum
 
 Essa escolha é coerente com cenários em que a estrutura dos dados pode variar ao longo do tempo, apoiando a adaptabilidade do sistema sem comprometer a escalabilidade.
 
-## 14.4 Armazenamento de Objetos – MinIO
+## 14.5 Armazenamento de Objetos – MinIO
 
 O **MinIO** é utilizado como solução de armazenamento de objetos compatível com o padrão S3, sendo responsável pelo gerenciamento de arquivos, documentos e artefatos digitais do sistema. Sua adoção oferece:
 
@@ -5880,7 +5888,7 @@ O **MinIO** é utilizado como solução de armazenamento de objetos compatível 
 
 O uso do MinIO reforça os requisitos de **durabilidade**, **recuperação de falhas** e **rastreabilidade**, permitindo controle preciso sobre documentos e ativos digitais.
 
-## 14.5 Agendamento de Tarefas – Cronjob
+## 14.6 Agendamento de Tarefas – Cronjob
 
 Os **Cronjobs** são empregados para execução de tarefas agendadas e rotinas automáticas, como:
 
@@ -5890,7 +5898,7 @@ Os **Cronjobs** são empregados para execução de tarefas agendadas e rotinas a
 
 Esse mecanismo garante previsibilidade operacional e reduz dependência de execução manual, contribuindo para a **confiabilidade** e **automação dos processos internos** do sistema.
 
-## 14.6 Integração dos Componentes
+## 14.7 Integração dos Componentes
 
 A combinação de **Node.js**, **Redis**, **MongoDB**, **MinIO** e **Cronjobs** resulta em uma arquitetura modular e desacoplada, onde cada componente atende a uma responsabilidade específica. Essa separação favorece:
 
