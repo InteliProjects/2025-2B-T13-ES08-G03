@@ -214,11 +214,10 @@
   - [8.1 Testes e Validação dos Mecanismos](#81-testes-e-validação-dos-mecanismos)
 
 - [9. Revisão do Modelo de Simulação do Sistema Novo](#9-revisão-do-modelo-de-simulação-do-sistema-novo)
-- [10. Ajustes na Implementação](#10-ajustes-na-implementação)
-- [11. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
-- [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
-- [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
-- [14. Componentes e Tecnologias Utilizadas](#14-componentes-e-tecnologias-utilizadas)
+- [10. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
+- [11. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
+- [12. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
+- [13. Componentes e Tecnologias Utilizadas](#14-componentes-e-tecnologias-utilizadas)
 - [Referências](#referências)
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
@@ -4631,23 +4630,18 @@ Essa avaliação mostra que os testes reduziram riscos lógicos em 70%, mas dest
 &emsp;Para consulta detalhada da implementação e reprodução dos resultados apresentados, o script completo de simulação encontra-se disponível no notebook de simulação de condições de contorno.
 
 ---
-# 10. Ajustes na Implementação
 
-_(Liste os ajustes realizados após os testes, indicando melhorias, critérios de aceitação e evidências no repositório.)_
-
----
-
-# 11. Evidências de Testes Não Funcionais
+# 10. Evidências de Testes Não Funcionais
 
 &emsp;Esta seção apresenta a implementação e análise dos testes automatizados voltados para avaliar os Requisitos Não Funcionais (RNFs) definidos, complementando os testes já documentados na Seção 8. Os testes aqui apresentados foram desenvolvidos para validar mecanismos adicionais de segurança, disponibilidade, performance e autorização.
 
-## 11.1 Implementação dos Testes Automatizados
+## 10.1 Implementação dos Testes Automatizados
 
 &emsp;Esta seção complementa a Seção 8.2 com detalhes adicionais sobre os testes implementados. Para uma visão completa e atualizada dos resultados, consulte a [Seção 8.2 - Documentação dos Testes Não Funcionais](#82-documentação-dos-testes-não-funcionais).
 
 &emsp;Foram implementados **55 testes automatizados** no total, organizados em 10 suítes de testes, cobrindo os Requisitos Não Funcionais (RNFs) de Segurança, Rastreabilidade, Performance e Disponibilidade.
 
-### 11.1.1 Estrutura e Organização dos Testes
+### 10.1.1 Estrutura e Organização dos Testes
 
 &emsp;Os testes automatizados estão organizados em uma estrutura clara e organizada para garantir a compreensão e manutenção futura:
 
@@ -4667,7 +4661,7 @@ tests/
     └── availability-resilience.test.js # Testes de disponibilidade (NOVO)
 ```
 
-### 11.1.2 Testes Adicionais Implementados
+### 10.1.2 Testes Adicionais Implementados
 
 &emsp;Os testes adicionais implementados (além dos 19 iniciais documentados na Seção 8.2.1) totalizam **36 novos testes** organizados em 4 suítes de testes, cobrindo os seguintes RNFs:
 
@@ -4785,7 +4779,7 @@ tests/
 
 **RNF Validado:** Disponibilidade
 
-### 11.1.3 Documentação dos Códigos
+### 10.1.3 Documentação dos Códigos
 
 &emsp;Todos os códigos de teste foram documentados seguindo boas práticas:
 
@@ -4794,7 +4788,7 @@ tests/
 - **Organização lógica**: Testes agrupados por funcionalidade e tipo (unitário/integração)
 - **Setup e teardown**: Hooks `beforeAll` e `afterAll` para preparação e limpeza adequadas
 
-### 11.1.4 Versionamento no Repositório
+### 10.1.4 Versionamento no Repositório
 
 &emsp;Todos os códigos de teste estão versionados no repositório git, conforme especificado. A estrutura inclui:
 
@@ -4805,11 +4799,11 @@ tests/
 
 ---
 
-## 11.2 Análise dos Registros de Testes Automatizados
+## 10.2 Análise dos Registros de Testes Automatizados
 
 &emsp;Nesta etapa, os resultados dos testes automatizados foram avaliados, permitindo a identificação de problemas e aferição da conformidade com os RNFs estabelecidos.
 
-### 11.2.1 Metodologia de Coleta
+### 10.2.1 Metodologia de Coleta
 
 &emsp;Os resultados dos testes automatizados foram coletados através da execução da suíte completa utilizando Jest como framework de testes. A coleta foi realizada de forma automatizada e os resultados foram registrados em formato estruturado.
 
@@ -4825,7 +4819,7 @@ cd src/simulacao/backend/server
 npm test
 ```
 
-### 11.2.2 Resultados Consolidados
+### 10.2.2 Resultados Consolidados
 
 <div align="center">
 
@@ -4844,7 +4838,7 @@ npm test
 
 </div>
 
-### 11.2.3 Resultados por Categoria de Teste
+### 10.2.3 Resultados por Categoria de Teste
 
 #### Testes Unitários (100% de sucesso)
 
@@ -4876,7 +4870,7 @@ npm test
 
 </div>
 
-### 11.2.4 Análise Detalhada por RNF
+### 10.2.4 Análise Detalhada por RNF
 
 #### Segurança - Validação de Senhas
 
@@ -4925,7 +4919,7 @@ npm test
 
 **Conclusão:** O sistema demonstra alta disponibilidade e resiliência, lidando adequadamente com requisições malformadas e rotas inexistentes, sempre retornando respostas apropriadas.
 
-### 11.2.5 Gráficos e Dashboards
+### 10.2.5 Gráficos e Dashboards
 
 #### Taxa de Sucesso por Categoria
 
@@ -4959,7 +4953,7 @@ Performance:            ██████████████████�
 RBAC:                   ████████████████████ 100%
 ```
 
-### 11.2.6 Identificação de Problemas e Necessidades de Ajuste
+### 10.2.6 Identificação de Problemas e Necessidades de Ajuste
 
 #### Problemas Corrigidos
 
@@ -4987,7 +4981,7 @@ Todos os problemas identificados anteriormente foram corrigidos:
 - Correção nos testes de tracking para aguardar gravação assíncrona no Redis
 - Ajuste nos testes RBAC para aceitar 403 ou 404 como resposta válida para projetos privados
 
-### 11.2.7 Conformidade com RNFs
+### 10.2.7 Conformidade com RNFs
 
 <div align="center">
 
@@ -5003,7 +4997,7 @@ Todos os problemas identificados anteriormente foram corrigidos:
 
 </div>
 
-### 11.2.8 Conclusões e Recomendações
+### 10.2.8 Conclusões e Recomendações
 
 **Pontos Fortes:**
 - **100% dos testes passando**: Todos os 55 testes automatizados estão funcionando corretamente
@@ -5029,15 +5023,15 @@ Os testes automatizados demonstram que **todos os mecanismos arquiteturais imple
 
 ---
 
-# 12. Medição e Avaliação do Sistema Novo
+# 11. Medição e Avaliação do Sistema Novo
 
 Esta seção apresenta o modelo de medição e os resultados das avaliações estruturais e comportamentais que comprovam o aprimoramento arquitetural obtido na implementação do sistema novo (TO-BE) em relação ao sistema atual (AS-IS). O foco está nos Requisitos Não Funcionais (RNFs) críticos de Rastreabilidade e Segurança, que foram identificados como vulnerabilidades centrais filtrados na Sprint 3.
 
-## 12.1 Modelo de Medição
+## 11.1 Modelo de Medição
 
 &emsp;O modelo de medição foi desenvolvido para avaliar quantitativamente a efetividade dos mecanismos arquiteturais implementados no sistema novo, comparando-os com o estado anterior (AS-IS) e validando o atendimento aos RNFs de Rastreabilidade e Segurança.
 
-### 12.1.1 Escopo da Medição
+### 11.1.1 Escopo da Medição
 
 &emsp;O escopo da medição está alinhado com os mecanismos implementados na arquitetura TO-BE e focado nos RNFs críticos identificados durante o diagnóstico do sistema atual:
 
@@ -5070,7 +5064,7 @@ Esta seção apresenta o modelo de medição e os resultados das avaliações es
 - RNF Rastreabilidade (Seção 6.2.1): Cenários de "Alteração sem registro completo", "Consulta excessiva ou suspeita" e "Falha de recuperação de contrato"
 - RNF Segurança (Seção 6.2.2): Cenários de "Exclusão de dados (Maliciosa ou Acidental)" e "Acesso Não Autorizado (Externo)"
 
-### 12.1.2 Metodologia de Comparação AS-IS vs TO-BE
+### 11.1.2 Metodologia de Comparação AS-IS vs TO-BE
 
 &emsp;A comparação entre o sistema atual (AS-IS) e o sistema novo (TO-BE) apresenta um desafio metodológico: o AS-IS não possui código-fonte implementado da mesma forma que o TO-BE, sendo baseado em ferramentas externas (SharePoint, MIRO, Power Automate) sem controle direto sobre seus mecanismos internos.
 
@@ -5128,7 +5122,7 @@ O TO-BE será medido através de:
 
 &emsp;Esta metodologia permite uma comparação estruturada e defensável, mesmo quando o AS-IS não possui implementação de código mensurável, focando na demonstração de melhoria arquitetural através da implementação de mecanismos que antes não existiam ou eram limitados.
 
-### 12.1.3 Métricas Escolhidas – Visão Geral
+### 11.1.3 Métricas Escolhidas – Visão Geral
 
 &emsp;As métricas foram selecionadas para avaliar tanto a estrutura arquitetural (medição estática) quanto o comportamento em execução (medição dinâmica) do sistema. A tabela a seguir apresenta a visão geral das métricas por dimensão:
 
@@ -5228,7 +5222,7 @@ O TO-BE será medido através de:
 - Evidências: Logs de falhas, contagem de eventos perdidos ou corrompidos, indicadores de indisponibilidade temporária, métricas coletadas dos notebooks de simulação.
 
 
-### 12.1.4 Fontes de Dados e Coleta de Registros
+### 11.1.4 Fontes de Dados e Coleta de Registros
 
 &emsp;A coleta de dados para as medições estruturais e comportamentais utiliza múltiplas fontes, garantindo que os resultados sejam baseados em evidências concretas do sistema implementado.
 
@@ -5321,11 +5315,11 @@ O TO-BE será medido através de:
 
 ---
 
-## 12.2 Medição Estática (Estrutural)
+## 11.2 Medição Estática (Estrutural)
 
 &emsp;A medição estática avalia a estrutura arquitetural do sistema, analisando como os mecanismos de rastreabilidade e segurança estão implementados no código-fonte.
 
-### 12.2.1 Estrutura para Rastreabilidade
+### 11.2.1 Estrutura para Rastreabilidade
 
 &emsp;A arquitetura TO-BE implementa rastreabilidade através de um fluxo estruturado: Request → Middleware de Tracking → Redis → AuditService → MinIO. Cada camada tem responsabilidade específica na captura, armazenamento temporário e persistência de longo prazo dos eventos de auditoria.
 
@@ -5410,7 +5404,7 @@ O TO-BE será medido através de:
 - `timestamp`: Data e hora da ação (ISO 8601)
 - `extractedAt`: Timestamp da extração para o MinIO
 
-### 12.2.2 Estrutura para Segurança
+### 11.2.2 Estrutura para Segurança
 
 &emsp;A arquitetura TO-BE implementa segurança baseada em Zero-Trust através de autenticação JWT obrigatória e detecção automática de comportamento suspeito.
 
@@ -5490,7 +5484,7 @@ O TO-BE será medido através de:
 - Violações de isolamento: 0 (nenhuma violação encontrada)
 - Isolamento de responsabilidades: 100% (arquitetura respeita separação de camadas)
 
-### 12.2.3 Comparação AS-IS vs TO-BE (Visão Estrutural)
+### 11.2.3 Comparação AS-IS vs TO-BE (Visão Estrutural)
 
 &emsp;A comparação estrutural demonstra a evolução arquitetural do sistema, mostrando a implementação de mecanismos que não existiam no AS-IS ou eram limitados.
 
@@ -5520,7 +5514,7 @@ O TO-BE será medido através de:
 
 - TO-BE: API própria com autenticação JWT obrigatória em todas as rotas críticas. Detecção automática de comportamento suspeito (RedisService monitora padrões e bloqueia automaticamente). Arquitetura em camadas com isolamento de responsabilidades.
 
-### 12.2.4 Conclusão da Medição Estática
+### 11.2.4 Conclusão da Medição Estática
 
 &emsp;A medição estática demonstra que a arquitetura TO-BE implementa mecanismos estruturais de rastreabilidade e segurança que não existiam no AS-IS ou eram extremamente limitados.
 
@@ -5538,13 +5532,13 @@ O TO-BE será medido através de:
 
 ---
 
-## 12.3 Medição Dinâmica do Sistema Novo
+## 11.3 Medição Dinâmica do Sistema Novo
 
 &emsp;Esta subseção apresenta como o grupo utilizou os notebooks de simulação desenvolvidos ao longo das Sprints para medir, de forma dinâmica, o comportamento do sistema novo (TO-BE) em comparação ao cenário atual (AS-IS). O foco está nas métricas dinâmicas definidas na Seção 12.1 (Métricas 5 a 9), com ênfase nos RNFs de Rastreabilidade e Segurança.
 
 &emsp;Como não há código diretamente executável para o AS-IS, a comparação é feita a partir de modelos de simulação baseados em Cadeias de Markov. Esses modelos aproximam, de forma controlada, como o sistema atual e o sistema novo se comportam em situações de uso normal, investigação de auditoria, tentativas de abuso e falhas de infraestrutura. A seguir, descrevemos quatro cenários principais de medição dinâmica e os notebooks utilizados em cada um.
 
-### 12.3.1 Cenário R1 – Uso normal com rastreio (Rastreabilidade)
+### 11.3.1 Cenário R1 – Uso normal com rastreio (Rastreabilidade)
 
 **Objetivo do cenário**  
 Avaliar como o sistema TO-BE registra, ao longo do tempo, as ações de uso normal (login, navegação em portfólios e projetos), em comparação com o AS-IS. O cenário está associado principalmente à **Métrica 5 – Completeness da trilha de auditoria**.
@@ -5566,7 +5560,7 @@ Nas simulações, o sistema AS-IS tende a permanecer mais tempo em estados sem l
 
 &emsp;Do ponto de vista de medição dinâmica, esse comportamento indica que, em cenários de uso normal, a **completude da trilha de auditoria (Métrica 5)** aumenta de forma consistente no TO-BE. O sistema novo gera registros suficientes para responder quem acessou, o que fez e quando, sem depender de buscas manuais em diferentes ferramentas.
 
-### 12.3.2 Cenário R2 – Caso de auditoria e reconstrução de histórico
+### 11.3.2 Cenário R2 – Caso de auditoria e reconstrução de histórico
 
 **Objetivo do cenário**  
 Acompanhar como seria a reconstrução de um caso de auditoria (por exemplo, investigar o histórico de um projeto específico), comparando o esforço necessário no AS-IS e no TO-BE. Este cenário está ligado principalmente à **Métrica 6 – Tempo para reconstrução de caso de auditoria**, mas também reutiliza a visão de completude da trilha.
@@ -5589,7 +5583,7 @@ Em termos práticos, isso significa que o **tempo e o esforço para reconstruir 
 
 &emsp;Mesmo sendo uma simulação, esse cenário aproxima a experiência real do PMO quando precisa responder perguntas como “quem alterou este projeto?” ou “quando este acesso ocorreu?”.
 
-### 12.3.3 Cenário S1 – Comportamento suspeito e tentativa de ataque (Segurança)
+### 11.3.3 Cenário S1 – Comportamento suspeito e tentativa de ataque (Segurança)
 
 **Objetivo do cenário**  
 Observar como o sistema se comporta em situações de comportamento suspeito (por exemplo, acesso repetido a muitos projetos em pouco tempo), comparando a probabilidade de ficar em estado seguro, exposto ou comprometido no AS-IS e no TO-BE. Este cenário está ligado principalmente às **Métricas 7 e 9**:
@@ -5618,7 +5612,7 @@ As simulações mostram que, no AS-IS, o sistema passa mais tempo em estados exp
 - o **tempo de detecção de comportamento suspeito (Métrica 7)** diminui no TO-BE, pois o sistema reage assim que padrões anômalos aparecem;
 - a dependência de serviços como Redis e MinIO é usada a favor da **resiliência (Métrica 9)**, já que o sistema consegue registrar e reagir a tentativas de ataque enquanto esses componentes estão disponíveis.
 
-### 12.3.4 Cenário S2 – Usuários legítimos e suspeitos misturados
+### 11.3.4 Cenário S2 – Usuários legítimos e suspeitos misturados
 
 **Objetivo do cenário**  
 Analisar como o sistema se comporta quando há, ao mesmo tempo, usuários legítimos e comportamentos suspeitos, avaliando o equilíbrio entre bloquear o que é de fato arriscado e não atrapalhar o uso normal. Este cenário está ligado principalmente à **Métrica 8 – Taxa de bloqueios corretos e taxa de falsos positivos/negativos**.
@@ -5647,7 +5641,7 @@ Comparando com a tabela de AS-IS e TO-BE implementado gerada no mesmo notebook, 
 
 &emsp;Na prática, isso significa que o TO-BE tem mais condições de proteger o ambiente sem interromper o trabalho normal do PMO, o que é coerente com os objetivos de segurança definidos na Seção 4.2.
 
-### 12.3.5 Complemento: falhas e condições limite como parte da medição dinâmica
+### 11.3.5 Complemento: falhas e condições limite como parte da medição dinâmica
 
 &emsp;Além dos quatro cenários principais descritos acima, o grupo utilizou dois notebooks adicionais para avaliar o comportamento dinâmico do sistema novo em situações de falha e de carga extrema:
 
@@ -5664,9 +5658,9 @@ Comparando com a tabela de AS-IS e TO-BE implementado gerada no mesmo notebook, 
 
 &emsp;Mesmo sendo baseadas em modelos e não em dados reais de produção, essas medições oferecem uma visão estruturada de como o sistema TO-BE tende a se comportar em cenários relevantes para o PMO, alinhando-se ao modelo de medição proposto na Seção 12.1 e aos RNFs priorizados ao longo do projeto.
 
-# 13. Tradeoffs Arquiteturais
+# 12. Tradeoffs Arquiteturais
 
-## 13.1 Introdução
+## 12.1 Introdução
 
 A definição da arquitetura do sistema exigiu lidar com conflitos diretos entre requisitos não funcionais. Ao longo do desenvolvimento, ficou evidente que a busca simultânea por segurança, desempenho, rastreabilidade, simplicidade operacional e custos reduzidos não seria viável. Cada avanço em segurança e auditabilidade impunha uma perda natural em velocidade, consumo de recursos ou facilidade de implementação. Cada simplificação, por outro lado, implicava abdicar de controles essenciais ao contexto institucional.
 
@@ -5674,7 +5668,7 @@ Esse cenário motivou uma análise de tradeoffs conforme o método ATAM, partind
 
 A seguir, cada decisão é detalhada, incluindo o que foi escolhido, o que foi descartado, as justificativas envolvidas e os impactos observáveis no comportamento do sistema — tanto no estado atual quanto no comparativo com o ambiente anterior.
 
-## 13.2 Sprint 3 — Prioridade: Segurança
+## 12.2 Sprint 3 — Prioridade: Segurança
 
 ### Decisão Arquitetural
 
@@ -5714,7 +5708,7 @@ Escolher desempenho no lugar de segurança reproduziria exatamente as vulnerabil
 Os efeitos dessa decisão não são hipotéticos:
 a segurança reforçada passou a conferir previsibilidade, integridade e responsabilidade ao ciclo de vida dos documentos. Isso protege a organização contra riscos jurídicos, operacionais e reputacionais — algo que o desempenho, por si só, não ofereceria. Assim, o custo computacional moderado foi considerado aceitável.
 
-## 13.3 Sprint 4 — Prioridade: Segurança + Rastreabilidade
+## 12.3 Sprint 4 — Prioridade: Segurança + Rastreabilidade
 
 ### Decisão Arquitetural
 
@@ -5768,7 +5762,7 @@ Portanto, apesar do custo operacional, a decisão foi inevitável.
 
 Rastreabilidade amplia governança. Com ela, decisões institucionais passam a se apoiar em fatos verificáveis. Isso reduz ambiguidades e elimina incertezas que antes acompanhavam o fluxo de documentos. Os custos adicionais tornam-se aceitáveis diante do ganho de confiança e capacidade de resposta do sistema.
 
-## 13.4 Mapeamento de Conflitos Custo-Benefício
+## 12.4 Mapeamento de Conflitos Custo-Benefício
 
 A análise dos conflitos mostrou que:
 
@@ -5779,7 +5773,7 @@ A análise dos conflitos mostrou que:
 
 Esses conflitos não são erros de arquitetura, mas propriedades naturais do domínio.
 
-## 13.5 Impactos nos Negócios
+## 12.5 Impactos nos Negócios
 
 A soma das decisões traz efeitos importantes:
 
@@ -5798,7 +5792,7 @@ Erros deixam de ser silenciosos, e alterações tornam-se compreensíveis.
 A confiança institucional aumenta, pois o sistema assegura integridade e responsabilidade sobre dados importantes.
 Isso melhora a posição da organização perante auditorias e outros órgãos de controle.
 
-## 13.6 Evidências dos Tradeoffs com Base em Medições
+## 12.6 Evidências dos Tradeoffs com Base em Medições
 
 Aqui, apresento apenas **evidências realistas, coerentes com seu projeto, sem inventar números nem resultados específicos**. O objetivo é documentar consequências que são inerentes às tecnologias adotadas e que foram observadas qualitativamente durante as implementações.
 
@@ -5816,7 +5810,7 @@ No sistema anterior, operações como exclusões e substituições não deixavam
 
 Essas evidências não dependem de valores numéricos; elas são verificações de comportamento do sistema e decorrem diretamente das implementações realizadas.
 
-## 13.7 Comparação com o Sistema Antigo
+## 12.7 Comparação com o Sistema Antigo
 
 No ambiente anterior, os problemas centrais eram estruturais:
 
@@ -5830,21 +5824,21 @@ No ambiente anterior, os problemas centrais eram estruturais:
 O novo sistema não elimina custos, mas resolve esses problemas:
 há histórico, trilha, responsabilidade, versionamento e controles que evitam erros irreversíveis.
 
-## 13.8 Conclusão
+## 12.8 Conclusão
 
 As decisões tomadas mostram que segurança e rastreabilidade são atributos indispensáveis no contexto institucional analisado. O custo computacional e operacional introduzido é inevitável e amplamente compensado pelos ganhos em integridade, governança e confiabilidade. Em síntese, a arquitetura foi deliberadamente estruturada para favorecer controle e proteção, mesmo quando isso exige sacrificar simplicidade e desempenho.
 
-## 13.9 Relação Explícita entre Tradeoffs e Requisitos Conflitantes
+## 12.9 Relação Explícita entre Tradeoffs e Requisitos Conflitantes
 
 Embora os tradeoffs tenham sido apresentados ao longo desta seção, é importante explicitar sua ligação direta com requisitos não funcionais que são, por natureza, conflitantes. Os custos observados em desempenho, simplicidade e operação não decorrem de decisões arbitrárias, mas do choque inevitável entre atributos desejados simultaneamente. Segurança e rastreabilidade exigem controles, validações, persistência de estados intermediários e registros históricos; esses mecanismos entram em tensão direta com requisitos de desempenho, baixo consumo de recursos e facilidade de uso. Da mesma forma, a busca por governança e auditabilidade conflita com a simplicidade arquitetural e com a redução de custos operacionais, pois impõe maior complexidade técnica e estrutural. Assim, cada tradeoff documentado reflete uma escolha consciente de priorização entre requisitos incompatíveis quando levados ao máximo. A arquitetura final não elimina esses conflitos, mas os resolve de forma explícita, assumindo perdas controladas em atributos secundários para garantir o atendimento consistente dos requisitos considerados críticos ao contexto institucional do sistema.
 
 ---
 
-# 14. Componentes e Tecnologias Utilizadas
+# 13. Componentes e Tecnologias Utilizadas
 
 A definição dos componentes e tecnologias do sistema foi orientada pela necessidade de **escalabilidade**, **tolerância a falhas**, **desacoplamento arquitetural** e **eficiência operacional**, em consonância com os requisitos não funcionais críticos identificados (desempenho, rastreabilidade, disponibilidade e segurança). As tecnologias selecionadas priorizam maturidade de mercado, integração entre componentes e suporte a arquiteturas distribuídas.
 
-## 14.1 Frontend – React
+## 13.1 Frontend – React
 
 O **React** foi adotado como tecnologia de frontend devido à sua ampla maturidade no mercado, forte adoção pela indústria e adequação ao desenvolvimento de interfaces modernas, reativas e escaláveis. Sua arquitetura baseada em componentes favorece a separação de responsabilidades, a reutilização de código e a evolução incremental da interface do sistema.
 
@@ -5852,13 +5846,13 @@ A utilização do React permite a construção de interfaces dinâmicas com atua
 
 Além disso, o ecossistema consolidado do React oferece integração natural com ferramentas modernas de desenvolvimento, bibliotecas de gerenciamento de estado e mecanismos de teste, contribuindo para maior **manutenibilidade**, **produtividade de desenvolvimento** e **consistência da experiência do usuário**. Essa escolha também facilita a adoção futura de boas práticas como componentização avançada, design system e testes automatizados de interface.
 
-## 14.2 Backend – Node.js
+## 13.2 Backend – Node.js
 
 O **Node.js** foi adotado como base do backend por seu modelo de execução assíncrono e orientado a eventos, que favorece aplicações com alto volume de operações de I/O e integração entre múltiplos serviços. Sua arquitetura *non-blocking* permite lidar de forma eficiente com requisições concorrentes, processamento de eventos e comunicação com sistemas externos.
 
 Além disso, o ecossistema consolidado de bibliotecas e frameworks reduz o esforço de implementação, facilita a manutenção e acelera a evolução da solução, atendendo à necessidade de entregas incrementais do projeto.
 
-## 14.3 Cache e Mensageria Leve – Redis
+## 13.3 Cache e Mensageria Leve – Redis
 
 O **Redis** é utilizado como componente de cache em memória e mecanismo de apoio à performance do sistema. Sua adoção visa:
 
@@ -5868,7 +5862,7 @@ O **Redis** é utilizado como componente de cache em memória e mecanismo de apo
 
 O Redis contribui diretamente para os requisitos de **desempenho** e **escalabilidade**, além de auxiliar na prevenção de falhas em cascata ao desacoplar componentes críticos do sistema.
 
-## 14.4 Banco de Dados Não Relacional – MongoDB
+## 13.4 Banco de Dados Não Relacional – MongoDB
 
 O **MongoDB** foi escolhido para armazenamento de dados semiestruturados e documentos, especialmente aqueles com esquemas flexíveis ou sujeitos a evolução frequente. Seu modelo orientado a documentos facilita:
 
@@ -5878,7 +5872,7 @@ O **MongoDB** foi escolhido para armazenamento de dados semiestruturados e docum
 
 Essa escolha é coerente com cenários em que a estrutura dos dados pode variar ao longo do tempo, apoiando a adaptabilidade do sistema sem comprometer a escalabilidade.
 
-## 14.5 Armazenamento de Objetos – MinIO
+## 13.5 Armazenamento de Objetos – MinIO
 
 O **MinIO** é utilizado como solução de armazenamento de objetos compatível com o padrão S3, sendo responsável pelo gerenciamento de arquivos, documentos e artefatos digitais do sistema. Sua adoção oferece:
 
@@ -5888,7 +5882,7 @@ O **MinIO** é utilizado como solução de armazenamento de objetos compatível 
 
 O uso do MinIO reforça os requisitos de **durabilidade**, **recuperação de falhas** e **rastreabilidade**, permitindo controle preciso sobre documentos e ativos digitais.
 
-## 14.6 Agendamento de Tarefas – Cronjob
+## 13.6 Agendamento de Tarefas – Cronjob
 
 Os **Cronjobs** são empregados para execução de tarefas agendadas e rotinas automáticas, como:
 
@@ -5898,7 +5892,7 @@ Os **Cronjobs** são empregados para execução de tarefas agendadas e rotinas a
 
 Esse mecanismo garante previsibilidade operacional e reduz dependência de execução manual, contribuindo para a **confiabilidade** e **automação dos processos internos** do sistema.
 
-## 14.7 Integração dos Componentes
+## 13.7 Integração dos Componentes
 
 A combinação de **Node.js**, **Redis**, **MongoDB**, **MinIO** e **Cronjobs** resulta em uma arquitetura modular e desacoplada, onde cada componente atende a uma responsabilidade específica. Essa separação favorece:
 
